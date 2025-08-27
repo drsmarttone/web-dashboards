@@ -1,0 +1,1017 @@
+[19-Aug-2025 09:23:28 Europe/Berlin] SQLite database not found, initializing...
+[19-Aug-2025 09:23:28 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 09:23:28 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 09:23:28 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[19-Aug-2025 09:23:28 Europe/Berlin] SQLite execution successful
+[19-Aug-2025 09:23:28 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 09:23:28 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[19-Aug-2025 09:23:28 Europe/Berlin] SQLite execution successful
+[19-Aug-2025 09:23:28 Europe/Berlin] SQLite database tables initialized successfully
+[19-Aug-2025 09:45:04 Europe/Berlin] SQLite database not found, initializing...
+[19-Aug-2025 09:45:04 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 09:45:04 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 09:45:04 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[19-Aug-2025 09:45:04 Europe/Berlin] SQLite execution successful
+[19-Aug-2025 09:45:04 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 09:45:04 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[19-Aug-2025 09:45:04 Europe/Berlin] SQLite execution successful
+[19-Aug-2025 09:45:04 Europe/Berlin] SQLite database tables initialized successfully
+[19-Aug-2025 10:10:00 Europe/Berlin] SQLite database not found, initializing...
+[19-Aug-2025 10:10:00 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:10:00 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:10:00 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[19-Aug-2025 10:10:00 Europe/Berlin] SQLite execution successful
+[19-Aug-2025 10:10:00 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:10:00 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[19-Aug-2025 10:10:00 Europe/Berlin] SQLite execution successful
+[19-Aug-2025 10:10:00 Europe/Berlin] SQLite database tables initialized successfully
+[19-Aug-2025 10:10:51 Europe/Berlin] SQLite database not found, initializing...
+[19-Aug-2025 10:10:51 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:10:51 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:10:51 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[19-Aug-2025 10:10:51 Europe/Berlin] SQLite execution successful
+[19-Aug-2025 10:10:51 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:10:51 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[19-Aug-2025 10:10:51 Europe/Berlin] SQLite execution successful
+[19-Aug-2025 10:10:51 Europe/Berlin] SQLite database tables initialized successfully
+[19-Aug-2025 10:11:27 Europe/Berlin] SQLite database not found, initializing...
+[19-Aug-2025 10:11:27 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:11:27 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:11:27 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[19-Aug-2025 10:11:27 Europe/Berlin] SQLite execution successful
+[19-Aug-2025 10:11:27 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:11:27 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[19-Aug-2025 10:11:27 Europe/Berlin] SQLite execution successful
+[19-Aug-2025 10:11:27 Europe/Berlin] SQLite database tables initialized successfully
+[19-Aug-2025 10:11:27 Europe/Berlin] SQLite database not found, initializing...
+[19-Aug-2025 10:11:27 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:11:27 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:11:27 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[19-Aug-2025 10:11:27 Europe/Berlin] SQLite execution successful
+[19-Aug-2025 10:11:27 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:11:27 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[19-Aug-2025 10:11:27 Europe/Berlin] SQLite execution successful
+[19-Aug-2025 10:11:27 Europe/Berlin] SQLite database tables initialized successfully
+[19-Aug-2025 10:11:30 Europe/Berlin] SQLite database not found, initializing...
+[19-Aug-2025 10:11:30 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:11:30 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:11:30 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[19-Aug-2025 10:11:30 Europe/Berlin] SQLite execution successful
+[19-Aug-2025 10:11:30 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:11:30 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[19-Aug-2025 10:11:30 Europe/Berlin] SQLite execution successful
+[19-Aug-2025 10:11:30 Europe/Berlin] SQLite database tables initialized successfully
+[19-Aug-2025 10:28:06 Europe/Berlin] SQLite database not found, initializing...
+[19-Aug-2025 10:28:06 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:28:06 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:28:06 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[19-Aug-2025 10:28:06 Europe/Berlin] SQLite execution successful
+[19-Aug-2025 10:28:06 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:28:06 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[19-Aug-2025 10:28:06 Europe/Berlin] SQLite execution successful
+[19-Aug-2025 10:28:06 Europe/Berlin] SQLite database tables initialized successfully
+[19-Aug-2025 10:28:20 Europe/Berlin] SQLite database not found, initializing...
+[19-Aug-2025 10:28:20 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:28:20 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:28:20 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[19-Aug-2025 10:28:20 Europe/Berlin] SQLite execution successful
+[19-Aug-2025 10:28:20 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:28:20 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[19-Aug-2025 10:28:20 Europe/Berlin] SQLite execution successful
+[19-Aug-2025 10:28:20 Europe/Berlin] SQLite database tables initialized successfully
+[19-Aug-2025 10:28:21 Europe/Berlin] SQLite database not found, initializing...
+[19-Aug-2025 10:28:21 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:28:21 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:28:21 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[19-Aug-2025 10:28:21 Europe/Berlin] SQLite execution successful
+[19-Aug-2025 10:28:21 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:28:21 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[19-Aug-2025 10:28:21 Europe/Berlin] SQLite execution successful
+[19-Aug-2025 10:28:21 Europe/Berlin] SQLite database tables initialized successfully
+[19-Aug-2025 10:28:54 Europe/Berlin] SQLite database not found, initializing...
+[19-Aug-2025 10:28:54 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:28:54 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:28:54 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[19-Aug-2025 10:28:54 Europe/Berlin] SQLite execution successful
+[19-Aug-2025 10:28:54 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:28:54 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[19-Aug-2025 10:28:54 Europe/Berlin] SQLite execution successful
+[19-Aug-2025 10:28:54 Europe/Berlin] SQLite database tables initialized successfully
+[19-Aug-2025 10:28:58 Europe/Berlin] SQLite database not found, initializing...
+[19-Aug-2025 10:28:58 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:28:58 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:28:58 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[19-Aug-2025 10:28:58 Europe/Berlin] SQLite execution successful
+[19-Aug-2025 10:28:58 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:28:58 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[19-Aug-2025 10:28:58 Europe/Berlin] SQLite execution successful
+[19-Aug-2025 10:28:58 Europe/Berlin] SQLite database tables initialized successfully
+[19-Aug-2025 10:28:58 Europe/Berlin] SQLite database not found, initializing...
+[19-Aug-2025 10:28:58 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:28:58 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:28:58 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[19-Aug-2025 10:28:58 Europe/Berlin] SQLite execution successful
+[19-Aug-2025 10:28:58 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:28:58 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[19-Aug-2025 10:28:58 Europe/Berlin] SQLite execution successful
+[19-Aug-2025 10:28:58 Europe/Berlin] SQLite database tables initialized successfully
+[19-Aug-2025 10:30:07 Europe/Berlin] SQLite database not found, initializing...
+[19-Aug-2025 10:30:07 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:30:07 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:30:07 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[19-Aug-2025 10:30:07 Europe/Berlin] SQLite execution successful
+[19-Aug-2025 10:30:07 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:30:07 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[19-Aug-2025 10:30:07 Europe/Berlin] SQLite execution successful
+[19-Aug-2025 10:30:07 Europe/Berlin] SQLite database tables initialized successfully
+[19-Aug-2025 10:30:07 Europe/Berlin] SQLite database not found, initializing...
+[19-Aug-2025 10:30:07 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:30:07 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:30:07 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[19-Aug-2025 10:30:07 Europe/Berlin] SQLite execution successful
+[19-Aug-2025 10:30:07 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:30:07 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[19-Aug-2025 10:30:07 Europe/Berlin] SQLite execution successful
+[19-Aug-2025 10:30:07 Europe/Berlin] SQLite database tables initialized successfully
+[19-Aug-2025 10:30:18 Europe/Berlin] SQLite database not found, initializing...
+[19-Aug-2025 10:30:18 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:30:18 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:30:18 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[19-Aug-2025 10:30:18 Europe/Berlin] SQLite execution successful
+[19-Aug-2025 10:30:18 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:30:18 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[19-Aug-2025 10:30:18 Europe/Berlin] SQLite execution successful
+[19-Aug-2025 10:30:18 Europe/Berlin] SQLite database tables initialized successfully
+[19-Aug-2025 10:30:19 Europe/Berlin] SQLite database not found, initializing...
+[19-Aug-2025 10:30:19 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:30:19 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:30:19 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[19-Aug-2025 10:30:19 Europe/Berlin] SQLite execution successful
+[19-Aug-2025 10:30:19 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:30:19 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[19-Aug-2025 10:30:19 Europe/Berlin] SQLite execution successful
+[19-Aug-2025 10:30:19 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 06:56:56 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 06:56:56 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 06:56:57 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 06:56:57 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 06:56:57 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 06:56:57 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 06:56:57 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 06:56:57 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 06:56:57 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 06:57:19 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 06:57:19 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 06:57:19 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 06:57:19 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 06:57:19 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 06:57:19 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 06:57:19 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 06:57:19 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 06:57:19 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 06:57:53 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 06:57:53 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 06:57:53 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 06:57:53 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 06:57:53 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 06:57:53 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 06:57:53 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 06:57:53 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 06:57:53 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 06:57:53 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 06:57:53 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 06:57:53 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 06:57:53 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 06:57:53 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 06:57:53 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 06:57:53 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 06:57:53 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 06:57:53 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 06:58:58 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 06:58:58 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 06:58:58 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 06:58:58 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 06:58:58 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 06:58:58 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 06:58:58 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 06:58:58 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 06:58:58 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 06:58:58 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 06:58:58 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 06:58:58 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 06:58:58 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 06:58:58 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 06:58:58 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 06:58:58 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 06:58:58 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 06:58:58 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 06:59:09 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 06:59:09 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 06:59:09 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 06:59:09 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 06:59:09 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 06:59:09 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 06:59:09 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 06:59:09 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 06:59:09 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 06:59:37 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 06:59:37 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 06:59:37 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 06:59:37 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 06:59:37 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 06:59:37 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 06:59:37 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 06:59:37 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 06:59:37 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 07:00:21 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 07:00:21 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:00:21 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:00:21 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 07:00:21 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:00:21 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:00:21 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 07:00:21 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:00:21 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 07:00:22 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 07:00:22 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:00:22 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:00:22 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 07:00:22 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:00:22 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:00:22 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 07:00:22 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:00:22 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 07:00:50 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 07:00:50 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:00:50 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:00:50 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 07:00:50 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:00:50 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:00:50 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 07:00:50 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:00:50 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 07:00:50 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 07:00:50 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:00:50 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:00:50 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 07:00:50 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:00:50 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:00:50 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 07:00:50 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:00:50 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 07:04:01 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 07:04:01 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:04:01 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:04:01 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 07:04:01 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:04:01 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:04:01 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 07:04:01 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:04:01 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 07:04:41 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 07:04:41 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:04:41 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:04:41 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 07:04:41 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:04:41 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:04:41 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 07:04:41 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:04:41 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 07:05:26 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 07:05:26 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:05:26 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:05:26 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 07:05:26 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:05:26 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:05:26 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 07:05:26 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:05:26 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 07:07:07 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 07:07:07 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:07:07 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:07:07 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 07:07:07 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:07:07 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:07:07 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 07:07:07 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:07:07 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 07:07:24 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 07:07:24 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:07:24 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:07:24 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 07:07:24 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:07:24 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:07:24 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 07:07:24 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:07:24 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 07:07:24 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 07:07:24 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:07:24 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:07:24 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 07:07:24 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:07:24 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:07:24 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 07:07:24 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:07:24 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 07:07:44 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 07:07:44 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:07:44 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:07:44 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 07:07:45 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:07:45 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:07:45 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 07:07:45 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:07:45 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 07:07:54 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 07:07:54 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:07:54 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:07:54 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 07:07:54 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:07:54 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:07:54 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 07:07:54 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:07:54 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 07:08:35 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 07:08:35 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:08:35 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:08:35 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 07:08:35 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:08:35 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:08:35 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 07:08:35 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:08:35 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 07:08:58 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 07:08:58 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:08:58 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:08:58 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 07:08:58 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:08:58 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:08:58 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 07:08:58 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:08:58 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 07:08:59 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 07:08:59 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:08:59 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:08:59 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 07:08:59 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:08:59 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:08:59 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 07:08:59 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:08:59 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 07:10:05 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 07:10:05 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:10:05 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:10:05 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 07:10:05 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:10:05 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:10:05 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 07:10:05 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:10:05 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 07:10:06 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 07:10:06 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:10:06 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:10:06 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 07:10:06 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:10:06 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:10:06 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 07:10:06 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:10:06 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 07:10:09 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 07:10:09 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:10:09 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:10:09 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 07:10:09 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:10:09 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:10:09 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 07:10:09 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:10:09 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 07:10:18 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 07:10:18 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:10:18 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:10:18 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 07:10:18 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:10:18 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:10:18 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 07:10:18 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:10:18 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 07:10:25 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 07:10:25 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:10:25 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:10:25 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 07:10:25 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:10:25 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:10:25 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 07:10:25 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:10:25 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 07:10:32 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 07:10:32 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:10:32 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:10:32 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 07:10:32 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:10:32 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:10:32 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 07:10:32 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:10:32 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 07:10:34 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 07:10:34 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:10:34 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:10:34 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 07:10:34 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:10:34 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:10:34 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 07:10:34 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:10:34 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 07:10:34 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 07:10:34 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:10:34 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:10:34 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 07:10:34 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:10:34 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:10:34 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 07:10:34 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:10:34 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 07:10:36 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 07:10:36 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:10:36 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:10:36 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 07:10:36 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:10:36 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:10:36 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 07:10:36 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:10:36 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 07:10:43 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 07:10:43 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:10:43 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:10:43 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 07:10:43 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:10:43 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:10:43 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 07:10:43 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:10:43 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 07:10:50 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 07:10:50 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:10:50 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:10:50 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 07:10:50 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:10:50 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:10:50 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 07:10:50 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:10:50 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 07:10:55 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 07:10:55 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:10:55 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:10:55 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 07:10:55 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:10:55 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:10:55 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 07:10:55 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:10:55 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 07:11:50 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 07:11:50 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:11:50 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:11:50 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 07:11:50 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:11:50 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:11:50 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 07:11:50 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:11:50 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 07:11:50 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 07:11:50 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:11:50 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:11:50 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 07:11:50 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:11:50 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:11:50 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 07:11:50 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:11:50 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 07:12:09 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 07:12:09 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:12:09 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:12:09 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 07:12:09 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:12:09 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:12:09 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 07:12:09 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:12:09 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 07:12:10 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 07:12:10 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:12:10 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:12:10 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 07:12:10 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:12:10 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:12:10 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 07:12:10 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:12:10 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 07:12:24 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 07:12:24 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:12:24 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:12:24 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 07:12:24 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:12:24 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:12:24 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 07:12:24 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:12:24 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 07:12:37 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 07:12:37 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:12:37 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:12:37 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 07:12:37 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:12:37 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:12:37 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 07:12:37 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:12:37 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 07:13:02 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 07:13:02 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:13:02 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:13:02 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 07:13:02 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:13:02 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:13:02 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 07:13:02 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:13:02 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 07:13:02 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 07:13:02 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:13:02 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:13:02 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 07:13:02 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:13:02 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:13:02 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 07:13:02 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:13:02 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 07:13:18 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 07:13:18 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:13:18 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:13:18 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 07:13:18 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:13:18 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:13:18 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 07:13:18 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:13:18 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 07:13:19 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 07:13:19 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:13:19 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:13:19 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 07:13:19 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:13:19 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:13:19 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 07:13:19 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:13:19 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 07:13:39 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 07:13:39 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:13:39 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:13:39 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 07:13:39 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:13:39 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:13:39 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 07:13:39 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:13:39 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 07:13:40 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 07:13:40 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:13:40 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:13:40 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 07:13:40 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:13:40 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:13:40 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 07:13:40 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:13:40 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 07:13:45 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 07:13:45 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:13:45 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:13:45 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 07:13:45 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:13:45 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:13:45 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 07:13:45 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:13:45 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 07:13:54 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 07:13:54 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:13:54 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:13:54 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 07:13:54 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:13:54 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:13:54 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 07:13:54 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:13:54 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 07:16:21 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 07:16:21 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:16:21 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:16:21 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 07:16:21 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:16:21 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:16:21 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 07:16:21 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:16:21 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 07:16:23 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 07:16:23 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:16:23 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:16:23 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 07:16:23 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:16:23 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:16:23 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 07:16:23 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:16:23 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 11:09:04 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 11:09:04 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:09:04 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:09:04 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 11:09:04 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 11:09:04 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:09:04 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 11:09:04 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 11:09:04 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 11:09:19 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 11:09:19 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:09:19 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:09:19 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 11:09:19 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 11:09:19 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:09:19 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 11:09:19 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 11:09:19 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 11:09:19 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 11:09:19 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:09:19 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:09:19 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 11:09:19 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 11:09:19 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:09:19 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 11:09:19 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 11:09:19 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 11:09:26 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 11:09:26 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:09:26 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:09:26 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 11:09:26 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 11:09:26 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:09:26 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 11:09:26 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 11:09:26 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 11:09:27 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 11:09:27 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:09:27 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:09:27 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 11:09:27 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 11:09:27 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:09:27 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 11:09:27 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 11:09:27 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 11:10:45 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 11:10:45 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:10:45 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:10:45 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 11:10:45 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 11:10:45 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:10:45 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 11:10:45 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 11:10:45 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 11:10:45 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 11:10:45 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:10:45 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:10:45 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 11:10:45 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 11:10:45 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:10:45 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 11:10:45 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 11:10:45 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 11:11:32 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 11:11:32 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:11:32 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:11:32 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 11:11:32 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 11:11:32 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:11:32 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 11:11:32 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 11:11:32 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 11:11:33 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 11:11:33 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:11:33 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:11:33 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 11:11:33 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 11:11:33 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:11:33 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 11:11:33 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 11:11:33 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 11:13:14 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 11:13:14 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:13:14 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:13:14 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 11:13:14 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 11:13:14 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:13:14 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 11:13:14 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 11:13:14 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 11:13:14 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 11:13:14 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:13:14 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:13:14 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 11:13:14 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 11:13:14 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:13:14 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 11:13:14 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 11:13:14 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 11:13:24 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 11:13:24 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:13:24 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:13:24 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 11:13:24 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 11:13:24 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:13:24 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 11:13:24 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 11:13:24 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 11:13:25 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 11:13:25 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:13:25 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:13:25 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 11:13:25 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 11:13:25 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:13:25 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 11:13:25 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 11:13:25 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 11:16:24 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 11:16:24 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:16:24 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:16:24 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 11:16:24 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 11:16:24 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:16:24 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 11:16:24 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 11:16:24 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 11:16:24 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 11:16:24 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:16:24 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:16:24 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 11:16:24 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 11:16:24 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:16:24 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 11:16:24 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 11:16:24 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 11:17:04 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 11:17:04 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:17:04 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:17:04 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 11:17:04 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 11:17:04 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:17:04 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 11:17:04 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 11:17:04 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 11:17:04 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 11:17:04 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:17:04 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:17:04 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 11:17:04 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 11:17:04 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:17:04 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 11:17:04 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 11:17:04 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 11:17:14 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 11:17:14 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:17:14 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:17:14 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 11:17:14 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 11:17:14 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:17:14 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 11:17:14 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 11:17:14 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 11:17:14 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 11:17:14 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:17:14 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:17:14 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 11:17:14 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 11:17:14 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:17:14 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 11:17:14 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 11:17:14 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 11:17:24 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 11:17:24 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:17:24 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:17:24 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 11:17:24 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 11:17:24 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:17:24 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 11:17:24 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 11:17:24 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 11:17:25 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 11:17:25 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:17:25 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:17:25 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 11:17:25 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 11:17:25 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:17:25 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 11:17:25 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 11:17:25 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 11:20:44 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 11:20:44 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 11:20:44 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:20:44 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:20:44 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:20:44 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 11:20:44 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 11:20:44 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:20:44 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 11:20:44 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 11:20:44 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 11:20:44 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:20:44 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 11:20:44 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 11:20:44 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 11:20:44 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 11:20:44 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 11:20:44 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 12:06:34 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 12:06:34 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:06:34 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:06:34 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 12:06:34 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 12:06:34 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:06:34 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 12:06:34 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 12:06:34 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 12:06:58 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 12:06:58 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:06:58 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:06:58 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 12:06:58 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 12:06:58 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:06:58 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 12:06:58 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 12:06:58 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 12:07:18 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 12:07:18 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:07:18 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:07:18 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 12:07:18 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 12:07:18 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:07:18 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 12:07:18 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 12:07:18 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 12:07:30 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 12:07:30 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:07:30 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:07:30 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 12:07:30 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 12:07:30 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:07:30 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 12:07:30 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 12:07:30 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 12:07:53 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 12:07:53 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:07:53 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:07:53 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 12:07:53 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 12:07:53 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:07:53 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 12:07:53 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 12:07:53 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 12:07:56 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 12:07:56 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:07:56 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:07:56 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 12:07:56 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 12:07:56 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:07:56 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 12:07:56 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 12:07:56 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 12:07:57 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 12:07:57 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:07:57 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:07:57 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 12:07:57 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 12:07:57 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:07:57 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 12:07:57 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 12:07:57 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 12:08:03 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 12:08:03 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:08:03 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:08:03 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 12:08:03 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 12:08:03 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:08:03 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 12:08:03 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 12:08:03 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 12:08:16 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 12:08:16 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:08:16 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:08:16 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 12:08:16 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 12:08:16 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:08:16 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 12:08:16 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 12:08:16 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 12:09:20 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 12:09:20 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:09:20 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:09:20 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 12:09:20 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 12:09:20 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:09:20 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 12:09:20 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 12:09:20 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 12:09:31 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 12:09:31 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:09:31 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:09:31 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 12:09:31 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 12:09:31 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:09:31 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 12:09:31 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 12:09:31 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 12:09:48 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 12:09:48 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:09:48 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:09:48 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 12:09:48 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 12:09:48 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:09:48 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 12:09:48 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 12:09:48 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 12:09:54 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 12:09:54 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:09:54 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:09:54 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 12:09:54 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 12:09:54 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:09:54 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 12:09:54 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 12:09:54 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 12:10:09 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 12:10:09 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:10:09 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:10:09 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 12:10:09 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 12:10:09 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:10:09 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 12:10:09 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 12:10:09 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 12:10:09 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 12:10:09 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:10:09 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:10:09 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 12:10:09 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 12:10:09 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:10:09 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 12:10:09 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 12:10:09 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 12:10:22 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 12:10:22 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:10:22 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:10:22 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 12:10:22 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 12:10:22 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:10:22 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 12:10:22 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 12:10:22 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 12:10:30 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 12:10:30 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:10:30 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:10:30 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 12:10:30 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 12:10:30 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:10:30 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 12:10:30 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 12:10:30 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 12:12:02 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 12:12:02 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:12:02 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:12:02 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 12:12:02 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 12:12:02 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:12:02 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 12:12:02 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 12:12:02 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 12:12:02 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 12:12:02 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:12:02 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:12:02 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 12:12:02 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 12:12:02 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:12:02 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 12:12:02 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 12:12:02 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 12:12:38 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 12:12:38 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:12:38 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:12:38 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 12:12:38 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 12:12:38 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:12:38 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 12:12:38 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 12:12:38 Europe/Berlin] SQLite database tables initialized successfully
+[20-Aug-2025 12:12:40 Europe/Berlin] SQLite database not found, initializing...
+[20-Aug-2025 12:12:40 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:12:40 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:12:40 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[20-Aug-2025 12:12:40 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 12:12:40 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:12:40 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[20-Aug-2025 12:12:40 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 12:12:40 Europe/Berlin] SQLite database tables initialized successfully
+[21-Aug-2025 11:55:49 Europe/Berlin] SQLite database not found, initializing...
+[21-Aug-2025 11:55:49 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[21-Aug-2025 11:55:49 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[21-Aug-2025 11:55:49 Europe/Berlin] Executing SQLite SQL: CREATE TABLE IF NOT EXISTS lu_cerner_codes (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, parameter TEXT NOT NULL UNIQUE, codes TEXT)
+[21-Aug-2025 11:55:49 Europe/Berlin] SQLite execution successful
+[21-Aug-2025 11:55:49 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[21-Aug-2025 11:55:49 Europe/Berlin] Executing SQLite SQL: CREATE INDEX IF NOT EXISTS lu_cerner_codes_parameter_IDX ON lu_cerner_codes (parameter)
+[21-Aug-2025 11:55:49 Europe/Berlin] SQLite execution successful
+[21-Aug-2025 11:55:49 Europe/Berlin] SQLite database tables initialized successfully

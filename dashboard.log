@@ -1,0 +1,390 @@
+[19-Aug-2025 09:43:39 Europe/Berlin] SUBMIT TEST
+[19-Aug-2025 09:43:39 Europe/Berlin] SUBMIT: POST DATA: Array
+(
+    [client] => BGH_21727
+    [dashboard_type] => 2
+    [ward_name] => 
+    [ward] => 20417393
+    [develop_mode] => 1
+)
+
+[19-Aug-2025 09:43:39 Europe/Berlin] DEBUG: settings_submit_sqlite.php called
+[19-Aug-2025 09:43:39 Europe/Berlin] DEBUG: Writing to SQLite for BGH_21727
+[19-Aug-2025 09:43:39 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 09:43:39 Europe/Berlin] Executing SQLite SQL: INSERT INTO pc_function (pc_name, dashboard_id, location_cd)
+VALUES (:client, :dashboard_id, :ward_cd)
+ON CONFLICT(pc_name) DO UPDATE SET
+    dashboard_id = excluded.dashboard_id,
+    location_cd = excluded.location_cd
+[19-Aug-2025 09:43:39 Europe/Berlin] SQLite Parameters: Array
+(
+    [:client] => BGH_21727
+    [:dashboard_id] => 2
+    [:ward_cd] => 20417393
+)
+
+[19-Aug-2025 09:43:39 Europe/Berlin] SQLite execution successful
+[19-Aug-2025 09:43:39 Europe/Berlin] SUCCESS: SQLite settings updated for BGH_21727
+[19-Aug-2025 09:43:39 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 09:43:39 Europe/Berlin] SQLite multiple rows query: SELECT dashboard_id, location_cd AS ward_cd
+FROM pc_function
+WHERE pc_name = :client
+[19-Aug-2025 09:43:39 Europe/Berlin] SQLite returned 1 rows
+[19-Aug-2025 09:43:39 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 09:43:39 Europe/Berlin] SQLite scalar query: SELECT location_display FROM locations WHERE location_cd = ? LIMIT 1
+[19-Aug-2025 09:43:39 Europe/Berlin] param 0 = 20417393
+[19-Aug-2025 09:43:39 Europe/Berlin] SQLite scalar result: 'BA-Beech'
+[19-Aug-2025 09:43:39 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 09:43:39 Europe/Berlin] SQLite scalar query: SELECT title FROM dashboards WHERE id = ? LIMIT 1
+[19-Aug-2025 09:43:39 Europe/Berlin] param 0 = 2
+[19-Aug-2025 09:43:39 Europe/Berlin] SQLite scalar result: 'CC North Patients'
+[19-Aug-2025 09:43:39 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 09:43:39 Europe/Berlin] SQLite scalar query: SELECT COUNT(*) FROM DASHBOARDS
+        WHERE id = ?
+        AND (group_sql LIKE '%[ward_cd]%'
+        OR group_sql LIKE '%{{ward_cd}}%'
+        )
+[19-Aug-2025 09:43:39 Europe/Berlin] param 0 = 2
+[19-Aug-2025 09:43:39 Europe/Berlin] SQLite scalar result: 0
+[19-Aug-2025 09:43:39 Europe/Berlin] Post-update context: {"client":"BGH_21727","dashboard_id":2,"dashboard_name":"CC North Patients","requires_ward":false,"ward_cd":20417393,"ward_name":"BA-Beech","missing_config":false}
+[19-Aug-2025 10:29:27 Europe/Berlin] SUBMIT TEST
+[19-Aug-2025 10:29:27 Europe/Berlin] SUBMIT: POST DATA: Array
+(
+    [client] => BGH_21727
+    [dashboard_type] => 1016
+    [ward_name] => 
+    [ward] => 20417393
+    [develop_mode] => 1
+)
+
+[19-Aug-2025 10:29:27 Europe/Berlin] DEBUG: settings_submit_sqlite.php called
+[19-Aug-2025 10:29:27 Europe/Berlin] DEBUG: Writing to SQLite for BGH_21727
+[19-Aug-2025 10:29:27 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:29:27 Europe/Berlin] Executing SQLite SQL: INSERT INTO pc_function (pc_name, dashboard_id, location_cd)
+VALUES (:client, :dashboard_id, :ward_cd)
+ON CONFLICT(pc_name) DO UPDATE SET
+    dashboard_id = excluded.dashboard_id,
+    location_cd = excluded.location_cd
+[19-Aug-2025 10:29:27 Europe/Berlin] SQLite Parameters: Array
+(
+    [:client] => BGH_21727
+    [:dashboard_id] => 1016
+    [:ward_cd] => 20417393
+)
+
+[19-Aug-2025 10:29:27 Europe/Berlin] SQLite execution successful
+[19-Aug-2025 10:29:27 Europe/Berlin] SUCCESS: SQLite settings updated for BGH_21727
+[19-Aug-2025 10:29:27 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:29:27 Europe/Berlin] SQLite multiple rows query: SELECT dashboard_id, location_cd AS ward_cd
+FROM pc_function
+WHERE pc_name = :client
+[19-Aug-2025 10:29:27 Europe/Berlin] SQLite returned 1 rows
+[19-Aug-2025 10:29:27 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:29:27 Europe/Berlin] SQLite scalar query: SELECT location_display FROM locations WHERE location_cd = ? LIMIT 1
+[19-Aug-2025 10:29:27 Europe/Berlin] param 0 = 20417393
+[19-Aug-2025 10:29:27 Europe/Berlin] SQLite scalar result: 'BA-Beech'
+[19-Aug-2025 10:29:27 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:29:27 Europe/Berlin] SQLite scalar query: SELECT title FROM dashboards WHERE id = ? LIMIT 1
+[19-Aug-2025 10:29:27 Europe/Berlin] param 0 = 1016
+[19-Aug-2025 10:29:27 Europe/Berlin] SQLite scalar result: 'CC North Patients (Copy)'
+[19-Aug-2025 10:29:27 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:29:27 Europe/Berlin] SQLite scalar query: SELECT COUNT(*) FROM DASHBOARDS
+        WHERE id = ?
+        AND (group_sql LIKE '%[ward_cd]%'
+        OR group_sql LIKE '%{{ward_cd}}%'
+        )
+[19-Aug-2025 10:29:27 Europe/Berlin] param 0 = 1016
+[19-Aug-2025 10:29:27 Europe/Berlin] SQLite scalar result: 0
+[19-Aug-2025 10:29:27 Europe/Berlin] Post-update context: {"client":"BGH_21727","dashboard_id":1016,"dashboard_name":"CC North Patients (Copy)","requires_ward":false,"ward_cd":20417393,"ward_name":"BA-Beech","missing_config":false}
+[19-Aug-2025 10:34:00 Europe/Berlin] SUBMIT TEST
+[19-Aug-2025 10:34:00 Europe/Berlin] SUBMIT: POST DATA: Array
+(
+    [client] => BGH_21727
+    [dashboard_type] => 1016
+    [ward_name] => 
+    [ward] => 20417393
+)
+
+[19-Aug-2025 10:34:00 Europe/Berlin] DEBUG: settings_submit_sqlite.php called
+[19-Aug-2025 10:34:00 Europe/Berlin] DEBUG: Writing to SQLite for BGH_21727
+[19-Aug-2025 10:34:00 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:34:00 Europe/Berlin] Executing SQLite SQL: INSERT INTO pc_function (pc_name, dashboard_id, location_cd)
+VALUES (:client, :dashboard_id, :ward_cd)
+ON CONFLICT(pc_name) DO UPDATE SET
+    dashboard_id = excluded.dashboard_id,
+    location_cd = excluded.location_cd
+[19-Aug-2025 10:34:00 Europe/Berlin] SQLite Parameters: Array
+(
+    [:client] => BGH_21727
+    [:dashboard_id] => 1016
+    [:ward_cd] => 20417393
+)
+
+[19-Aug-2025 10:34:00 Europe/Berlin] SQLite execution successful
+[19-Aug-2025 10:34:00 Europe/Berlin] SUCCESS: SQLite settings updated for BGH_21727
+[19-Aug-2025 10:34:00 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:34:00 Europe/Berlin] SQLite multiple rows query: SELECT dashboard_id, location_cd AS ward_cd
+FROM pc_function
+WHERE pc_name = :client
+[19-Aug-2025 10:34:00 Europe/Berlin] SQLite returned 1 rows
+[19-Aug-2025 10:34:00 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:34:00 Europe/Berlin] SQLite scalar query: SELECT location_display FROM locations WHERE location_cd = ? LIMIT 1
+[19-Aug-2025 10:34:00 Europe/Berlin] param 0 = 20417393
+[19-Aug-2025 10:34:00 Europe/Berlin] SQLite scalar result: 'BA-Beech'
+[19-Aug-2025 10:34:00 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:34:00 Europe/Berlin] SQLite scalar query: SELECT title FROM dashboards WHERE id = ? LIMIT 1
+[19-Aug-2025 10:34:00 Europe/Berlin] param 0 = 1016
+[19-Aug-2025 10:34:00 Europe/Berlin] SQLite scalar result: 'CC North Patients (Copy)'
+[19-Aug-2025 10:34:00 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:34:00 Europe/Berlin] SQLite scalar query: SELECT COUNT(*) FROM DASHBOARDS
+        WHERE id = ?
+        AND (group_sql LIKE '%[ward_cd]%'
+        OR group_sql LIKE '%{{ward_cd}}%'
+        )
+[19-Aug-2025 10:34:00 Europe/Berlin] param 0 = 1016
+[19-Aug-2025 10:34:00 Europe/Berlin] SQLite scalar result: 0
+[19-Aug-2025 10:34:00 Europe/Berlin] Post-update context: {"client":"BGH_21727","dashboard_id":1016,"dashboard_name":"CC North Patients (Copy)","requires_ward":false,"ward_cd":20417393,"ward_name":"BA-Beech","missing_config":false}
+[19-Aug-2025 10:47:14 Europe/Berlin] SUBMIT TEST
+[19-Aug-2025 10:47:14 Europe/Berlin] SUBMIT: POST DATA: Array
+(
+    [client] => BGH_21727
+    [dashboard_type] => 1016
+    [ward_name] => 
+    [ward] => 20417393
+    [develop_mode] => 1
+)
+
+[19-Aug-2025 10:47:14 Europe/Berlin] DEBUG: settings_submit_sqlite.php called
+[19-Aug-2025 10:47:14 Europe/Berlin] DEBUG: Writing to SQLite for BGH_21727
+[19-Aug-2025 10:47:14 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:47:14 Europe/Berlin] Executing SQLite SQL: INSERT INTO pc_function (pc_name, dashboard_id, location_cd)
+VALUES (:client, :dashboard_id, :ward_cd)
+ON CONFLICT(pc_name) DO UPDATE SET
+    dashboard_id = excluded.dashboard_id,
+    location_cd = excluded.location_cd
+[19-Aug-2025 10:47:14 Europe/Berlin] SQLite Parameters: Array
+(
+    [:client] => BGH_21727
+    [:dashboard_id] => 1016
+    [:ward_cd] => 20417393
+)
+
+[19-Aug-2025 10:47:14 Europe/Berlin] SQLite execution successful
+[19-Aug-2025 10:47:14 Europe/Berlin] SUCCESS: SQLite settings updated for BGH_21727
+[19-Aug-2025 10:47:14 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:47:14 Europe/Berlin] SQLite multiple rows query: SELECT dashboard_id, location_cd AS ward_cd
+FROM pc_function
+WHERE pc_name = :client
+[19-Aug-2025 10:47:14 Europe/Berlin] SQLite returned 1 rows
+[19-Aug-2025 10:47:14 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:47:14 Europe/Berlin] SQLite scalar query: SELECT location_display FROM locations WHERE location_cd = ? LIMIT 1
+[19-Aug-2025 10:47:14 Europe/Berlin] param 0 = 20417393
+[19-Aug-2025 10:47:14 Europe/Berlin] SQLite scalar result: 'BA-Beech'
+[19-Aug-2025 10:47:14 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:47:14 Europe/Berlin] SQLite scalar query: SELECT title FROM dashboards WHERE id = ? LIMIT 1
+[19-Aug-2025 10:47:14 Europe/Berlin] param 0 = 1016
+[19-Aug-2025 10:47:14 Europe/Berlin] SQLite scalar result: 'CC North Patients (Copy)'
+[19-Aug-2025 10:47:14 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[19-Aug-2025 10:47:14 Europe/Berlin] SQLite scalar query: SELECT COUNT(*) FROM DASHBOARDS
+        WHERE id = ?
+        AND (group_sql LIKE '%[ward_cd]%'
+        OR group_sql LIKE '%{{ward_cd}}%'
+        )
+[19-Aug-2025 10:47:14 Europe/Berlin] param 0 = 1016
+[19-Aug-2025 10:47:14 Europe/Berlin] SQLite scalar result: 0
+[19-Aug-2025 10:47:14 Europe/Berlin] Post-update context: {"client":"BGH_21727","dashboard_id":1016,"dashboard_name":"CC North Patients (Copy)","requires_ward":false,"ward_cd":20417393,"ward_name":"BA-Beech","missing_config":false}
+[20-Aug-2025 07:01:21 Europe/Berlin] SUBMIT TEST
+[20-Aug-2025 07:01:21 Europe/Berlin] SUBMIT: POST DATA: Array
+(
+    [client] => BGH_21727
+    [dashboard_type] => 1014
+    [ward_name] => 
+    [ward] => 20417393
+)
+
+[20-Aug-2025 07:01:21 Europe/Berlin] DEBUG: settings_submit_sqlite.php called
+[20-Aug-2025 07:01:21 Europe/Berlin] DEBUG: Writing to SQLite for BGH_21727
+[20-Aug-2025 07:01:21 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:01:21 Europe/Berlin] Executing SQLite SQL: INSERT INTO pc_function (pc_name, dashboard_id, location_cd)
+VALUES (:client, :dashboard_id, :ward_cd)
+ON CONFLICT(pc_name) DO UPDATE SET
+    dashboard_id = excluded.dashboard_id,
+    location_cd = excluded.location_cd
+[20-Aug-2025 07:01:21 Europe/Berlin] SQLite Parameters: Array
+(
+    [:client] => BGH_21727
+    [:dashboard_id] => 1014
+    [:ward_cd] => 20417393
+)
+
+[20-Aug-2025 07:01:21 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:01:21 Europe/Berlin] SUCCESS: SQLite settings updated for BGH_21727
+[20-Aug-2025 07:01:21 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:01:21 Europe/Berlin] SQLite multiple rows query: SELECT dashboard_id, location_cd AS ward_cd
+FROM pc_function
+WHERE pc_name = :client
+[20-Aug-2025 07:01:21 Europe/Berlin] SQLite returned 1 rows
+[20-Aug-2025 07:01:21 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:01:21 Europe/Berlin] SQLite scalar query: SELECT location_display FROM locations WHERE location_cd = ? LIMIT 1
+[20-Aug-2025 07:01:21 Europe/Berlin] param 0 = 20417393
+[20-Aug-2025 07:01:21 Europe/Berlin] SQLite scalar result: 'BA-Beech'
+[20-Aug-2025 07:01:21 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:01:21 Europe/Berlin] SQLite scalar query: SELECT title FROM dashboards WHERE id = ? LIMIT 1
+[20-Aug-2025 07:01:21 Europe/Berlin] param 0 = 1014
+[20-Aug-2025 07:01:21 Europe/Berlin] SQLite scalar result: 'NIV Inpatients BH'
+[20-Aug-2025 07:01:21 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:01:21 Europe/Berlin] SQLite scalar query: SELECT COUNT(*) FROM DASHBOARDS
+        WHERE id = ?
+        AND (group_sql LIKE '%[ward_cd]%'
+        OR group_sql LIKE '%{{ward_cd}}%'
+        )
+[20-Aug-2025 07:01:21 Europe/Berlin] param 0 = 1014
+[20-Aug-2025 07:01:21 Europe/Berlin] SQLite scalar result: 0
+[20-Aug-2025 07:01:21 Europe/Berlin] Post-update context: {"client":"BGH_21727","dashboard_id":1014,"dashboard_name":"NIV Inpatients BH","requires_ward":false,"ward_cd":20417393,"ward_name":"BA-Beech","missing_config":false}
+[20-Aug-2025 07:02:47 Europe/Berlin] SUBMIT TEST
+[20-Aug-2025 07:02:47 Europe/Berlin] SUBMIT: POST DATA: Array
+(
+    [client] => BGH_21727
+    [dashboard_type] => 1014
+    [ward_name] => 
+    [ward] => 20417393
+    [develop_mode] => 1
+)
+
+[20-Aug-2025 07:02:47 Europe/Berlin] DEBUG: settings_submit_sqlite.php called
+[20-Aug-2025 07:02:47 Europe/Berlin] DEBUG: Writing to SQLite for BGH_21727
+[20-Aug-2025 07:02:47 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:02:47 Europe/Berlin] Executing SQLite SQL: INSERT INTO pc_function (pc_name, dashboard_id, location_cd)
+VALUES (:client, :dashboard_id, :ward_cd)
+ON CONFLICT(pc_name) DO UPDATE SET
+    dashboard_id = excluded.dashboard_id,
+    location_cd = excluded.location_cd
+[20-Aug-2025 07:02:47 Europe/Berlin] SQLite Parameters: Array
+(
+    [:client] => BGH_21727
+    [:dashboard_id] => 1014
+    [:ward_cd] => 20417393
+)
+
+[20-Aug-2025 07:02:47 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:02:47 Europe/Berlin] SUCCESS: SQLite settings updated for BGH_21727
+[20-Aug-2025 07:02:47 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:02:47 Europe/Berlin] SQLite multiple rows query: SELECT dashboard_id, location_cd AS ward_cd
+FROM pc_function
+WHERE pc_name = :client
+[20-Aug-2025 07:02:47 Europe/Berlin] SQLite returned 1 rows
+[20-Aug-2025 07:02:47 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:02:47 Europe/Berlin] SQLite scalar query: SELECT location_display FROM locations WHERE location_cd = ? LIMIT 1
+[20-Aug-2025 07:02:47 Europe/Berlin] param 0 = 20417393
+[20-Aug-2025 07:02:47 Europe/Berlin] SQLite scalar result: 'BA-Beech'
+[20-Aug-2025 07:02:47 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:02:47 Europe/Berlin] SQLite scalar query: SELECT title FROM dashboards WHERE id = ? LIMIT 1
+[20-Aug-2025 07:02:47 Europe/Berlin] param 0 = 1014
+[20-Aug-2025 07:02:47 Europe/Berlin] SQLite scalar result: 'NIV Inpatients BH'
+[20-Aug-2025 07:02:47 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:02:47 Europe/Berlin] SQLite scalar query: SELECT COUNT(*) FROM DASHBOARDS
+        WHERE id = ?
+        AND (group_sql LIKE '%[ward_cd]%'
+        OR group_sql LIKE '%{{ward_cd}}%'
+        )
+[20-Aug-2025 07:02:47 Europe/Berlin] param 0 = 1014
+[20-Aug-2025 07:02:47 Europe/Berlin] SQLite scalar result: 0
+[20-Aug-2025 07:02:47 Europe/Berlin] Post-update context: {"client":"BGH_21727","dashboard_id":1014,"dashboard_name":"NIV Inpatients BH","requires_ward":false,"ward_cd":20417393,"ward_name":"BA-Beech","missing_config":false}
+[20-Aug-2025 07:14:00 Europe/Berlin] SUBMIT TEST
+[20-Aug-2025 07:14:00 Europe/Berlin] SUBMIT: POST DATA: Array
+(
+    [client] => BGH_21727
+    [dashboard_type] => 1013
+    [ward_name] => 
+    [ward] => 20417393
+    [develop_mode] => 1
+)
+
+[20-Aug-2025 07:14:00 Europe/Berlin] DEBUG: settings_submit_sqlite.php called
+[20-Aug-2025 07:14:00 Europe/Berlin] DEBUG: Writing to SQLite for BGH_21727
+[20-Aug-2025 07:14:00 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:14:00 Europe/Berlin] Executing SQLite SQL: INSERT INTO pc_function (pc_name, dashboard_id, location_cd)
+VALUES (:client, :dashboard_id, :ward_cd)
+ON CONFLICT(pc_name) DO UPDATE SET
+    dashboard_id = excluded.dashboard_id,
+    location_cd = excluded.location_cd
+[20-Aug-2025 07:14:00 Europe/Berlin] SQLite Parameters: Array
+(
+    [:client] => BGH_21727
+    [:dashboard_id] => 1013
+    [:ward_cd] => 20417393
+)
+
+[20-Aug-2025 07:14:00 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 07:14:00 Europe/Berlin] SUCCESS: SQLite settings updated for BGH_21727
+[20-Aug-2025 07:14:00 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:14:00 Europe/Berlin] SQLite multiple rows query: SELECT dashboard_id, location_cd AS ward_cd
+FROM pc_function
+WHERE pc_name = :client
+[20-Aug-2025 07:14:00 Europe/Berlin] SQLite returned 1 rows
+[20-Aug-2025 07:14:00 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:14:00 Europe/Berlin] SQLite scalar query: SELECT location_display FROM locations WHERE location_cd = ? LIMIT 1
+[20-Aug-2025 07:14:00 Europe/Berlin] param 0 = 20417393
+[20-Aug-2025 07:14:00 Europe/Berlin] SQLite scalar result: 'BA-Beech'
+[20-Aug-2025 07:14:00 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:14:00 Europe/Berlin] SQLite scalar query: SELECT title FROM dashboards WHERE id = ? LIMIT 1
+[20-Aug-2025 07:14:00 Europe/Berlin] param 0 = 1013
+[20-Aug-2025 07:14:00 Europe/Berlin] SQLite scalar result: 'NIV Inpatients RFH'
+[20-Aug-2025 07:14:00 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 07:14:00 Europe/Berlin] SQLite scalar query: SELECT COUNT(*) FROM DASHBOARDS
+        WHERE id = ?
+        AND (group_sql LIKE '%[ward_cd]%'
+        OR group_sql LIKE '%{{ward_cd}}%'
+        )
+[20-Aug-2025 07:14:00 Europe/Berlin] param 0 = 1013
+[20-Aug-2025 07:14:00 Europe/Berlin] SQLite scalar result: 0
+[20-Aug-2025 07:14:00 Europe/Berlin] Post-update context: {"client":"BGH_21727","dashboard_id":1013,"dashboard_name":"NIV Inpatients RFH","requires_ward":false,"ward_cd":20417393,"ward_name":"BA-Beech","missing_config":false}
+[20-Aug-2025 12:18:00 Europe/Berlin] SUBMIT TEST
+[20-Aug-2025 12:18:00 Europe/Berlin] SUBMIT: POST DATA: Array
+(
+    [client] => BGH_21727
+    [dashboard_type] => 2
+    [ward_name] => 
+    [ward] => 20417393
+    [develop_mode] => 1
+)
+
+[20-Aug-2025 12:18:00 Europe/Berlin] DEBUG: settings_submit_sqlite.php called
+[20-Aug-2025 12:18:00 Europe/Berlin] DEBUG: Writing to SQLite for BGH_21727
+[20-Aug-2025 12:18:00 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:18:00 Europe/Berlin] Executing SQLite SQL: INSERT INTO pc_function (pc_name, dashboard_id, location_cd)
+VALUES (:client, :dashboard_id, :ward_cd)
+ON CONFLICT(pc_name) DO UPDATE SET
+    dashboard_id = excluded.dashboard_id,
+    location_cd = excluded.location_cd
+[20-Aug-2025 12:18:00 Europe/Berlin] SQLite Parameters: Array
+(
+    [:client] => BGH_21727
+    [:dashboard_id] => 2
+    [:ward_cd] => 20417393
+)
+
+[20-Aug-2025 12:18:00 Europe/Berlin] SQLite execution successful
+[20-Aug-2025 12:18:00 Europe/Berlin] SUCCESS: SQLite settings updated for BGH_21727
+[20-Aug-2025 12:18:00 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:18:00 Europe/Berlin] SQLite multiple rows query: SELECT dashboard_id, location_cd AS ward_cd
+FROM pc_function
+WHERE pc_name = :client
+[20-Aug-2025 12:18:00 Europe/Berlin] SQLite returned 1 rows
+[20-Aug-2025 12:18:00 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:18:00 Europe/Berlin] SQLite scalar query: SELECT location_display FROM locations WHERE location_cd = ? LIMIT 1
+[20-Aug-2025 12:18:00 Europe/Berlin] param 0 = 20417393
+[20-Aug-2025 12:18:00 Europe/Berlin] SQLite scalar result: 'BA-Beech'
+[20-Aug-2025 12:18:00 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:18:00 Europe/Berlin] SQLite scalar query: SELECT title FROM dashboards WHERE id = ? LIMIT 1
+[20-Aug-2025 12:18:00 Europe/Berlin] param 0 = 2
+[20-Aug-2025 12:18:00 Europe/Berlin] SQLite scalar result: 'CC North Patients'
+[20-Aug-2025 12:18:00 Europe/Berlin] Connected to SQLite database successfully: C:\xampp\htdocs\sqlite/dashboard.db
+[20-Aug-2025 12:18:00 Europe/Berlin] SQLite scalar query: SELECT COUNT(*) FROM DASHBOARDS
+        WHERE id = ?
+        AND (group_sql LIKE '%[ward_cd]%'
+        OR group_sql LIKE '%{{ward_cd}}%'
+        )
+[20-Aug-2025 12:18:00 Europe/Berlin] param 0 = 2
+[20-Aug-2025 12:18:00 Europe/Berlin] SQLite scalar result: 0
+[20-Aug-2025 12:18:00 Europe/Berlin] Post-update context: {"client":"BGH_21727","dashboard_id":2,"dashboard_name":"CC North Patients","requires_ward":false,"ward_cd":20417393,"ward_name":"BA-Beech","missing_config":false}

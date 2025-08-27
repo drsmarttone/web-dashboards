@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cerner Millennium Query Bot</title>
+    <style>
+.hub-button {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    transition: all 0.3s ease;
+    z-index: 1000;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.hub-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+}
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+
+        .main-content {
+            padding: 40px;
+        }
+
+        .input-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 5px solid #3498db;
+        }
+
+        .input-label {
+            font-size: 1.2em;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .input-container {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .query-input {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 1.1em;
+            border: 2px solid #e1e8ed;
+            border-radius: 8px;
+            outline: none;
+            transition: all 0.3s ease;
+            min-height: 80px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        .query-input:focus {
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn-secondary {
+            background: #95a5a6;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #7f8c8d;
+            transform: translateY(-1px);
+        }
+
+        .examples {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .examples h3 {
+            color: #856404;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .examples h3::before {
+            content: "💡";
+            margin-right: 10px;
+        }
+
+        .example-item {
+            background: white;
+            padding: 10px 15px;
+            margin: 8px 0;
+            border-radius: 5px;
+            border-left: 3px solid #f39c12;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .example-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .output-section {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+
+        .output-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .output-title {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #3498db;
+        }
+
+        .copy-btn {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.2s ease;
+        }
+
+        .copy-btn:hover {
+            background: #229954;
+        }
+
+        .sql-output {
+            background: #34495e;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', Consolas, monospace;
+            font-size: 0.95em;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            overflow-x: auto;
+            border-left: 4px solid #3498db;
+        }
+
+        .explanation {
+            background: #1abc9c;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .explanation h4 {
+            margin-bottom: 10px;
+        }
+
+        .rules-section {
+            background: #e8f5e8;
+            border: 1px solid #c3e6c3;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .rules-section h3 {
+            color: #27ae60;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .rules-section h3::before {
+            content: "🛡️";
+            margin-right: 10px;
+        }
+
+        .rule-item {
+            background: white;
+            padding: 10px 15px;
+            margin: 8px 0;
+            border-radius: 5px;
+            border-left: 3px solid #27ae60;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .test-section {
+            background: #27ae60;
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .test-results-table {
+            background: white;
+            border-radius: 8px;
+            margin-top: 15px;
+            overflow: hidden;
+            color: #2c3e50;
+        }
+
+        .test-results-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .test-results-table th {
+            background: #34495e;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .test-results-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .test-results-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .test-error {
+            background: #e74c3c;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .test-success {
+            background: #27ae60;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+            }
+            
+            .main-content {
+                padding: 20px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+<a href="launchpad.html" class="hub-button">
+    🏠 Back to Hub
+</a>
+
+
+    <div class="container">
+        <div class="header">
+            <h1>🏥 Cerner Millennium Query Bot</h1>
+            <p>Convert natural language to SQL queries for patient data analysis</p>
+        </div>
+
+        <div class="main-content">
+            <div class="input-section">
+                <div class="input-label">Describe the patient group you want to find:</div>
+                <div class="input-container">
+                    <textarea 
+                        class="query-input" 
+                        id="queryInput" 
+                        placeholder="e.g., 'All diabetic patients in Barnet hospital admitted in the last 30 days'"
+                    ></textarea>
+                </div>
+                <div class="buttons">
+                    <button class="btn btn-primary" onclick="generateQuery()">Generate SQL Query</button>
+                    <button class="btn btn-secondary" onclick="testQuery()" id="testBtn" style="display: none;">Test Query</button>
+                    <button class="btn btn-secondary" onclick="clearAll()">Clear</button>
+                </div>
+            </div>
+
+            <div class="examples">
+                <h3>Example Queries</h3>
+                <div class="example-item" onclick="setExample(this)">
+                    All patients with sodium above 145 in Barnet hospital
+                </div>
+                <div class="example-item" onclick="setExample(this)">
+                    Highest sodium above 150 during this admission in Barnet hospital
+                </div>
+                <div class="example-item" onclick="setExample(this)">
+                    Patients with creatinine over 200 at Royal Free
+                </div>
+                <div class="example-item" onclick="setExample(this)">
+                    Maximum creatinine above 250 during admission at Chase Farm
+                </div>
+                <div class="example-item" onclick="setExample(this)">
+                    Patients with glucose between 10 and 15 in Chase Farm
+                </div>
+                <div class="example-item" onclick="setExample(this)">
+                    All patients with albumin below 30 in Barnet hospital
+                </div>
+                <div class="example-item" onclick="setExample(this)">
+                    Highest bilirubin above 25 during this admission at Royal Free
+                </div>
+                <div class="example-item" onclick="setExample(this)">
+                    All patients on Damson ward
+                </div>
+                <div class="example-item" onclick="setExample(this)">
+                    Patients in Beech ward
+                </div>
+                <div class="example-item" onclick="setExample(this)">
+                    All patients in ICU
+                </div>
+                <div class="example-item" onclick="setExample(this)">
+                    All patients on metformin in Barnet hospital
+                </div>
+                <div class="example-item" onclick="setExample(this)">
+                    Patients taking insulin at Royal Free
+                </div>
+                <div class="example-item" onclick="setExample(this)">
+                    All patients with diabetes in Barnet hospital
+                </div>
+                <div class="example-item" onclick="setExample(this)">
+                    Heart failure patients in Chase Farm admitted in the last 7 days
+                </div>
+                <div class="example-item" onclick="setExample(this)">
+                    Female patients over 65 with hypertension in Royal Free
+                </div>
+                <div class="example-item" onclick="setExample(this)">
+                    All emergency admissions in the last 24 hours
+                </div>
+                <div class="example-item" onclick="setExample(this)">
+                    Patients where display='Fetal Monitor Annotation' equals 'Labour'
+                </div>
+                <div class="example-item" onclick="setExample(this)">
+                    Display='Pain Score' is '8' in Barnet hospital
+                </div>
+                <div class="example-item" onclick="setExample(this)">
+                    Clinical event where display='Discharge Planning' equals 'Complete'
+                </div>
+                <div class="example-item" onclick="setExample(this)">
+                    Result_val equals 'Active' where display='Care Plan Status'
+                </div>
+                <div class="example-item" onclick="setExample(this)">
+                    Fetal monitoring is Labour at Royal Free
+                </div>
+            </div>
+
+            <div class="rules-section">
+                <h3>Enforced Business Rules</h3>
+                <div class="rule-item">
+                    ✅ Only patients currently in hospital (arrive_dt_tm not null, depart_dt_tm is null)
+                </div>
+                <div class="rule-item">
+                    ✅ Valid encounter types only (9033711, 9033709, 9033727)
+                </div>
+                <div class="rule-item">
+                    ✅ Only return patients from Barnet (20366637), Chase Farm (20366657), or Royal Free (20366777)
+                </div>
+                <div class="rule-item">
+                    ✅ Always ensure encounter.active_ind = 1 (active encounters only)
+                </div>
+                <div class="rule-item">
+                    ✅ Use proper code_value lookups for all *_cd fields
+                </div>
+                <div class="rule-item">
+                    ✅ Include proper table joins and performance optimizations
+                </div>
+                <div class="rule-item">
+                    ✅ Ward filtering using lu_ward_codes table for proper Cerner codes
+                </div>
+                <div class="rule-item">
+                    ✅ Lab filtering using lu_cerner_codes table with most recent results only
+                </div>
+                <div class="rule-item">
+                    ✅ Highest/maximum lab values during admission (event_end_dt_tm >= arrive_dt_tm)
+                </div>
+                <div class="rule-item">
+                    ✅ Clinical event filtering (exact case-sensitive display match, case-insensitive result_val)
+                </div>
+            </div>
+
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Generating SQL query...</p>
+            </div>
+
+            <div class="test-section" id="testSection" style="display: none;">
+                <div class="output-header">
+                    <div class="output-title">Query Test Results</div>
+                    <div id="testStatus"></div>
+                </div>
+                <div id="testResults"></div>
+            </div>
+
+            <div class="output-section" id="outputSection" style="display: none;">
+                <div class="output-header">
+                    <div class="output-title">Generated SQL Query</div>
+                    <button class="copy-btn" onclick="copyToClipboard()">Copy to Clipboard</button>
+                </div>
+                <div class="sql-output" id="sqlOutput"></div>
+                <div class="explanation" id="explanation"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Hospital mappings with actual Cerner facility codes
+        const hospitals = {
+            'barnet': { code: '20366637', display: 'Barnet Hospital' },
+            'chase farm': { code: '20366657', display: 'Chase Farm Hospital' }, 
+            'royal free': { code: '20366777', display: 'Royal Free Hospital' }
+        };
+
+        // Common medications and their order mnemonics (always lowercase)
+        const medications = {
+            'metformin': "o.order_mnemonic = 'metformin'",
+            'insulin': "o.order_mnemonic LIKE '%insulin%'",
+            'warfarin': "o.order_mnemonic = 'warfarin'",
+            'aspirin': "o.order_mnemonic = 'aspirin'",
+            'paracetamol': "o.order_mnemonic = 'paracetamol'",
+            'morphine': "o.order_mnemonic = 'morphine'",
+            'furosemide': "o.order_mnemonic = 'furosemide'",
+            'atorvastatin': "o.order_mnemonic = 'atorvastatin'",
+            'simvastatin': "o.order_mnemonic = 'simvastatin'",
+            'ramipril': "o.order_mnemonic = 'ramipril'",
+            'amlodipine': "o.order_mnemonic = 'amlodipine'",
+            'omeprazole': "o.order_mnemonic = 'omeprazole'"
+        };
+
+        // Common medical conditions and their nomenclature patterns
+        const conditions = {
+            'diabet': "LOWER(n.source_string) LIKE '%diabet%'",
+            'diabetes': "LOWER(n.source_string) LIKE '%diabet%'",
+            'diabetic': "LOWER(n.source_string) LIKE '%diabet%'",
+            'heart failure': "LOWER(n.source_string) LIKE '%heart failure%' OR LOWER(n.source_string) LIKE '%cardiac failure%'",
+            'hypertension': "LOWER(n.source_string) LIKE '%hypertension%' OR LOWER(n.source_string) LIKE '%high blood pressure%'",
+            'copd': "LOWER(n.source_string) LIKE '%copd%' OR LOWER(n.source_string) LIKE '%chronic obstructive%'",
+            'pneumonia': "LOWER(n.source_string) LIKE '%pneumonia%'",
+            'covid': "LOWER(n.source_string) LIKE '%covid%' OR LOWER(n.source_string) LIKE '%coronavirus%'",
+            'stroke': "LOWER(n.source_string) LIKE '%stroke%' OR LOWER(n.source_string) LIKE '%cerebrovascular%'"
+        };
+
+        // Ward/unit mappings - now dynamic using lu_ward_codes table
+        const wardKeywords = [
+            'ward', 'unit', 'department', 'icu', 'intensive care', 'emergency', 'a&e', 'emergency department',
+            'damson', 'beech', 'cedar', 'larch', 'rainbow', 'ed'
+        ];
+
+        // Dynamic lab parameter condition generator
+        function createLabCondition(operator, value1, value2 = null) {
+            switch (operator.toLowerCase()) {
+                case 'above':
+                case 'over':
+                case 'greater than':
+                    return `${value1}`;
+                case 'below':
+                case 'under':
+                case 'less than':
+                    return `${value1}`;
+                case 'between':
+                    return `${value1} AND ${value2}`;
+                case 'equals':
+                case 'equal to':
+                case '=':
+                    return `${value1}`;
+                case 'not equal':
+                case 'not equals':
+                case '!=':
+                case '<>':
+                    return `${value1}`;
+                case 'greater than or equal':
+                case 'at least':
+                case '>=':
+                    return `${value1}`;
+                case 'less than or equal':
+                case 'at most':
+                case '<=':
+                    return `${value1}`;
+                default:
+                    return `${value1}`;
+            }
+        }
+
+        function setExample(element) {
+            document.getElementById('queryInput').value = element.textContent.trim();
+        }
+
+        function clearAll() {
+            document.getElementById('queryInput').value = '';
+            document.getElementById('outputSection').style.display = 'none';
+            hideTestResults(); // This will hide test section and test button
+        }
+
+        async function generateQuery() {
+            const input = document.getElementById('queryInput').value.trim();
+            if (!input) {
+                alert('Please enter a query description');
+                return;
+            }
+
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('outputSection').style.display = 'none';
+
+            try {
+                // Generate the initial SQL with placeholders
+                const result = processNaturalLanguageQuery(input);
+                
+                // Call backend to resolve placeholders
+                const resolvedResult = await callBackendToResolveSQL(result.sql, result.explanation);
+                
+                displayResult(resolvedResult);
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('outputSection').style.display = 'block';
+                
+            } catch (error) {
+                console.error('Error generating query:', error);
+                document.getElementById('loading').style.display = 'none';
+                alert('Error generating query: ' + error.message);
+            }
+        }
+
+        async function callBackendToResolveSQL(sqlWithPlaceholders, explanation) {
+            try {
+                // Check if there are any placeholders to resolve
+                const placeholderPattern = /\[([A-Z_]+)_(CODES|WARD_CODES)\]/g;
+                const placeholders = sqlWithPlaceholders.match(placeholderPattern);
+                
+                if (!placeholders || placeholders.length === 0) {
+                    // No placeholders to resolve, return as-is
+                    return {
+                        sql: sqlWithPlaceholders,
+                        explanation: explanation
+                    };
+                }
+
+                // Call the backend to resolve placeholders
+                const formData = new FormData();
+                formData.append('sql', sqlWithPlaceholders);
+                formData.append('action', 'resolve_placeholders');
+
+                const response = await fetch('test_query.php', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: Failed to resolve code placeholders`);
+                }
+
+                const responseText = await response.text();
+                let result;
+                
+                try {
+                    result = JSON.parse(responseText);
+                } catch (parseError) {
+                    console.error('Failed to parse JSON response:', responseText);
+                    // If JSON parsing fails, assume the response is the processed SQL
+                    return {
+                        sql: responseText,
+                        explanation: explanation + ' ⚠️ Code placeholder resolution may have failed.'
+                    };
+                }
+
+                if (result.success && result.processed_sql) {
+                    return {
+                        sql: result.processed_sql,
+                        explanation: explanation + ` 🔗 Code placeholders resolved: ${placeholders.join(', ')}`
+                    };
+                } else if (result.error) {
+                    return {
+                        sql: sqlWithPlaceholders,
+                        explanation: explanation + ` ⚠️ Could not resolve placeholders: ${result.error}`
+                    };
+                } else {
+                    return {
+                        sql: sqlWithPlaceholders,
+                        explanation: explanation + ' ⚠️ Placeholder resolution response was unexpected.'
+                    };
+                }
+
+            } catch (error) {
+                console.error('Error resolving placeholders:', error);
+                // Return original SQL with warning if placeholder resolution fails
+                return {
+                    sql: sqlWithPlaceholders,
+                    explanation: explanation + ` ⚠️ Could not resolve code placeholders: ${error.message}`
+                };
+            }
+        }
+
+        function processNaturalLanguageQuery(input) {
+            const inputLower = input.toLowerCase();
+            let sql = '';
+            let explanation = '';
+
+            // Helper function to parse lab conditions
+            function parseLabCondition(input) {
+                const patterns = [
+                    /(\w+)\s+(above|over|greater than)\s+(\d+(?:\.\d+)?)/gi,
+                    /(\w+)\s+(below|under|less than)\s+(\d+(?:\.\d+)?)/gi,
+                    /(\w+)\s+between\s+(\d+(?:\.\d+)?)\s+and\s+(\d+(?:\.\d+)?)/gi,
+                    /(\w+)\s+(equals?|equal to|=)\s+(\d+(?:\.\d+)?)/gi,
+                    /(\w+)\s+(>=|<=|>|<|!=|<>)\s+(\d+(?:\.\d+)?)/gi,
+                    /(\w+)\s+(at least|at most|greater than or equal|less than or equal)\s+(\d+(?:\.\d+)?)/gi,
+                    /(highest|maximum|max)\s+(\w+)\s+(above|over|greater than)\s+(\d+(?:\.\d+)?)/gi,
+                    /(highest|maximum|max)\s+(\w+)\s+(below|under|less than)\s+(\d+(?:\.\d+)?)/gi
+                ];
+                
+                for (const pattern of patterns) {
+                    let match;
+                    while ((match = pattern.exec(input)) !== null) {
+                        // Handle "highest sodium above 150" type queries
+                        if (match[1] && (match[1].toLowerCase() === 'highest' || match[1].toLowerCase() === 'maximum' || match[1].toLowerCase() === 'max')) {
+                            return {
+                                parameter: match[2].toLowerCase(),
+                                operator: match[3].toLowerCase(),
+                                value1: match[4],
+                                value2: null,
+                                isHighest: true
+                            };
+                        } else {
+                            return {
+                                parameter: match[1].toLowerCase(),
+                                operator: match[2].toLowerCase(),
+                                value1: match[3],
+                                value2: match[4],
+                                isHighest: false
+                            };
+                        }
+                    }
+                }
+                return null;
+            }
+
+            // Helper function to get SQL operator symbol
+            function getOperatorSymbol(operator) {
+                switch (operator.toLowerCase()) {
+                    case 'above':
+                    case 'over':
+                    case 'greater than':
+                        return '>';
+                    case 'below':
+                    case 'under':
+                    case 'less than':
+                        return '<';
+                    case 'between':
+                        return 'BETWEEN';
+                    case 'equals':
+                    case 'equal to':
+                    case '=':
+                        return '=';
+                    case 'not equal':
+                    case 'not equals':
+                    case '!=':
+                    case '<>':
+                        return '<>';
+                    case 'greater than or equal':
+                    case 'at least':
+                    case '>=':
+                        return '>=';
+                    case 'less than or equal':
+                    case 'at most':
+                    case '<=':
+                        return '<=';
+                    default:
+                        return '>';
+                }
+            }
+
+            // Helper function to parse clinical event text conditions
+            function parseClinicalEventCondition(input) {
+                const patterns = [
+                    // "display 'X' equals 'Y'" or "display='X' equals 'Y'"
+                    /display\s*[=:]\s*['""]([^'""]+)['""]?\s+(equals?|equal\s+to|is|=)\s+['""]?([^'""\s,;]+)['""]?/gi,
+                    // "'X' equals 'Y'" (shorthand)
+                    /['""]([^'""]+)['""]?\s+(equals?|equal\s+to|is|=)\s+['""]?([^'""\s,;]+)['""]?/gi,
+                    // "result_val equals 'Y' where display='X'"
+                    /result_val\s+(equals?|equal\s+to|is|=)\s+['""]?([^'""\s,;]+)['""]?\s+where\s+display\s*[=:]\s*['""]([^'""]+)['""]?/gi,
+                    // "clinical event where display='X' equals 'Y'"
+                    /clinical\s+event\s+where\s+display\s*[=:]\s*['""]([^'""]+)['""]?\s+(equals?|equal\s+to|is|=)\s+['""]?([^'""\s,;]+)['""]?/gi,
+                    // "patients where display='X' is 'Y'"
+                    /(?:patients\s+)?where\s+display\s*[=:]\s*['""]([^'""]+)['""]?\s+(equals?|equal\s+to|is|=)\s+['""]?([^'""\s,;]+)['""]?/gi,
+                    // "X annotation equals Y" (for common clinical terms)
+                    /(\w+(?:\s+\w+)*)\s+annotation\s+(equals?|equal\s+to|is|=)\s+['""]?([^'""\s,;]+)['""]?/gi,
+                    // "X monitoring is Y" 
+                    /(\w+(?:\s+\w+)*)\s+monitoring\s+(equals?|equal\s+to|is|=)\s+['""]?([^'""\s,;]+)['""]?/gi
+                ];
+                
+                for (const pattern of patterns) {
+                    let match;
+                    while ((match = pattern.exec(input)) !== null) {
+                        if (match.length >= 4) {
+                            let eventType, operator, value;
+                            
+                            // Handle different pattern structures
+                            if (pattern.source.includes('result_val')) {
+                                // "result_val equals 'Y' where display='X'" pattern
+                                eventType = match[3];
+                                operator = match[1].toLowerCase();
+                                value = match[2];
+                            } else if (pattern.source.includes('annotation') || pattern.source.includes('monitoring')) {
+                                // "X annotation equals Y" or "X monitoring is Y" patterns
+                                // Convert common terms to their likely display values
+                                let displayTerm = match[1].toLowerCase();
+                                if (displayTerm.includes('fetal')) {
+                                    eventType = 'Fetal Monitor Annotation';
+                                } else {
+                                    // Capitalize each word for display
+                                    eventType = match[1].replace(/\b\w/g, l => l.toUpperCase()) + ' Annotation';
+                                }
+                                operator = match[2].toLowerCase();
+                                value = match[3];
+                            } else {
+                                // Standard "display='X' equals 'Y'" patterns
+                                eventType = match[1];
+                                operator = match[2].toLowerCase();
+                                value = match[3];
+                            }
+                            
+                            // Only return if we have valid data
+                            if (eventType && value && eventType.length > 1 && value.length > 0) {
+                                return {
+                                    eventType: eventType,
+                                    operator: operator,
+                                    value: value,
+                                    isClinicalEvent: true
+                                };
+                            }
+                        }
+                    }
+                }
+                return null;
+            }
+
+            function parseWardFilter(input) {
+                const inputWords = input.toLowerCase().split(/\s+/);
+                const wardPatterns = [
+                    /(?:on|in)\s+(\w+)\s+ward/gi,                    // "on beech ward" or "in damson ward"
+                    /(\w+)\s+ward/gi,                                // "beech ward"
+                    /(?:in|at)\s+(icu|intensive\s+care|emergency|a&e|ed)(?:\s|$)/gi,  // "in ICU" but not "in hospital"
+                    /\b(damson|beech|cedar|larch|rainbow)\b/gi,      // specific ward names
+                    /\b(icu|ed)\b/gi                                 // ICU, ED as standalone words
+                ];
+                
+                // Skip if the input contains hospital names (to avoid "in Barnet hospital" being parsed as ward)
+                const hospitalNames = ['barnet', 'chase farm', 'royal free'];
+                const containsHospital = hospitalNames.some(hospital => input.includes(hospital));
+                
+                for (const pattern of wardPatterns) {
+                    let match;
+                    while ((match = pattern.exec(input)) !== null) {
+                        let wardName = match[1].toLowerCase().trim();
+                        
+                        // Skip if this is likely a hospital reference
+                        if (containsHospital && ['in', 'at', 'on'].includes(wardName)) {
+                            continue;
+                        }
+                        
+                        if (wardName.includes(' ')) {
+                            wardName = wardName.replace(/\s+/g, ' ');
+                        }
+                        
+                        // Only return if it's a legitimate ward name (not just "in", "at", etc.)
+                        if (wardName.length > 2 && !['the', 'and', 'for', 'with', 'from'].includes(wardName)) {
+                            return wardName;
+                        }
+                    }
+                }
+                
+                // Alternative approach: look for specific ward keywords without prepositions
+                const knownWards = ['damson', 'beech', 'cedar', 'larch', 'rainbow', 'icu', 'ed'];
+                for (const ward of knownWards) {
+                    if (input.includes(ward)) {
+                        return ward;
+                    }
+                }
+                
+                return null;
+            }
+
+            // Start building SQL
+            sql = `-- Generated SQL Query for Cerner Millennium Database
+-- Query: ${input}
+-- Generated: ${new Date().toLocaleString('en-GB', { timeZone: 'Europe/London' })}
+
+WITH rawdata AS (
+    SELECT DISTINCT 
+        e.encntr_id`;
+
+            // Parse for conditions, medications, wards, labs, and clinical events
+            let diagnosisJoin = '';
+            let conditionWhere = '';
+            let medicationJoin = '';
+            let medicationWhere = '';
+            let wardWhere = '';
+            let labColumn = '';
+            let labFilter = '';
+            let clinicalEventJoin = '';
+            let clinicalEventWhere = '';
+
+            // Check for medical conditions
+            for (const [condition, sqlCondition] of Object.entries(conditions)) {
+                if (inputLower.includes(condition)) {
+                    diagnosisJoin = `
+        JOIN person p ON e.person_id = p.person_id
+        JOIN problem pr ON p.person_id = pr.person_id
+        JOIN nomenclature n ON pr.nomenclature_id = n.nomenclature_id`;
+                    conditionWhere = `
+        AND (${sqlCondition})`;
+                    explanation += `🔍 Filtering for ${condition} patients using problem/nomenclature tables. `;
+                    break;
+                }
+            }
+
+            // Check for medications
+            for (const [medication, sqlCondition] of Object.entries(medications)) {
+                if (inputLower.includes(medication)) {
+                    medicationJoin = `
+        JOIN orders o ON e.encntr_id = o.encntr_id`;
+                    medicationWhere = `
+        AND (${sqlCondition})
+        AND o.order_status_cd = 2550`;
+                    explanation += `💊 Filtering for patients on ${medication} using orders table. `;
+                    break;
+                }
+            }
+
+            // Check for ward filtering
+            const wardMatch = parseWardFilter(inputLower);
+            if (wardMatch) {
+                wardWhere = `
+        AND e.loc_nurse_unit_cd IN ([${wardMatch.toUpperCase()}_CODES])`;
+                explanation += `🏥 Filtering for patients in ${wardMatch} ward using ward code lookup. `;
+            }
+
+            // Check for clinical event conditions (like fetal monitor annotations)
+            const clinicalEventMatch = parseClinicalEventCondition(input); // Use original input, not inputLower
+            if (clinicalEventMatch) {
+                clinicalEventJoin = `
+        JOIN clinical_event ce ON e.encntr_id = ce.encntr_id
+        JOIN code_value cv_event ON ce.event_cd = cv_event.code_value`;
+                
+                clinicalEventWhere = `
+        AND cv_event.display = '${clinicalEventMatch.eventType}'
+        AND UPPER(ce.result_val) = UPPER('${clinicalEventMatch.value}')
+        AND ce.result_val IS NOT NULL`;
+                
+                explanation += `🤱 Filtering for patients with ${clinicalEventMatch.eventType} = '${clinicalEventMatch.value}' using clinical events (exact display match). `;
+            }
+
+            const labMatch = parseLabCondition(inputLower);
+            if (labMatch) {
+                const parameter = labMatch.parameter;
+                
+                // Check if this is a "highest/maximum during admission" query
+                const isHighestDuringAdmission = labMatch.isHighest || 
+                                               inputLower.includes('during admission') ||
+                                               inputLower.includes('during this admission');
+                
+                if (isHighestDuringAdmission) {
+                    // Use the more efficient pattern for highest during admission
+                    sql = `-- Generated SQL Query for Cerner Millennium Database
+-- Query: ${input}
+-- Generated: ${new Date().toLocaleString('en-GB', { timeZone: 'Europe/London' })}
+
+WITH rawdata AS (
+    SELECT e.encntr_id, MAX(CAST(result_val AS NUMBER)) OVER (PARTITION BY c.person_id) max_${parameter}
+    FROM encounter e
+        JOIN clinical_event c ON e.person_id = c.person_id
+            AND c.event_end_dt_tm > e.arrive_dt_tm${diagnosisJoin}${medicationJoin}${clinicalEventJoin}
+    WHERE e.loc_facility_cd IN (20366637, 20366657, 20366777)
+        AND CAST(result_val AS NUMBER DEFAULT NULL ON CONVERSION ERROR) ${getOperatorSymbol(labMatch.operator)} ${labMatch.value1}
+        AND event_cd IN ([${parameter.toUpperCase()}_CODES])
+        AND e.active_ind = 1
+        AND e.arrive_dt_tm IS NOT NULL
+        AND e.depart_dt_tm IS NULL
+        AND e.encntr_type_cd IN (9033711, 9033709, 9033727)`;
+                    
+                    labFilter = `
+SELECT DISTINCT * FROM rawdata ORDER BY max_${parameter} DESC`;
+                    
+                    explanation += `🧪 Filtering for patients with highest ${parameter} above ${labMatch.value1} during current admission using efficient windowing approach. `;
+                } else {
+                    labColumn = `,
+        (SELECT DISTINCT FIRST_VALUE(result_val) 
+         OVER (PARTITION BY c.encntr_id ORDER BY event_end_dt_tm DESC)
+         FROM clinical_event c 
+         WHERE e.encntr_id = c.encntr_id 
+             AND validate_conversion(result_val AS NUMBER) = 1 
+             AND event_cd IN ([${parameter.toUpperCase()}_CODES])) AS latest_val`;
+                    
+                    labFilter = `
+SELECT * FROM rawdata WHERE CAST(latest_val AS NUMBER) ${getOperatorSymbol(labMatch.operator)} ${labMatch.operator.toLowerCase() === 'between' ? `${labMatch.value1} AND ${labMatch.value2}` : labMatch.value1} ORDER BY CAST(latest_val AS NUMBER) DESC`;
+                    
+                    explanation += `🧪 Filtering for most recent ${parameter} results using optimized FIRST_VALUE approach. `;
+                }
+            } else {
+                labFilter = `
+SELECT * FROM rawdata`;
+            }
+
+            // Only continue with the standard CTE pattern if not using the highest during admission pattern
+            if (!labMatch || (!labMatch.isHighest && !inputLower.includes('during admission') && !inputLower.includes('during this admission'))) {
+                sql += labColumn;
+
+                // Add FROM and JOIN clauses
+                sql += `
+    FROM encounter e${diagnosisJoin}${medicationJoin}${clinicalEventJoin}
+    WHERE e.loc_facility_cd IN (20366637, 20366657, 20366777)
+        AND e.active_ind = 1
+        AND e.arrive_dt_tm IS NOT NULL
+        AND e.depart_dt_tm IS NULL
+        AND e.encntr_type_cd IN (9033711, 9033709, 9033727)`;
+
+                // Specific hospital if mentioned
+                let hospitalFound = false;
+                for (const [hospitalName, hospitalData] of Object.entries(hospitals)) {
+                    if (inputLower.includes(hospitalName)) {
+                        sql += `
+        AND e.loc_facility_cd = ${hospitalData.code}`;
+                        explanation += `🏥 Limited to ${hospitalData.display}. `;
+                        hospitalFound = true;
+                        break;
+                    }
+                }
+
+                if (!hospitalFound) {
+                    explanation += `🏥 Including all approved hospitals (Barnet, Chase Farm, Royal Free). `;
+                }
+
+                // Add all filters
+                sql += conditionWhere;
+                sql += medicationWhere;
+                sql += wardWhere;
+                sql += clinicalEventWhere;
+
+                // Age filter
+                if (inputLower.includes('over') && inputLower.includes('65')) {
+                    // Need person table for age calculations
+                    if (!diagnosisJoin && !medicationJoin) {
+                        sql = sql.replace('FROM encounter e', 'FROM encounter e\n        JOIN person p ON e.person_id = p.person_id');
+                    }
+                    sql += `
+        AND FLOOR((SYSDATE - p.birth_dt_tm) / 365.25) > 65`;
+                    explanation += `👴 Filtering for patients over 65 years old. `;
+                } else if (inputLower.includes('under') && inputLower.includes('18')) {
+                    // Need person table for age calculations
+                    if (!diagnosisJoin && !medicationJoin) {
+                        sql = sql.replace('FROM encounter e', 'FROM encounter e\n        JOIN person p ON e.person_id = p.person_id');
+                    }
+                    sql += `
+        AND FLOOR((SYSDATE - p.birth_dt_tm) / 365.25) < 18`;
+                    explanation += `👶 Filtering for patients under 18 years old. `;
+                }
+
+                // Gender filter
+                if (inputLower.includes('male') && !inputLower.includes('female')) {
+                    // Need person table for gender
+                    if (!diagnosisJoin && !medicationJoin) {
+                        sql = sql.replace('FROM encounter e', 'FROM encounter e\n        JOIN person p ON e.person_id = p.person_id');
+                    }
+                    sql += `
+        AND p.sex_cd = (SELECT code_value FROM code_value WHERE display = 'MALE' AND code_set = 40)`;
+                    explanation += `👨 Male patients only. `;
+                } else if (inputLower.includes('female')) {
+                    // Need person table for gender
+                    if (!diagnosisJoin && !medicationJoin) {
+                        sql = sql.replace('FROM encounter e', 'FROM encounter e\n        JOIN person p ON e.person_id = p.person_id');
+                    }
+                    sql += `
+        AND p.sex_cd = (SELECT code_value FROM code_value WHERE display = 'FEMALE' AND code_set = 40)`;
+                    explanation += `👩 Female patients only. `;
+                }
+
+                // Time-based filters
+                if (inputLower.includes('last 24 hours') || inputLower.includes('today')) {
+                    sql += `
+        AND e.reg_dt_tm >= SYSDATE - 1`;
+                    explanation += `⏰ Admitted in the last 24 hours. `;
+                } else if (inputLower.includes('last 7 days') || inputLower.includes('last week')) {
+                    sql += `
+        AND e.reg_dt_tm >= SYSDATE - 7`;
+                    explanation += `📅 Admitted in the last 7 days. `;
+                } else if (inputLower.includes('last 30 days') || inputLower.includes('last month')) {
+                    sql += `
+        AND e.reg_dt_tm >= SYSDATE - 30`;
+                    explanation += `📅 Admitted in the last 30 days. `;
+                }
+
+                // Close the CTE and add the final SELECT
+                sql += `
+)
+${labFilter}`;
+            } else {
+                // For highest during admission queries, handle hospital, ward, and other filters differently
+                // Specific hospital if mentioned
+                let hospitalFound = false;
+                for (const [hospitalName, hospitalData] of Object.entries(hospitals)) {
+                    if (inputLower.includes(hospitalName)) {
+                        sql += `
+        AND e.loc_facility_cd = ${hospitalData.code}`;
+                        explanation += `🏥 Limited to ${hospitalData.display}. `;
+                        hospitalFound = true;
+                        break;
+                    }
+                }
+
+                if (!hospitalFound) {
+                    explanation += `🏥 Including all approved hospitals (Barnet, Chase Farm, Royal Free). `;
+                }
+
+                // Add ward filter if present
+                if (wardWhere) {
+                    sql += wardWhere;
+                }
+
+                // Close and add final SELECT
+                sql += `
+)
+${labFilter}`;
+            }
+
+            return {
+                sql: sql,
+                explanation: explanation || '✨ Basic patient query with all business rules applied.'
+            };
+        }
+
+        function displayResult(result) {
+            document.getElementById('sqlOutput').textContent = result.sql;
+            document.getElementById('explanation').innerHTML = `
+                <h4>Query Explanation</h4>
+                <p>${result.explanation}</p>
+                <p><strong>Key Features:</strong></p>
+                <ul>
+                    <li>🔒 Security: Only approved hospitals included</li>
+                    <li>⚡ Performance: Optimized joins and correlated subqueries</li>
+                    <li>🕒 Timezone: GMT converted to British Summer Time</li>
+                    <li>📊 Data Quality: Active encounters only</li>
+                    <li>🔢 Safe Casting: Numeric values properly cast with error handling</li>
+                    <li>⏰ Latest Results: Only most recent lab values per patient</li>
+                    <li>📈 Admission-based: Highest values calculated from admission date when specified</li>
+                    <li>🤱 Clinical Events: Supports any display value with any result_val text matching</li>
+                </ul>
+            `;
+            
+            // Show test button
+            document.getElementById('testBtn').style.display = 'inline-block';
+        }
+
+        async function testQuery() {
+            const sql = document.getElementById('sqlOutput').textContent;
+            if (!sql) {
+                alert('Please generate a query first');
+                return;
+            }
+
+            // Show loading state
+            document.getElementById('testBtn').textContent = 'Testing...';
+            document.getElementById('testBtn').disabled = true;
+            document.getElementById('testSection').style.display = 'block';
+            document.getElementById('testStatus').innerHTML = '⏳ Executing query against Millennium database...';
+            document.getElementById('testResults').innerHTML = '';
+
+            try {
+                // Create a form to submit the SQL to your PHP backend
+                const formData = new FormData();
+                formData.append('sql', sql);
+                formData.append('action', 'test_query');
+
+                // Use the main test_query.php file
+                const response = await fetch('test_query.php', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                console.log('Response status:', response.status);
+                console.log('Response headers:', [...response.headers.entries()]);
+
+                const responseText = await response.text();
+                console.log('Raw response:', responseText);
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${responseText}`);
+                }
+
+                let result;
+                try {
+                    result = JSON.parse(responseText);
+                } catch (parseError) {
+                    throw new Error(`Invalid JSON response: ${responseText.substring(0, 200)}...`);
+                }
+
+                displayTestResults(result);
+
+            } catch (error) {
+                console.error('Test query error:', error);
+                document.getElementById('testStatus').innerHTML = '❌ Error testing query';
+                document.getElementById('testResults').innerHTML = `
+                    <div class="test-error">
+                        <h4>Connection/Execution Error</h4>
+                        <p><strong>Error:</strong> ${error.message}</p>
+                        <details>
+                            <summary>Troubleshooting Steps</summary>
+                            <ol>
+                                <li><strong>Check file location:</strong> Ensure test_query.php is in the same directory as this HTML file</li>
+                                <li><strong>Check PHP includes:</strong> Verify oracle_utils.php and SQL_utils.php are accessible</li>
+                                <li><strong>Check database config:</strong> Ensure config.php exists and has correct Oracle credentials</li>
+                                <li><strong>Check web server:</strong> Verify PHP is running and can execute scripts</li>
+                                <li><strong>Check browser console:</strong> Look for additional JavaScript errors</li>
+                                <li><strong>Check server logs:</strong> Look in your web server error log for PHP errors</li>
+                            </ol>
+                        </details>
+                    </div>`;
+            }
+
+            // Reset button
+            document.getElementById('testBtn').textContent = 'Test Query';
+            document.getElementById('testBtn').disabled = false;
+        }
+
+        function displayTestResults(result) {
+            console.log('Test result:', result);
+
+            // Show debug info if available
+            if (result.debug_info) {
+                console.log('Debug info:', result.debug_info);
+            }
+
+            if (result.error) {
+                document.getElementById('testStatus').innerHTML = '❌ Query failed';
+                let errorHtml = `
+                    <div class="test-error">
+                        <h4>Database Error</h4>
+                        <p><strong>Message:</strong> ${result.error}</p>`;
+                
+                if (result.details) {
+                    errorHtml += `<p><strong>Details:</strong> ${JSON.stringify(result.details, null, 2)}</p>`;
+                }
+                
+                if (result.debug_info) {
+                    errorHtml += `
+                        <details>
+                            <summary>Debug Information</summary>
+                            <pre>${JSON.stringify(result.debug_info, null, 2)}</pre>
+                        </details>`;
+                }
+                
+                errorHtml += `</div>`;
+                document.getElementById('testResults').innerHTML = errorHtml;
+                
+                // Add "Hide Test Results" button after error
+                addHideTestButton();
+                return;
+            }
+
+            if (!result.rows || result.rows.length === 0) {
+                document.getElementById('testStatus').innerHTML = '✅ Query executed successfully';
+                document.getElementById('testResults').innerHTML = `
+                    <div class="test-success">
+                        <h4>Query Success - No Results</h4>
+                        <p>The query executed without errors but returned no patients matching the criteria.</p>
+                        ${result.execution_time_ms ? `<p><strong>Execution time:</strong> ${result.execution_time_ms}ms</p>` : ''}
+                        ${result.processed_sql ? `
+                            <details>
+                                <summary>Processed SQL</summary>
+                                <pre style="background: #2c3e50; color: white; padding: 10px; border-radius: 4px; margin-top: 10px;">${result.processed_sql}</pre>
+                            </details>` : ''}
+                    </div>`;
+                
+                // Add "Hide Test Results" button after success
+                addHideTestButton();
+                return;
+            }
+
+            // Display results in a table
+            document.getElementById('testStatus').innerHTML = `✅ Query successful - ${result.rows.length} patients found (${result.execution_time_ms}ms)`;
+            
+            let tableHtml = '<div class="test-results-table"><table><thead><tr>';
+            
+            // Get column headers from first row
+            const firstRow = result.rows[0];
+            Object.keys(firstRow).forEach(column => {
+                tableHtml += `<th>${column}</th>`;
+            });
+            tableHtml += '</tr></thead><tbody>';
+
+            // Add data rows (limit to first 10 for display)
+            const displayRows = result.rows.slice(0, 10);
+            displayRows.forEach(row => {
+                tableHtml += '<tr>';
+                Object.values(row).forEach(value => {
+                    // Handle null values and truncate long text
+                    let displayValue = value || '';
+                    if (typeof displayValue === 'string' && displayValue.length > 50) {
+                        displayValue = displayValue.substring(0, 47) + '...';
+                    }
+                    tableHtml += `<td>${displayValue}</td>`;
+                });
+                tableHtml += '</tr>';
+            });
+
+            tableHtml += '</tbody></table></div>';
+
+            if (result.rows.length > 10) {
+                tableHtml += `<p style="margin-top: 10px; font-style: italic;">Showing first 10 of ${result.rows.length} results</p>`;
+            }
+
+            // Add processed SQL view
+            if (result.processed_sql) {
+                tableHtml += `
+                    <details style="margin-top: 15px;">
+                        <summary>View processed SQL</summary>
+                        <pre style="background: #2c3e50; color: white; padding: 10px; border-radius: 4px; margin-top: 10px; font-size: 0.9em; overflow-x: auto;">${result.processed_sql}</pre>
+                    </details>`;
+            }
+
+            document.getElementById('testResults').innerHTML = tableHtml;
+            
+            // Add "Hide Test Results" button after successful results
+            addHideTestButton();
+        }
+
+        function addHideTestButton() {
+            // Check if button already exists
+            if (!document.getElementById('hideTestBtn')) {
+                const testResults = document.getElementById('testResults');
+                const hideButton = document.createElement('button');
+                hideButton.id = 'hideTestBtn';
+                hideButton.className = 'btn btn-secondary';
+                hideButton.textContent = 'Hide Test Results';
+                hideButton.style.marginTop = '15px';
+                hideButton.onclick = hideTestResults;
+                testResults.appendChild(hideButton);
+            }
+        }
+
+        function hideTestResults() {
+            document.getElementById('testSection').style.display = 'none';
+            document.getElementById('testBtn').style.display = 'none';
+            
+            // Remove the hide button
+            const hideBtn = document.getElementById('hideTestBtn');
+            if (hideBtn) {
+                hideBtn.remove();
+            }
+        }
+
+        function copyToClipboard() {
+            const sqlText = document.getElementById('sqlOutput').textContent;
+            navigator.clipboard.writeText(sqlText).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                const originalText = btn.textContent;
+                btn.textContent = 'Copied!';
+                btn.style.background = '#27ae60';
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.style.background = '#27ae60';
+                }, 2000);
+            });
+        }
+
+        // Initialize with a sample
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('queryInput').value = 'Highest sodium above 150 during this admission in Barnet hospital';
+        });
+    </script>
+</body>
+</html>

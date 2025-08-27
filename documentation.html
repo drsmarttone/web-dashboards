@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Column Refresh Flow</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .timeline-item {
+            text-align: center;
+            flex: 1;
+        }
+
+        .timeline-time {
+            background: #17a2b8;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            display: inline-block;
+        }
+
+        .phase {
+            margin: 20px 0;
+            border: 2px solid #e74c3c;
+            border-radius: 15px;
+            padding: 30px 20px 20px;
+            background: linear-gradient(135deg, #fff5f5, #ffeaea);
+            position: relative;
+        }
+
+        .phase-title {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #e74c3c;
+            text-align: center;
+            background: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 10px;
+        }
+
+        .step {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #3498db;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            border-left-color: #e74c3c;
+        }
+
+        .step::after {
+            content: "🔍 Click for code";
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 0.8em;
+            color: #666;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .step:hover::after {
+            opacity: 1;
+        }
+
+        .step-number {
+            background: #3498db;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .step-title {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .step-content {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .code-snippet {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 12px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85em;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+
+        .arrow {
+            text-align: center;
+            font-size: 2.5em;
+            color: #e74c3c;
+            margin: 20px 0;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateY(0);
+            }
+
+            40% {
+                transform: translateY(-10px);
+            }
+
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .performance-metrics {
+            background: linear-gradient(135deg, #00b894, #00cec9);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .metric {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .metric-value {
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+
+        .modal-content {
+            background: #2c3e50;
+            margin: 2% auto;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 900px;
+            max-height: 90vh;
+            overflow: hidden;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .close {
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 50%;
+            transition: background 0.3s ease;
+        }
+
+        .close:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .modal-body {
+            padding: 25px;
+            color: #ecf0f1;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .code-section h3 {
+            color: #3498db;
+            margin: 0 0 15px 0;
+        }
+
+        .file-path {
+            background: #34495e;
+            color: #bdc3c7;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .code-block {
+            background: #1a252f;
+            border: 1px solid #34495e;
+            border-radius: 8px;
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.6;
+            overflow-x: auto;
+            margin: 15px 0;
+            white-space: pre-wrap;
+        }
+
+        .refresh-info {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 30px;
+            border-left: 5px solid #17a2b8;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🔄 Dashboard Column Refresh Flow</h1>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-time">T=0s</div>
+                <div>Page Load</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-time">T=1s</div>
+                <div>Cohort Query</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-time">T=2s</div>
+                <div>Parallel Segments</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-time">T=3s</div>
+                <div>Formatting</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-time">T=4s</div>
+                <div>Render Table</div>
+            </div>
+        </div>
+
+        <!-- Phase 1 -->
+        <div class="phase">
+            <div class="phase-title">Phase 1: Initialization & Context Loading</div>
+            <div class="steps">
+                <div class="step" onclick="showCode(1)">
+                    <div class="step-number">1</div>
+                    <div class="step-title">Client Detection</div>
+                    <div class="step-content">
+                        System detects client hostname/IP and maps to PC configuration
+                        <div class="code-snippet">$client = getClientName();</div>
+                    </div>
+                </div>
+                <div class="step" onclick="showCode(2)">
+                    <div class="step-number">2</div>
+                    <div class="step-title">Dashboard Context</div>
+                    <div class="step-content">
+                        Retrieves dashboard_id and ward_cd from SQLite configuration
+                        <div class="code-snippet">$context = getDashboardContextSQLite($client);</div>
+                    </div>
+                </div>
+                <div class="step" onclick="showCode(3)">
+                    <div class="step-number">3</div>
+                    <div class="step-title">Structure Loading</div>
+                    <div class="step-content">
+                        Loads dashboard structure including cohort SQL and column definitions
+                        <div class="code-snippet">$structure = getDashboardStructure($dashboard_id);</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="arrow">⬇️</div>
+
+        <!-- Phase 2 -->
+        <div class="phase">
+            <div class="phase-title">Phase 2: Patient Cohort Resolution</div>
+            <div class="steps">
+                <div class="step" onclick="showCode(4)">
+                    <div class="step-number">4</div>
+                    <div class="step-title">Cohort SQL Generation</div>
+                    <div class="step-content">
+                        Builds cohort query with ward_cd substitution
+                        <div class="code-snippet">$cohort_query = getCohortSQLFromStructure($structure, $ward_cd);</div>
+                    </div>
+                </div>
+                <div class="step" onclick="showCode(5)">
+                    <div class="step-number">5</div>
+                    <div class="step-title">Oracle Execution</div>
+                    <div class="step-content">
+                        Executes cohort query against Oracle database with 5s timeout
+                        <div class="code-snippet">$cohort = getMultipleRows($cohort_query);</div>
+                    </div>
+                </div>
+                <div class="step" onclick="showCode(6)">
+                    <div class="step-number">6</div>
+                    <div class="step-title">CTE Building</div>
+                    <div class="step-content">
+                        Creates Common Table Expression for segment queries
+                        <div class="code-snippet">$cohort_cte = buildCohortCTE($cohort_rows);</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="arrow">⬇️</div>
+
+        <!-- Phase 3 -->
+        <div class="phase">
+            <div class="phase-title">Phase 3: Parallel Column Segment Processing</div>
+            <div class="steps">
+                <div class="step" onclick="showCode(7)">
+                    <div class="step-number">7</div>
+                    <div class="step-title">Segment Loop</div>
+                    <div class="step-content">
+                        Iterates through each dashboard column in parallel
+                        <div class="code-snippet">foreach ($structure as $label => $def)</div>
+                    </div>
+                </div>
+                <div class="step" onclick="showCode(8)">
+                    <div class="step-number">8</div>
+                    <div class="step-title">SQL Compilation</div>
+                    <div class="step-content">
+                        Compiles segment SQL with placeholders replaced
+                        <div class="code-snippet">$sql = compileSegmentQuery($label, $def, $cohort_cte, $encntr_ids);
+                        </div>
+                    </div>
+                </div>
+                <div class="step" onclick="showCode(9)">
+                    <div class="step-number">9</div>
+                    <div class="step-title">Oracle Execution</div>
+                    <div class="step-content">
+                        Executes segment query with 5s timeout per column
+                        <div class="code-snippet">$result = getOracleRowsWithErrors($sql, $conn, timeout_ms: 5000);
+                        </div>
+                    </div>
+                </div>
+                <div class="step" onclick="showCode(10)">
+                    <div class="step-number">10</div>
+                    <div class="step-title">Error Handling</div>
+                    <div class="step-content">
+                        Captures timeouts and errors, provides fallback values
+                        <div class="code-snippet">if ($result['error']) { /* handle error */ }</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="performance-metrics">
+            <h3>⚡ Performance Characteristics</h3>
+            <div class="metrics-grid">
+                <div class="metric">
+                    <div class="metric-value">~1-2s</div>
+                    <div>Cohort Query Time</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">5s</div>
+                    <div>Max Timeout/Column</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">Parallel</div>
+                    <div>Column Processing</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">~50-200ms</div>
+                    <div>Avg Column Time</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="arrow">⬇️</div>
+
+        <!-- Phase 4 -->
+        <div class="phase">
+            <div class="phase-title">Phase 4: Data Formatting & Styling</div>
+            <div class="steps">
+                <div class="step" onclick="showCode(11)">
+                    <div class="step-number">11</div>
+                    <div class="step-title">Formatter Detection</div>
+                    <div class="step-content">
+                        Checks if column has custom formatter defined
+                        <div class="code-snippet">if (!empty($def['formatter']))</div>
+                    </div>
+                </div>
+                <div class="step" onclick="showCode(12)">
+                    <div class="step-number">12</div>
+                    <div class="step-title">CTE Building</div>
+                    <div class="step-content">
+                        Creates formatter CTE with raw segment data
+                        <div class="code-snippet">$cte = buildFormatterCTE($segment_data);</div>
+                    </div>
+                </div>
+                <div class="step" onclick="showCode(13)">
+                    <div class="step-number">13</div>
+                    <div class="step-title">Style Application</div>
+                    <div class="step-content">
+                        Applies formatting rules for styling and text
+                        <div class="code-snippet">$formatted_data = applyFormatter($raw_data, $formatter_sql);</div>
+                    </div>
+                </div>
+                <div class="step" onclick="showCode(14)">
+                    <div class="step-number">14</div>
+                    <div class="step-title">Result Assembly</div>
+                    <div class="step-content">
+                        Assembles final column data with text, style, and suffix
+                        <div class="code-snippet">$segment_results[$label][$eid] = ['value' => $text, 'style' =>
+                            $style];</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="arrow">⬇️</div>
+
+        <!-- Phase 5 -->
+        <div class="phase">
+            <div class="phase-title">Phase 5: Table Rendering & Display</div>
+            <div class="steps">
+                <div class="step" onclick="showCode(15)">
+                    <div class="step-number">15</div>
+                    <div class="step-title">Row Building</div>
+                    <div class="step-content">
+                        Constructs table rows for each patient encounter
+                        <div class="code-snippet">foreach ($cohort as $patient) { $rows[] = $row; }</div>
+                    </div>
+                </div>
+                <div class="step" onclick="showCode(16)">
+                    <div class="step-number">16</div>
+                    <div class="step-title">Table Rendering</div>
+                    <div class="step-content">
+                        Renders HTML table with styling and interactions
+                        <div class="code-snippet">echo render_simple_table($rows, include_inspector: true);</div>
+                    </div>
+                </div>
+                <div class="step" onclick="showCode(17)">
+                    <div class="step-number">17</div>
+                    <div class="step-title">Auto-refresh Setup</div>
+                    <div class="step-content">
+                        Initiates JavaScript timer for periodic refresh
+                        <div class="code-snippet">setInterval(() => location.reload(), refresh_interval);</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="refresh-info">
+            <h3>🔄 Refresh Triggers</h3>
+            <ul>
+                <li><strong>Auto-refresh:</strong> JavaScript timer (configurable interval, default 30s)</li>
+                <li><strong>Manual refresh:</strong> Browser refresh or F5</li>
+                <li><strong>Settings change:</strong> Dashboard or ward selection triggers immediate refresh</li>
+                <li><strong>Error recovery:</strong> Failed segments retry on next refresh cycle</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">Code Details</h2>
+                <button class="close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        const codeExamples = {
+            1: {
+                title: 'Client Detection - Step 1',
+                content: `
+                    <div class="file-path">dashboard_shared_utils.php</div>
+                    <h3>getClientName() Function</h3>
+                    <div class="code-block">function getClientName() {
+    $client_ip = $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1';
+    $host = gethostbyaddr($client_ip);
+    $clientName = ($host !== $client_ip) ? explode('.', $host)[0] : $client_ip;
+    return str_replace('-', '_', $clientName); 
+}</div>
+                    <p style="color: #95a5a6; margin-top: 10px;">This function extracts the client hostname from the IP address.<br>Example: BA6-PC-001.hospital.local becomes BA6_PC_001</p>
+                `
+            },
+            2: {
+                title: 'Dashboard Context Loading - Step 2',
+                content: `
+                    <div class="file-path">settings_utils.php</div>
+                    <h3>getDashboardContextSQLite() Function</h3>
+                    <div class="code-block">function getDashboardContextSQLite($client): array {
+    $sql = "SELECT pf.dashboard_id, pf.location_cd as ward_cd,
+                   pf.location as ward_name, d.title as dashboard_name
+            FROM pc_functions pf
+            LEFT JOIN dashboards d ON pf.dashboard_id = d.id
+            WHERE pf.pc_name = ? LIMIT 1";
+    
+    $result = getMultipleRowsSQLite($sql, [$client]);
+    return $result ? $result[0] : ['dashboard_id' => null, 'ward_cd' => null];
+}</div>
+                `
+            },
+            3: {
+                title: 'Dashboard Structure Loading - Step 3',
+                content: `
+                    <div class="file-path">psd.php</div>
+                    <h3>getDashboardStructure() Function</h3>
+                    <div class="code-block">function getDashboardStructure(?int $dashboard_id = null): array {
+    // Fetch core dashboard metadata
+    $meta_sql = "SELECT title, group_sql FROM dashboards WHERE id = :dashboard_id";
+    $meta_rows = getMultipleRowsSQLite($meta_sql, [':dashboard_id' => $dashboard_id]);
+
+    $structure = [
+        '_name' => $meta['title'] ?? '[Untitled]',
+        '_cohort' => trim($meta['group_sql']),
+        '_ttl' => 300,
+    ];
+
+    // Fetch column definitions
+    $col_sql = "SELECT * FROM dashboard_columns 
+               WHERE dashboard_id = :dashboard_id AND include = 1 
+               ORDER BY column_position";
+    $columns = getMultipleRowsSQLite($col_sql, [':dashboard_id' => $dashboard_id]);
+
+    foreach ($columns as $row) {
+        $title = $row['column_title'] ?? null;
+        $structure[$title] = [
+            'sql_segment_id' => (int)$row['sql_segment_id'],
+            'refresh_rate' => (int)$row['refresh_rate'],
+            'formatter' => generateFormatterSQL($row)
+        ];
+    }
+    return $structure;
+}</div>
+                `
+            },
+            4: {
+                title: 'Cohort SQL Generation - Step 4',
+                content: `
+                    <div class="file-path">psd.php</div>
+                    <h3>getCohortSQLFromStructure() Function</h3>
+                    <div class="code-block">function getCohortSQLFromStructure(array $structure, int $ward_cd): string {
+    $cohort_sql = $structure['_cohort'] ?? '';
+    
+    if (is_array($cohort_sql)) {
+        $cohort_sql = $cohort_sql['sql'] ?? '';
+    }
+
+    // Replace ward placeholders
+    $cohort_sql = str_replace(['[ward_cd]', '{{ward_cd}}'], (string)$ward_cd, $cohort_sql);
+    return $cohort_sql;
+}</div>
+                    <h3>Example Query Transformation</h3>
+                    <div class="code-block">-- Before:
+WHERE el.location_cd = [ward_cd] AND e.active_ind = 1
+
+-- After (ward_cd = 20417393):
+WHERE el.location_cd = 20417393 AND e.active_ind = 1</div>
+                `
+            },
+            5: {
+                title: 'Oracle Execution - Step 5',
+                content: `
+                    <div class="file-path">oracle_utils.php</div>
+                    <h3>getOracleRowsWithErrors() Function</h3>
+                    <div class="code-block">function getOracleRowsWithErrors(string $sql, array $params = [], 
+                                         string $log_label = '', $conn = null, 
+                                         ?int $timeout_ms = null): array {
+    $effective_timeout = is_null($timeout_ms) ? 0 : (int)$timeout_ms;
+    $result = ['rows' => [], 'error' => null, 'details' => null];
+
+    $conn = $conn ?: connectToOracle('dashboard');
+    $stid = oci_parse($conn, $sql);
+
+    // Apply timeout
+    if (function_exists('oci_set_call_timeout') && $effective_timeout > 0) {
+        oci_set_call_timeout($conn, $effective_timeout);
+    }
+
+    // Execute with timing
+    $execStart = microtime(true);
+    $execOk = @oci_execute($stid);
+    $execDurationMs = (microtime(true) - $execStart) * 1000;
+
+    if (!$execOk) {
+        $e = oci_error($stid);
+        $result['error'] = "ORA-{$e['code']}: {$e['message']}";
+        return $result;
+    }
+
+    while ($row = oci_fetch_assoc($stid)) {
+        $result['rows'][] = $row;
+    }
+    return $result;
+}</div>
+                `
+            },
+            6: {
+                title: 'CTE Building - Step 6',
+                content: `
+                    <div class="file-path">psd.php</div>
+                    <h3>buildCohortCTE() Function</h3>
+                    <div class="code-block">function buildCohortCTE(array $rows): string {
+    $cte_lines = array_map(function($row) {
+        $cols = [];
+        foreach ($row as $col => $val) {
+            $escaped = $val === null ? 'NULL' : "'" . str_replace("'", "''", (string)$val) . "'";
+            $cols[] = "$escaped AS \\"$col\\"";
+        }
+        return 'SELECT ' . implode(', ', $cols) . ' FROM DUAL';
+    }, $rows);
+    
+    return "WITH cohort AS (\\n    " . implode("\\n    UNION ALL\\n    ", $cte_lines) . "\\n)";
+}</div>
+                    <h3>Example CTE Output</h3>
+                    <div class="code-block">WITH cohort AS (
+    SELECT '164848456' AS "ENCNTR_ID", 'Smith, John' AS "PATIENT_NAME" FROM DUAL
+    UNION ALL
+    SELECT '164848457' AS "ENCNTR_ID", 'Jones, Mary' AS "PATIENT_NAME" FROM DUAL
+)</div>
+                `
+            },
+            7: {
+                title: 'Segment Processing Loop - Step 7',
+                content: `
+                    <div class="file-path">psd.php - resolve_all_segments()</div>
+                    <h3>Main Segment Processing Loop</h3>
+                    <div class="code-block">foreach ($structure as $label => $def) {
+    if (str_starts_with($label, '_')) continue; // Skip metadata
+
+    perfStart("segment:$label");
+    $t0 = microtime(true);
+
+    // Compile the segment query
+    $sql = compileSegmentQuery($label, $def, $cohort_cte, $encntr_ids);
+    
+    if (!$sql) {
+        $debug_errors[] = ['segment_label' => $label, 'error' => "No SQL defined"];
+        $segment_results[$label] = [];
+        continue;
+    }
+
+    // Execute the segment query with 5s timeout
+    $result = getOracleRowsWithErrors(
+        sql        : $sql,
+        conn       : $conn,
+        timeout_ms : 5000
+    );
+
+    // Process results or handle errors...
+    $segment_timings[$label] = (microtime(true) - $t0) * 1000;
+    perfEnd("segment:$label");
+}</div>
+                `
+            },
+            8: {
+                title: 'SQL Compilation - Step 8',
+                content: `
+                    <div class="file-path">psd.php</div>
+                    <h3>compileSegmentQuery() Function</h3>
+                    <div class="code-block">function compileSegmentQuery(string $label, array $def, 
+                            string $cohort_cte, array $encntr_ids): ?string {
+    // Legacy SQL support
+    if (isset($def['sql'])) {
+        return $def['sql'];
+    }
+
+    // Modular SQL using segment expressions
+    if (!empty($def['sql_segment_id'])) {
+        $segment_metadata = getSegmentExpressionsById((int)$def['sql_segment_id']);
+        $value_expr = $segment_metadata['segment_value_expr'] ?? null;
+        $dt_expr = $segment_metadata['segment_dt_expr'] ?? null;
+    }
+
+    if (!$value_expr) return null;
+
+    $value_expr = ensureWrappedExpression($value_expr);
+    $dt_expr = (!$dt_expr || strtolower($dt_expr) === 'null') ? 'NULL' : 
+               ensureWrappedExpression($dt_expr);
+
+    return $cohort_cte . "\\nSELECT encntr_id, $value_expr AS segment_value, " .
+           "TO_CHAR($dt_expr, 'YYYY-MM-DD HH24:MI:SS') AS segment_dt_tm FROM cohort a";
+}</div>
+                `
+            },
+            9: {
+                title: 'Segment Execution - Step 9',
+                content: `
+                    <div class="file-path">psd.php - resolve_all_segments()</div>
+                    <h3>Individual Segment Execution with Timeout</h3>
+                    <div class="code-block">$result = getOracleRowsWithErrors(
+    sql        : $sql,
+    conn       : $conn,
+    timeout_ms : 5000  // 5 second timeout per column
+);
+
+if ($result['error']) {
+    $isTimeout = str_contains($result['error'], 'timed out');
+    $debug_errors[] = ['segment_label' => $label, 'error' => $result['error']];
+    
+    // Create fallback entries for all encounters
+    foreach ($encntr_ids as $eid) {
+        $segment_results[$label][$eid] = [
+            'value'  => defined('develop_mode') && develop_mode ? 
+                       ($isTimeout ? 'timeout' : 'error') : '',
+            'style'  => $isTimeout ? 'timeout' : 'error'
+        ];
+    }
+    continue;
+}</div>
+                `
+            },
+            10: {
+                title: 'Error Handling - Step 10',
+                content: `
+                    <div class="file-path">psd.php - resolve_all_segments()</div>
+                    <h3>Comprehensive Error Handling</h3>
+                    <div class="code-block">if ($result['error']) {
+    $isTimeout = str_contains($result['error'], 'timed out');
+    $debug_errors[] = ['segment_label' => $label, 'error' => $result['error']];
+    
+    // Create fallback styling for all encounters
+    foreach ($encntr_ids as $eid) {
+        $segment_results[$label][$eid] = [
+            'value'  => defined('develop_mode') && develop_mode ? 
+                       ($isTimeout ? 'timeout' : 'error') : '',
+            'style'  => $isTimeout ? 'timeout' : 'error'
+        ];
+    }
+    
+    error_log("[Dashboard] Segment '$label' failed: " . $result['error']);
+    continue;
+}</div>
+                    <h3>CSS Error Styling</h3>
+                    <div class="code-block">.timeout {
+    background-color: #fff3cd !important; /* Yellow */
+    color: #856404 !important;
+    font-style: italic;
+}
+
+.error {
+    background-color: #f8d7da !important; /* Red */
+    color: #721c24 !important;
+    font-weight: bold;
+}</div>
+                `
+            },
+            11: {
+                title: 'Formatter Detection - Step 11',
+                content: `
+                    <div class="file-path">psd.php</div>
+                    <h3>Formatter Detection Logic</h3>
+                    <div class="code-block">if (!empty($def['formatter'])) {
+    $formatted_data = applyFormatter($raw_data, $def['formatter'], $label);
+    
+    if ($formatted_data['success']) {
+        $segment_results[$label] = $formatted_data['data'];
+    } else {
+        $segment_results[$label] = $formatted_data['data'];
+        $debug_errors[] = [
+            'segment_label' => $label,
+            'error' => $formatted_data['formatted_error_string'] ?? '(No message)'
+        ];
+    }
+} else {
+    // No formatter - use raw data
+    foreach ($raw_data as $eid => $data) {
+        $segment_results[$label][$eid] = [
+            'value'  => $data['segment_value'] ?? '',
+            'dt'     => $data['segment_dt_tm'] ?? null,
+            'suffix' => '',
+            'style'  => ''
+        ];
+    }
+}</div>
+                `
+            },
+            12: {
+                title: 'Formatter CTE Building - Step 12',
+                content: `
+                    <div class="file-path">psd.php</div>
+                    <h3>buildFormatterCTE() Function</h3>
+                    <div class="code-block">function buildFormatterCTE(array $segment_data): string {
+    $lines = array_map(function ($encntr_id, $data) {
+        $val = $data['segment_value'] === null ? 'NULL' : 
+               "'" . str_replace("'", "''", $data['segment_value']) . "'";
+
+        $raw_dt = $data['segment_dt_tm'];
+        if ($raw_dt === null) {
+            $dt = 'CAST(NULL AS DATE)';
+        } else {
+            $dt_obj = date_create($raw_dt);
+            $dt_str = $dt_obj ? $dt_obj->format('Y-m-d H:i:s') : null;
+            $dt = $dt_str ? "TO_DATE('$dt_str', 'YYYY-MM-DD HH24:MI:SS')" : 
+                           'CAST(NULL AS DATE)';
+        }
+
+        return "SELECT $encntr_id AS encntr_id, $val AS segment_value, " .
+               "$dt AS segment_dt_tm FROM DUAL";
+    }, array_keys($segment_data), $segment_data);
+
+    return "WITH raw_data AS (\\n    " . 
+           implode("\\n    UNION ALL\\n    ", $lines) . "\\n)";
+}</div>
+                `
+            },
+            13: {
+                title: 'Style Application - Step 13',
+                content: `
+                    <div class="file-path">psd.php</div>
+                    <h3>applyFormatter() Function</h3>
+                    <div class="code-block">function applyFormatter(array $segment_data, string $formatter_sql, 
+                        string $label = ''): array {
+    try {
+        $cte = buildFormatterCTE($segment_data);
+        $full_sql = $cte . "\\n" . $formatter_sql;
+
+        $rows = getMultipleRowsWithDebug($full_sql, [], "formatter:$label");
+
+        $result = [];
+        foreach ($rows as $row) {
+            $id = $row['ENCNTR_ID'];
+            
+            $text   = trim($row['SEGMENT_TEXT'] ?? '') ?: $original_value;
+            $suffix = trim($row['SEGMENT_SUFFIX'] ?? '');
+            $style  = trim($row['SEGMENT_STYLE'] ?? '');
+
+            $result[$id] = [
+                'value'  => $text,
+                'suffix' => $suffix,
+                'style'  => $style
+            ];
+        }
+
+        return ['success' => true, 'data' => $result];
+    } catch (Throwable $e) {
+        return buildFormatterErrorResponse($e, $label, $full_sql, $segment_data);
+    }
+}</div>
+                `
+            },
+            14: {
+                title: 'Result Assembly - Step 14',
+                content: `
+                    <div class="file-path">psd.php</div>
+                    <h3>Final Result Structure</h3>
+                    <div class="code-block">// Example final result structure
+$segment_results = [
+    'Patient Name' => [
+        164848456 => ['value' => 'Smith, John', 'style' => ''],
+        164848457 => ['value' => 'Jones, Mary', 'style' => '']
+    ],
+    'Weight' => [
+        164848456 => ['value' => '82.5', 'suffix' => 'kg', 'style' => 'normal'],
+        164848457 => ['value' => '68.2', 'suffix' => 'kg (5 days)', 'style' => 'overdue']
+    ]
+];
+
+$segment_timings = [
+    'Patient Name' => 45.2,  // milliseconds
+    'Weight' => 127.8,
+    '_cohort_warmup' => 892.1
+];</div>
+                `
+            },
+            15: {
+                title: 'Row Building - Step 15',
+                content: `
+                    <div class="file-path">psd.php</div>
+                    <h3>Table Row Construction</h3>
+                    <div class="code-block">perfStart("Build rows for table");
+$rows = [];
+
+foreach ($cohort as $patient) {
+    $encntr_id = $patient['ENCNTR_ID'];
+    $row = [];
+    
+    foreach ($segment_results as $label => $segments) {
+        $seg = $segments[$encntr_id] ?? ['value' => '', 'suffix' => '', 'style' => ''];
+        
+        $row[$label] = [
+            'text' => trim(($seg['value'] ?? '') . ' ' . ($seg['suffix'] ?? '')),
+            'style' => $seg['style'] ?? ''
+        ];
+    }
+    $rows[] = $row;
+}
+
+perfEnd("Build rows for table");</div>
+                `
+            },
+            16: {
+                title: 'Table Rendering - Step 16',
+                content: `
+                    <div class="file-path">render_table.php</div>
+                    <h3>render_simple_table() Function</h3>
+                    <div class="code-block">function render_simple_table(array $rows, bool $include_inspector = false): string {
+    if (empty($rows)) return '<p>No data available.</p>';
+
+    $html = '<div class="table-container"><table><thead><tr>';
+    
+    // Render headers
+    foreach (array_keys($rows[0]) as $col) {
+        $safe = htmlspecialchars($col);
+        $label = str_replace('_', '<br>', $safe);
+        $html .= "<th>$label</th>";
+    }
+    $html .= '</tr></thead><tbody>';
+
+    // Render rows
+    foreach ($rows as $row) {
+        $html .= '<tr>';
+        foreach ($row as $key => $val) {
+            if (is_array($val) && array_key_exists('text', $val)) {
+                $text = trim($val['text']) === '' ? '&nbsp;' : $val['text'];
+                $style = $val['style'] ?? '';
+                $attr = $style ? ' class="' . htmlspecialchars($style) . '"' : '';
+                $escaped = htmlspecialchars($text, ENT_QUOTES);
+                $html .= "<td$attr>$escaped</td>";
+            }
+        }
+        $html .= '</tr>';
+    }
+    
+    return $html . '</tbody></table></div>';
+}</div>
+                `
+            },
+            17: {
+                title: 'Auto-refresh Setup - Step 17',
+                content: `
+                    <div class="file-path">views/layout_header_new.php</div>
+                    <h3>JavaScript Auto-refresh Implementation</h3>
+                    <div class="code-block">// Auto-refresh functionality
+let refreshInterval = 30000; // 30 seconds default
+let refreshTimer = null;
+
+function startAutoRefresh() {
+    if (refreshTimer) clearInterval(refreshTimer);
+    
+    refreshTimer = setInterval(() => {
+        console.log('Auto-refreshing dashboard...');
+        location.reload();
+    }, refreshInterval);
+}
+
+function setRefreshInterval(seconds) {
+    refreshInterval = seconds * 1000;
+    startAutoRefresh();
+}
+
+// Start on page load
+document.addEventListener('DOMContentLoaded', () => {
+    startAutoRefresh();
+    
+    // Pause when tab hidden
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+            clearInterval(refreshTimer);
+        } else {
+            startAutoRefresh();
+        }
+    });
+});</div>
+                `
+            }
+        };
+
+        function showCode(stepNum) {
+            const modal = document.getElementById('modal');
+            const title = document.getElementById('modalTitle');
+            const body = document.getElementById('modalBody');
+
+            const data = codeExamples[stepNum];
+            if (data) {
+                title.textContent = data.title;
+                body.innerHTML = data.content;
+                modal.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function () {
+            document.getElementById('modal').addEventListener('click', function (e) {
+                if (e.target === this) closeModal();
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') closeModal();
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,586 @@
+/* Auto-generated dashboard styles: 2025-08-18T12:11:15+02:00 */
+
+.item_done {
+  background-color: palegreen; color: #2e7d32; font-size: 24px; font-weight: bold; display: flex; align-items: center; justify-content: center; padding: 8px;
+}
+
+.overdue {
+  box-shadow: inset 0 0 2px 2px #007bff;
+padding: 4px 8px;
+}
+
+.cnormal {
+  color: #98fb98; font-size: 20px; text-align: center;
+}
+
+.center_plain {
+  background-color: #f1f1f1; color: black; font-size: 40px; font-family: Arial, Helvetica,sans-serif;
+}
+
+.left_plain {
+  background-color: grey; font-size: 20px; text-align: left;
+}
+
+.anon {
+  cursor: pointer;
+}
+
+.gradient_success {
+  background: linear-gradient(135deg, #d4edda, #c3e6cb); color: #155724;
+}
+
+.gradient_warning {
+  background: linear-gradient(135deg, #fff3cd, #ffeaa7); color: #856404;
+}
+
+.gradient_danger {
+  background: linear-gradient(135deg, #f8d7da, #fab1a0); color: #721c24;
+}
+
+.glow_green {
+  background-color: #d4edda; color: #155724; box-shadow: 0 0 15px rgba(40, 167, 69, 0.7), inset 0 0 10px rgba(40, 167, 69, 0.3); border-radius: 6px; padding: 8px; font-weight: bold; border: 1px solid rgba(40, 167, 69, 0.4);
+}
+
+.glow_red {
+  background-color: #f8d7da; color: #721c24; box-shadow: 0 0 10px rgba(220, 53, 69, 0.5); animation: glow-red 2s ease-in-out infinite alternate;
+}
+
+.glow_amber {
+  background-color: #fff3cd; color: #856404; box-shadow: 0 0 10px rgba(255, 193, 7, 0.5); animation: glow-amber 2s ease-in-out infinite alternate;
+}
+
+.pulse_urgent {
+  background-color: #dc3545; color: white; animation: pulse-urgent 1s infinite; font-weight: bold;
+}
+
+.flash_critical {
+  animation: flash-critical 0.5s infinite alternate;
+font-weight: bold;
+}
+
+.heartbeat {
+  animation: heartbeat 1.5s ease-in-out infinite; color: #dc3545;
+}
+
+.progress_low {
+  background: linear-gradient(90deg, #28a745 var(--progress, 0%), #e9ecef var(--progress, 0%)); color: white; position: relative;
+}
+
+.progress_medium {
+  background: linear-gradient(90deg, #ffc107 var(--progress, 0%), #e9ecef var(--progress, 0%)); color: black; position: relative;
+}
+
+.progress_high {
+  background: linear-gradient(90deg, #dc3545 var(--progress, 0%), #e9ecef var(--progress, 0%)); color: white; position: relative;
+}
+
+.temp_cold {
+  background-color: #e3f2fd; color: #0d47a1; border: 2px solid #2196f3; font-weight: bold;
+}
+
+.temp_normal {
+  background-color: #e8f5e8; color: #2e7d32; border: 2px solid #4caf50; font-weight: bold;
+}
+
+.temp_warm {
+  background-color: #fff3e0; color: #ef6c00; border: 2px solid #ff9800; font-weight: bold;
+}
+
+.temp_hot {
+  background-color: #ffebee; color: #c62828; border: 2px solid #f44336; font-weight: bold; animation: pulse-warm 2s infinite;
+}
+
+.status_complete {
+  background-color: #d4edda; color: #155724; position: relative; padding-left: 25px;
+}
+
+.status_pending {
+  background-color: #fff3cd; color: #856404; position: relative; padding-left: 25px;
+}
+
+.status_overdue {
+  background-color: #f8d7da;
+color: #721c24;
+position: relative;
+padding-left: 25px;
+animation: urgent-blink 1s infinite;
+}
+
+.status_missing {
+  background-color: #f1f1f1; color: #6c757d; position: relative; padding-left: 25px;
+}
+
+.risk_minimal {
+  background: linear-gradient(135deg, #d4edda, #c3e6cb);
+color: #155724;
+font-size: 12px;
+font-weight: bold;
+text-transform: uppercase;
+}
+
+.risk_low {
+  background: linear-gradient(135deg, #d1ecf1, #bee5eb);
+color: #0c5460;
+font-size: 12px;
+font-weight: bold;
+text-transform: uppercase;
+}
+
+.risk_moderate {
+  background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+color: #856404;
+font-size: 12px;
+font-weight: bold;
+text-transform: uppercase;
+}
+
+.risk_high {
+  background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+color: #721c24;
+font-size: 12px;
+font-weight: bold;
+text-transform: uppercase;
+}
+
+.risk_critical {
+  background: linear-gradient(135deg, #dc3545, #c82333); color: white; padding: 4px 8px; font-size: 12px; font-weight: bold; text-transform: uppercase; animation: critical-pulse 1s infinite;
+}
+
+.time_fresh {
+  border-left: 4px solid #28a745;
+}
+
+.time_stale {
+  border-left: 4px solid #ffc107;
+}
+
+.time_old {
+  border-left: 4px solid #dc3545;
+}
+
+.vital_normal {
+  background-color: #e8f5e8; color: #2e7d32; border: 2px solid #4caf50; border-radius: 12px; font-weight: bold; font-size: 16px;
+}
+
+.vital_concern {
+  background-color: #fff3e0;
+color: #ef6c00;
+border: 2px solid #ff9800;
+border-radius: 12px;
+font-weight: bold;
+font-size: 16px;
+animation: concern-pulse 2s infinite;
+}
+
+.vital_critical {
+  background-color: #ffebee;
+color: #c62828;
+border: 2px solid #f44336;
+border-radius: 12px;
+font-weight: bold;
+font-size: 16px;
+animation: critical-flash 1s infinite;
+}
+
+.score_excellent {
+  background: radial-gradient(circle, #4caf50, #388e3c); color: white; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;
+}
+
+.score_good {
+  background: radial-gradient(circle, #8bc34a, #689f38); color: white; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;
+}
+
+.score_average {
+  background: radial-gradient(circle, #ffc107, #f57c00); color: black; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;
+}
+
+.score_poor {
+  background: radial-gradient(circle, #ff5722, #d84315); color: white; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;
+}
+
+.score_critical {
+  background: radial-gradient(circle, #f44336, #c62828); color: white; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; animation: critical-spin 2s infinite;
+}
+
+.hover_highlight {
+  transition: all 0.3s ease; cursor: pointer;
+}
+
+.clickable_cell {
+  cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.expandable {
+  cursor: pointer; position: relative; overflow: hidden; transition: all 0.3s ease;
+}
+
+.data_verified {
+  background-color: #e8f5e8; color: #2e7d32; border: 2px solid #4caf50; position: relative;
+}
+
+.data_estimated {
+  background-color: #e3f2fd; color: #1565c0; border: 2px dashed #2196f3; position: relative;
+}
+
+.data_provisional {
+  background-color: #fff3e0; color: #ef6c00; border: 2px dotted #ff9800; position: relative;
+}
+
+.data_error {
+  background-color: #ffebee; color: #c62828; border: 2px solid #f44336; position: relative; animation: error-shake 0.5s;
+}
+
+.trend_up {
+  background-color: #e8f5e8; color: #2e7d32; position: relative; padding-right: 20px;
+}
+
+.trend_down {
+  background-color: #ffebee; color: #c62828; position: relative; padding-right: 20px;
+}
+
+.trend_stable {
+  background-color: #e3f2fd; color: #1565c0; position: relative; padding-right: 20px;
+}
+
+.compact_badge {
+  background-color: #6c757d;
+color: white;
+border-radius: 12px;
+font-size: 0.8em;
+font-weight: bold;
+text-transform: uppercase;
+display: inline-block;
+}
+
+.compact_pill {
+  background-color: #007bff; color: white; border-radius: 20px; padding: 4px 12px; font-size: 12px; font-weight: bold; display: inline-block;
+}
+
+.compact_tag {
+  background-color: #28a744; color: white; border-radius: 4px; padding: 2px 6px; font-size: 10px; font-weight: bold; text-transform: uppercase; display: inline-block;
+}
+
+.temperature_heatmap {
+  chart: heatmap min:32 max:42 ranges:cold:35-36,normal:36-37.5,warm:37.5-38.5,hot:38.5-42; base: if value in range(35-36) then 'temp_cold' else if value in range(36-37.5) then 'temp_normal' else if value in range(37.5-38.5) then 'temp_warm' else 'temp_hot';
+}
+
+.icon_check::before {
+  color: #28a745; font-size: 16px; font-weight: bold; content: "✓";
+}
+
+.icon_warning::before {
+  content: "⚠"; color: black; font-size: 16px; font-weight: bold; padding-right: 0.4em;
+}
+
+.icon_error::before {
+  content: "✗ "; color: #dc3545; font-size: 16px; font-weight: bold;
+}
+
+.icon_clock {
+  position: relative; padding-right: 1.2em; /* reserve space for icon */
+}
+
+.icon_clock::before {
+  content: "🕐"; color: #6c757d; font-size: 14px;
+}
+
+.icon_clock::after {
+  content: "🕐"; position: absolute; right: 0.2em; top: 50%; transform: translateY(-50%); color: #6c757d; font-size: 14px;
+}
+
+.icon_trend_up::after {
+  content: "↗"; color: #28a745; font-size: 16px; font-weight: bold;
+}
+
+.icon_trend_down::before {
+  content: "↘"; color: #dc3545; font-size: 16px; font-weight: bold;
+}
+
+.icon_trend_stable {
+  content: "→"; color: #007bff; font-size: 16px; font-weight: bold;
+}
+
+.high_risk {
+  background-color: pink;
+color: black;
+}
+
+.medium_risk {
+  background-color: yellow; color: black; padding: 4px 8px;
+}
+
+.normal {
+  background-color: lightgreen;
+}
+
+.missing {
+  background-color: #66FFF0;
+color: black;
+font-style: italic;
+padding: 4px 8px;
+}
+
+.tony_style {
+  color: blue;
+font-weight: bold;
+padding-right: 20px;
+font-size: 12px;
+background-color: aqua;
+}
+
+.yellow {
+  background-color: yellow;
+color: #000000;
+}
+
+.red {
+  background-color: #DC3545; color: white; padding: 4px 8px;
+}
+
+.green {
+  background-color: #28A745; color: white; padding: 4px 8px;
+}
+
+.blue {
+  background-color: #007BFF;
+color: white;
+}
+
+.orange {
+  background-color: #FD7E14; color: black; padding: 4px 8px;
+}
+
+.purple {
+  background-color: #6F42C1; color: white; padding: 4px 8px;
+}
+
+.black {
+  background-color: #000000;
+color: white;
+}
+
+.white {
+  background-color: #FFFFFF; color: black; padding: 4px 8px;
+}
+
+.gray {
+  background-color: #6C757D; color: white; padding: 4px 8px;
+}
+
+.darkgreen {
+  background-color: #155724;
+color: white;
+}
+
+.darkred {
+  background-color: #721C24; color: white; padding: 4px 8px;
+}
+
+.lightgreen {
+  background-color: #D4EDDA; color: black; padding: 4px 8px;
+}
+
+.lightred {
+  background-color: #F8D7DA; color: black; padding: 4px 8px;
+}
+
+.navy {
+  background-color: #004085; color: white; padding: 4px 8px;
+}
+
+.maroon {
+  background-color: #721C24; color: white; padding: 4px 8px;
+}
+
+.teal {
+  background-color: #20C997; color: black; padding: 4px 8px;
+}
+
+.silver {
+  background-color: #E9ECEF; color: black; padding: 4px 8px;
+}
+
+.pink {
+  background-color: #FFC0CB;
+color: black;
+}
+
+.lime {
+  background-color: #32CD32; color: black; padding: 4px 8px;
+}
+
+.aqua {
+  background-color: #00FFFF;
+color: black;
+}
+
+.fuchsia {
+  background-color: #FF00FF; color: white; padding: 4px 8px;
+}
+
+.staleish {
+  box-shadow: inset 0 0 0 2px blue; padding: 4px 8px; color: #6c757d; font-style: italic;
+}
+
+.stale {
+  box-shadow: inset 0 0 0 2px blue; padding: 4px 8px; color: grey; font-style: italic;
+}
+
+.plain {
+  background-color: #f1f1f1; color: black; font-size: 20px; text-align: left;
+}
+
+.yellow_cell {
+  background-color: #fce300; color: black;
+}
+
+.crimson {
+  background-color: #E91E63;
+color: white;
+}
+
+.left_small_normal {
+  background-color: lightgreen;
+text-align: left;
+font-size: small;
+color: black;
+}
+
+.tick::after {
+  content: "✓";
+}
+
+.cyan {
+  background-color: #00E6FF;
+color: #000000;
+}
+
+.color: {
+  background-color: #aaaaaa;
+color: #FF61E5;
+}
+
+.word-wrap: {
+  background-color: #aaaaaa;
+word-wrap; word-break;
+color: #000000;
+}
+
+.word-wrap {
+  background-color: #aaaaaa;
+word-wrap: normal;
+color: #000000;
+}
+
+.indigo {
+  background-color: #261DAA;
+color: #FFFFFF;
+}
+
+.violet {
+  background-color: #FC45F6;
+color: #000000;
+}
+
+.left_normal {
+  background-color: lightgreen;
+color: #000000;
+text-align: left;
+}
+
+.right_normal {
+  background-color: lightgreen;
+text-align: right;
+color: #000000;
+}
+
+.done {
+  background-color: lightgreen;
+color: #000000;
+}
+
+.alert {
+  background-color: yellow;
+color: #000000;
+}
+
+.warn {
+  background-color:yellow;
+color: #000000;
+}
+
+.right_small_normal {
+  background-color: lightgreen;
+font-size: small;
+text-align: right;
+color: #000000;
+}
+
+.right {
+  text-align: right;
+}
+
+.left {
+  text-align: left;
+}
+
+@keyframes glow-red {
+  0%,100% { filter: drop-shadow(0 0 0 currentColor); }
+  50%     { filter: drop-shadow(0 0 6px currentColor); }
+}
+
+@keyframes glow-amber {
+  0%,100% { filter: drop-shadow(0 0 0 currentColor); }
+  50%     { filter: drop-shadow(0 0 6px currentColor); }
+}
+
+@keyframes pulse-urgent {
+  0%,100% { filter: drop-shadow(0 0 0 currentColor); }
+  50%     { filter: drop-shadow(0 0 6px currentColor); }
+}
+
+@keyframes flash-critical {
+  0%,100% { filter: drop-shadow(0 0 0 currentColor); }
+  50%     { filter: drop-shadow(0 0 6px currentColor); }
+}
+
+@keyframes heartbeat {
+  0%,100% { filter: drop-shadow(0 0 0 currentColor); }
+  50%     { filter: drop-shadow(0 0 6px currentColor); }
+}
+
+@keyframes pulse-warm {
+  0%,100% { filter: drop-shadow(0 0 0 currentColor); }
+  50%     { filter: drop-shadow(0 0 6px currentColor); }
+}
+
+@keyframes urgent-blink {
+  0%,100% { filter: drop-shadow(0 0 0 currentColor); }
+  50%     { filter: drop-shadow(0 0 6px currentColor); }
+}
+
+@keyframes critical-pulse {
+  0%,100% { filter: drop-shadow(0 0 0 currentColor); }
+  50%     { filter: drop-shadow(0 0 6px currentColor); }
+}
+
+@keyframes concern-pulse {
+  0%,100% { filter: drop-shadow(0 0 0 currentColor); }
+  50%     { filter: drop-shadow(0 0 6px currentColor); }
+}
+
+@keyframes critical-flash {
+  0%,100% { filter: drop-shadow(0 0 0 currentColor); }
+  50%     { filter: drop-shadow(0 0 6px currentColor); }
+}
+
+@keyframes critical-spin {
+  0%,100% { filter: drop-shadow(0 0 0 currentColor); }
+  50%     { filter: drop-shadow(0 0 6px currentColor); }
+}
+
+@keyframes error-shake {
+  0%,100% { filter: drop-shadow(0 0 0 currentColor); }
+  50%     { filter: drop-shadow(0 0 6px currentColor); }
+}
+

@@ -1,0 +1,17 @@
+{
+    "name": "twolff/cleandash",
+    "require": {
+        "league/csv": "^9.24"
+    },
+    "autoload": {
+        "psr-4": {
+            "Twolff\\Cleandash\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "dashboard development",
+            "email": "tony@47mvr.com"
+        }
+    ]
+}

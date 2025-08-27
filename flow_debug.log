@@ -1,0 +1,423 @@
+[2025-08-19 09:23:28.670] [INFO] Script start - Action: edit, Method: GET
+[2025-08-19 09:45:04.836] [INFO] Script start - Action: preview, Method: GET
+[2025-08-19 10:10:00.526] [INFO] Script start - Action: list, Method: GET
+[2025-08-19 10:10:51.992] [INFO] Script start - Action: duplicate, Method: GET
+[2025-08-19 10:11:27.332] [INFO] Script start - Action: duplicate, Method: POST
+[2025-08-19 10:11:27.333] [INFO] Processing DUPLICATE POST
+[2025-08-19 10:11:27.333] [INFO] === handleDashboardDuplicate() ENTRY ===
+[2025-08-19 10:11:27.334] [INFO] Source Dashboard ID: 2, New Title: 'CC North Patients (Copy)'
+[2025-08-19 10:11:27.339] [INFO] Starting database transaction for duplication
+[2025-08-19 10:11:27.346] [INFO] Created new dashboard with ID: 1015
+[2025-08-19 10:11:27.350] [INFO] Found 9 columns to duplicate
+[2025-08-19 10:11:27.351] [INFO] Duplicated column: Patient
+[2025-08-19 10:11:27.351] [INFO] Duplicated column: MRN
+[2025-08-19 10:11:27.352] [INFO] Duplicated column: Sodium
+[2025-08-19 10:11:27.353] [INFO] Duplicated column: Hba1c - highest past year
+[2025-08-19 10:11:27.353] [INFO] Duplicated column: Potassium
+[2025-08-19 10:11:27.353] [INFO] Duplicated column: Creatinine
+[2025-08-19 10:11:27.354] [INFO] Duplicated column: Age
+[2025-08-19 10:11:27.354] [INFO] Duplicated column: Calcium
+[2025-08-19 10:11:27.355] [INFO] Duplicated column: bed
+[2025-08-19 10:11:27.372] [INFO] Successfully duplicated dashboard. New ID: 1015, Columns duplicated: 9/9
+[2025-08-19 10:11:27.393] [INFO] Script start - Action: edit, Method: GET
+[2025-08-19 10:11:30.999] [INFO] Script start - Action: list, Method: GET
+[2025-08-19 10:28:06.512] [INFO] Script start - Action: list, Method: GET
+[2025-08-19 10:28:20.033] [INFO] Script start - Action: delete, Method: GET
+[2025-08-19 10:28:21.682] [INFO] Script start - Action: list, Method: GET
+[2025-08-19 10:28:54.083] [INFO] Script start - Action: duplicate, Method: GET
+[2025-08-19 10:28:58.925] [INFO] Script start - Action: duplicate, Method: POST
+[2025-08-19 10:28:58.926] [INFO] Processing DUPLICATE POST
+[2025-08-19 10:28:58.926] [INFO] === handleDashboardDuplicate() ENTRY ===
+[2025-08-19 10:28:58.927] [INFO] Source Dashboard ID: 2, New Title: 'CC North Patients (Copy)'
+[2025-08-19 10:28:58.931] [INFO] Starting database transaction for duplication
+[2025-08-19 10:28:58.935] [INFO] Created new dashboard with ID: 1016
+[2025-08-19 10:28:58.938] [INFO] Found 9 columns to duplicate
+[2025-08-19 10:28:58.939] [INFO] Duplicated column: Patient
+[2025-08-19 10:28:58.939] [INFO] Duplicated column: MRN
+[2025-08-19 10:28:58.940] [INFO] Duplicated column: Sodium
+[2025-08-19 10:28:58.940] [INFO] Duplicated column: Hba1c - highest past year
+[2025-08-19 10:28:58.940] [INFO] Duplicated column: Potassium
+[2025-08-19 10:28:58.941] [INFO] Duplicated column: Creatinine
+[2025-08-19 10:28:58.941] [INFO] Duplicated column: Age
+[2025-08-19 10:28:58.942] [INFO] Duplicated column: Calcium
+[2025-08-19 10:28:58.942] [INFO] Duplicated column: bed
+[2025-08-19 10:28:58.955] [INFO] Successfully duplicated dashboard. New ID: 1016, Columns duplicated: 9/9
+[2025-08-19 10:28:58.973] [INFO] Script start - Action: edit, Method: GET
+[2025-08-19 10:30:07.157] [INFO] Script start - Action: get_column_data, Method: GET
+[2025-08-19 10:30:07.179] [INFO] Script start - Action: get_segment_titles, Method: GET
+[2025-08-19 10:30:18.160] [INFO] Script start - Action: edit_column, Method: POST
+[2025-08-19 10:30:19.218] [INFO] Script start - Action: edit, Method: GET
+[2025-08-20 06:56:57.262] [INFO] Script start - Action: list, Method: GET
+[2025-08-20 06:57:19.184] [INFO] Script start - Action: duplicate, Method: GET
+[2025-08-20 06:57:53.483] [INFO] Script start - Action: duplicate, Method: POST
+[2025-08-20 06:57:53.484] [INFO] Processing DUPLICATE POST
+[2025-08-20 06:57:53.484] [INFO] === handleDashboardDuplicate() ENTRY ===
+[2025-08-20 06:57:53.484] [INFO] Source Dashboard ID: 1014, New Title: 'CHRF Inpatients BH'
+[2025-08-20 06:57:53.488] [INFO] Starting database transaction for duplication
+[2025-08-20 06:57:53.494] [INFO] Created new dashboard with ID: 1017
+[2025-08-20 06:57:53.498] [INFO] Found 16 columns to duplicate
+[2025-08-20 06:57:53.499] [INFO] Duplicated column: Patient
+[2025-08-20 06:57:53.499] [INFO] Duplicated column: MRN
+[2025-08-20 06:57:53.499] [INFO] Duplicated column: Ward
+[2025-08-20 06:57:53.500] [INFO] Duplicated column: NIV Status
+[2025-08-20 06:57:53.500] [INFO] Duplicated column: NIV Mode
+[2025-08-20 06:57:53.501] [INFO] Duplicated column: NIV_Insp Pressure
+[2025-08-20 06:57:53.502] [INFO] Duplicated column: FIO2
+[2025-08-20 06:57:53.502] [INFO] Duplicated column: SpO2
+[2025-08-20 06:57:53.503] [INFO] Duplicated column: pH
+[2025-08-20 06:57:53.503] [INFO] Duplicated column: PaCO2
+[2025-08-20 06:57:53.504] [INFO] Duplicated column: TEP
+[2025-08-20 06:57:53.504] [INFO] Duplicated column: NIV Safety_Checklist
+[2025-08-20 06:57:53.504] [INFO] Duplicated column: NIV_Prescribed
+[2025-08-20 06:57:53.505] [INFO] Duplicated column: Reason for Visit
+[2025-08-20 06:57:53.505] [INFO] Duplicated column: SpO2 Target
+[2025-08-20 06:57:53.506] [INFO] Duplicated column: Oxygen_Prescription
+[2025-08-20 06:57:53.522] [INFO] Successfully duplicated dashboard. New ID: 1017, Columns duplicated: 16/16
+[2025-08-20 06:57:53.550] [INFO] Script start - Action: edit, Method: GET
+[2025-08-20 06:58:58.182] [INFO] Script start - Action: edit, Method: POST
+[2025-08-20 06:58:58.182] [INFO] Processing EDIT POST
+[2025-08-20 06:58:58.183] [INFO] === handleDashboardEditProcess() ENTRY ===
+[2025-08-20 06:58:58.183] [INFO] Dashboard ID: 1017
+[2025-08-20 06:58:58.184] [INFO] Form data - Title: 'CHRF Inpatients BH', SQL length: 20515, Active: 1
+[2025-08-20 06:58:58.184] [INFO] Validation passed, testing SQL
+[2025-08-20 06:58:58.333] [INFO] SQL test result: SUCCESS
+[2025-08-20 06:58:58.334] [INFO] Starting database update
+[2025-08-20 06:58:58.353] [INFO] Database update successful
+[2025-08-20 06:58:58.373] [INFO] Script start - Action: edit, Method: GET
+[2025-08-20 06:59:09.814] [INFO] Script start - Action: list, Method: GET
+[2025-08-20 06:59:37.020] [INFO] Script start - Action: edit, Method: GET
+[2025-08-20 07:00:21.946] [INFO] Script start - Action: edit, Method: POST
+[2025-08-20 07:00:21.947] [INFO] Processing EDIT POST
+[2025-08-20 07:00:21.947] [INFO] === handleDashboardEditProcess() ENTRY ===
+[2025-08-20 07:00:21.947] [INFO] Dashboard ID: 1014
+[2025-08-20 07:00:21.948] [INFO] Form data - Title: 'NIV Inpatients BH', SQL length: 490, Active: 1
+[2025-08-20 07:00:21.948] [INFO] Validation passed, testing SQL
+[2025-08-20 07:00:22.116] [INFO] SQL test result: SUCCESS
+[2025-08-20 07:00:22.116] [INFO] Starting database update
+[2025-08-20 07:00:22.133] [INFO] Database update successful
+[2025-08-20 07:00:22.156] [INFO] Script start - Action: edit, Method: GET
+[2025-08-20 07:00:50.166] [INFO] Script start - Action: add_column, Method: POST
+[2025-08-20 07:00:50.293] [INFO] Script start - Action: edit, Method: GET
+[2025-08-20 07:04:01.761] [INFO] Script start - Action: edit, Method: POST
+[2025-08-20 07:04:41.731] [INFO] Script start - Action: preview, Method: GET
+[2025-08-20 07:05:26.263] [INFO] Script start - Action: list, Method: GET
+[2025-08-20 07:07:07.381] [INFO] Script start - Action: duplicate, Method: GET
+[2025-08-20 07:07:24.147] [INFO] Script start - Action: duplicate, Method: POST
+[2025-08-20 07:07:24.147] [INFO] Processing DUPLICATE POST
+[2025-08-20 07:07:24.148] [INFO] === handleDashboardDuplicate() ENTRY ===
+[2025-08-20 07:07:24.148] [INFO] Source Dashboard ID: 1013, New Title: 'CHRF Inpatients RFH'
+[2025-08-20 07:07:24.152] [INFO] Starting database transaction for duplication
+[2025-08-20 07:07:24.156] [INFO] Created new dashboard with ID: 1018
+[2025-08-20 07:07:24.160] [INFO] Found 16 columns to duplicate
+[2025-08-20 07:07:24.161] [INFO] Duplicated column: pt
+[2025-08-20 07:07:24.161] [INFO] Duplicated column: MRN
+[2025-08-20 07:07:24.162] [INFO] Duplicated column: Ward
+[2025-08-20 07:07:24.162] [INFO] Duplicated column: NIV Status
+[2025-08-20 07:07:24.163] [INFO] Duplicated column: NIV Mode
+[2025-08-20 07:07:24.163] [INFO] Duplicated column: NIV_Insp Pressure
+[2025-08-20 07:07:24.164] [INFO] Duplicated column: FIO2
+[2025-08-20 07:07:24.164] [INFO] Duplicated column: SpO2
+[2025-08-20 07:07:24.165] [INFO] Duplicated column: pH
+[2025-08-20 07:07:24.165] [INFO] Duplicated column: PaCO2
+[2025-08-20 07:07:24.165] [INFO] Duplicated column: TEP
+[2025-08-20 07:07:24.166] [INFO] Duplicated column: NIV Safety_Checklist
+[2025-08-20 07:07:24.166] [INFO] Duplicated column: NIV_Prescribed
+[2025-08-20 07:07:24.167] [INFO] Duplicated column: Reason for Visit
+[2025-08-20 07:07:24.167] [INFO] Duplicated column: SpO2 Target
+[2025-08-20 07:07:24.168] [INFO] Duplicated column: Oxygen_Prescription
+[2025-08-20 07:07:24.182] [INFO] Successfully duplicated dashboard. New ID: 1018, Columns duplicated: 16/16
+[2025-08-20 07:07:24.204] [INFO] Script start - Action: edit, Method: GET
+[2025-08-20 07:07:45.232] [INFO] Script start - Action: edit, Method: POST
+[2025-08-20 07:07:54.337] [INFO] Script start - Action: preview, Method: GET
+[2025-08-20 07:08:36.005] [INFO] Script start - Action: edit, Method: GET
+[2025-08-20 07:08:58.983] [INFO] Script start - Action: add_column, Method: POST
+[2025-08-20 07:08:59.101] [INFO] Script start - Action: edit, Method: GET
+[2025-08-20 07:10:05.926] [INFO] Script start - Action: edit, Method: POST
+[2025-08-20 07:10:05.926] [INFO] Processing EDIT POST
+[2025-08-20 07:10:05.927] [INFO] === handleDashboardEditProcess() ENTRY ===
+[2025-08-20 07:10:05.927] [INFO] Dashboard ID: 1018
+[2025-08-20 07:10:05.928] [INFO] Form data - Title: 'CHRF Inpatients RFH', SQL length: 17342, Active: 1
+[2025-08-20 07:10:05.928] [INFO] Validation passed, testing SQL
+[2025-08-20 07:10:06.073] [INFO] SQL test result: SUCCESS
+[2025-08-20 07:10:06.074] [INFO] Starting database update
+[2025-08-20 07:10:06.094] [INFO] Database update successful
+[2025-08-20 07:10:06.114] [INFO] Script start - Action: edit, Method: GET
+[2025-08-20 07:10:09.761] [INFO] Script start - Action: list, Method: GET
+[2025-08-20 07:10:18.667] [INFO] Script start - Action: edit, Method: GET
+[2025-08-20 07:10:25.426] [INFO] Script start - Action: edit, Method: POST
+[2025-08-20 07:10:25.427] [INFO] Processing EDIT POST
+[2025-08-20 07:10:25.427] [INFO] === handleDashboardEditProcess() ENTRY ===
+[2025-08-20 07:10:25.428] [INFO] Dashboard ID: 1017
+[2025-08-20 07:10:25.428] [INFO] Form data - Title: 'CHRF Inpatients BH', SQL length: 20511, Active: 1
+[2025-08-20 07:10:25.429] [INFO] Validation passed, testing SQL
+[2025-08-20 07:10:32.641] [INFO] SQL test result: SUCCESS
+[2025-08-20 07:10:32.642] [INFO] Starting database update
+[2025-08-20 07:10:32.665] [INFO] Database update successful
+[2025-08-20 07:10:32.689] [INFO] Script start - Action: edit, Method: GET
+[2025-08-20 07:10:34.612] [INFO] Script start - Action: edit, Method: POST
+[2025-08-20 07:10:34.613] [INFO] Processing EDIT POST
+[2025-08-20 07:10:34.613] [INFO] === handleDashboardEditProcess() ENTRY ===
+[2025-08-20 07:10:34.613] [INFO] Dashboard ID: 1017
+[2025-08-20 07:10:34.614] [INFO] Form data - Title: 'CHRF Inpatients BH', SQL length: 20511, Active: 1
+[2025-08-20 07:10:34.614] [INFO] Validation passed, testing SQL
+[2025-08-20 07:10:34.682] [INFO] SQL test result: SUCCESS
+[2025-08-20 07:10:34.683] [INFO] Starting database update
+[2025-08-20 07:10:34.696] [INFO] Database update successful
+[2025-08-20 07:10:34.715] [INFO] Script start - Action: edit, Method: GET
+[2025-08-20 07:10:36.153] [INFO] Script start - Action: list, Method: GET
+[2025-08-20 07:10:43.026] [INFO] Script start - Action: edit, Method: GET
+[2025-08-20 07:10:50.825] [INFO] Script start - Action: edit, Method: POST
+[2025-08-20 07:10:50.825] [INFO] Processing EDIT POST
+[2025-08-20 07:10:50.826] [INFO] === handleDashboardEditProcess() ENTRY ===
+[2025-08-20 07:10:50.826] [INFO] Dashboard ID: 1014
+[2025-08-20 07:10:50.827] [INFO] Form data - Title: 'NIV Inpatients BH', SQL length: 489, Active: 1
+[2025-08-20 07:10:50.827] [INFO] Validation passed, testing SQL
+[2025-08-20 07:10:55.025] [INFO] SQL test result: SUCCESS
+[2025-08-20 07:10:55.025] [INFO] Starting database update
+[2025-08-20 07:10:55.038] [INFO] Database update successful
+[2025-08-20 07:10:55.058] [INFO] Script start - Action: edit, Method: GET
+[2025-08-20 07:11:50.615] [INFO] Script start - Action: get_column_data, Method: GET
+[2025-08-20 07:11:50.639] [INFO] Script start - Action: get_segment_titles, Method: GET
+[2025-08-20 07:12:09.243] [INFO] Script start - Action: edit_column, Method: POST
+[2025-08-20 07:12:10.310] [INFO] Script start - Action: edit, Method: GET
+[2025-08-20 07:12:24.266] [INFO] Script start - Action: list, Method: GET
+[2025-08-20 07:12:37.670] [INFO] Script start - Action: edit, Method: GET
+[2025-08-20 07:13:02.519] [INFO] Script start - Action: add_column, Method: POST
+[2025-08-20 07:13:02.642] [INFO] Script start - Action: edit, Method: GET
+[2025-08-20 07:13:18.997] [INFO] Script start - Action: get_column_data, Method: GET
+[2025-08-20 07:13:19.019] [INFO] Script start - Action: get_segment_titles, Method: GET
+[2025-08-20 07:13:39.262] [INFO] Script start - Action: edit_column, Method: POST
+[2025-08-20 07:13:40.311] [INFO] Script start - Action: edit, Method: GET
+[2025-08-20 07:13:45.896] [INFO] Script start - Action: edit, Method: POST
+[2025-08-20 07:13:45.897] [INFO] Processing EDIT POST
+[2025-08-20 07:13:45.897] [INFO] === handleDashboardEditProcess() ENTRY ===
+[2025-08-20 07:13:45.898] [INFO] Dashboard ID: 1013
+[2025-08-20 07:13:45.898] [INFO] Form data - Title: 'NIV Inpatients RFH', SQL length: 17908, Active: 1
+[2025-08-20 07:13:45.898] [INFO] Validation passed, testing SQL
+[2025-08-20 07:13:53.990] [INFO] SQL test result: SUCCESS
+[2025-08-20 07:13:53.990] [INFO] Starting database update
+[2025-08-20 07:13:54.004] [INFO] Database update successful
+[2025-08-20 07:13:54.024] [INFO] Script start - Action: edit, Method: GET
+[2025-08-20 07:16:21.583] [INFO] Script start - Action: edit, Method: POST
+[2025-08-20 07:16:21.584] [INFO] Processing EDIT POST
+[2025-08-20 07:16:21.584] [INFO] === handleDashboardEditProcess() ENTRY ===
+[2025-08-20 07:16:21.585] [INFO] Dashboard ID: 1013
+[2025-08-20 07:16:21.585] [INFO] Form data - Title: 'NIV Inpatients RFH', SQL length: 490, Active: 1
+[2025-08-20 07:16:21.586] [INFO] Validation passed, testing SQL
+[2025-08-20 07:16:23.073] [INFO] SQL test result: SUCCESS
+[2025-08-20 07:16:23.074] [INFO] Starting database update
+[2025-08-20 07:16:23.094] [INFO] Database update successful
+[2025-08-20 07:16:23.113] [INFO] Script start - Action: edit, Method: GET
+[2025-08-20 11:09:04.700] [INFO] Script start - Action: edit, Method: GET
+[2025-08-20 11:09:19.433] [INFO] Script start - Action: add_column, Method: POST
+[2025-08-20 11:09:19.565] [INFO] Script start - Action: edit, Method: GET
+[2025-08-20 11:09:26.993] [INFO] Script start - Action: edit, Method: POST
+[2025-08-20 11:09:26.994] [INFO] Processing EDIT POST
+[2025-08-20 11:09:26.994] [INFO] === handleDashboardEditProcess() ENTRY ===
+[2025-08-20 11:09:26.995] [INFO] Dashboard ID: 1013
+[2025-08-20 11:09:26.995] [INFO] Form data - Title: 'NIV Inpatients RFH', SQL length: 490, Active: 1
+[2025-08-20 11:09:26.996] [INFO] Validation passed, testing SQL
+[2025-08-20 11:09:27.618] [INFO] SQL test result: SUCCESS
+[2025-08-20 11:09:27.618] [INFO] Starting database update
+[2025-08-20 11:09:27.631] [INFO] Database update successful
+[2025-08-20 11:09:27.653] [INFO] Script start - Action: edit, Method: GET
+[2025-08-20 11:10:45.531] [INFO] Script start - Action: get_column_data, Method: GET
+[2025-08-20 11:10:45.553] [INFO] Script start - Action: get_segment_titles, Method: GET
+[2025-08-20 11:11:32.880] [INFO] Script start - Action: edit_column, Method: POST
+[2025-08-20 11:11:33.937] [INFO] Script start - Action: edit, Method: GET
+[2025-08-20 11:13:14.148] [INFO] Script start - Action: get_column_data, Method: GET
+[2025-08-20 11:13:14.170] [INFO] Script start - Action: get_segment_titles, Method: GET
+[2025-08-20 11:13:24.953] [INFO] Script start - Action: edit_column, Method: POST
+[2025-08-20 11:13:26.008] [INFO] Script start - Action: edit, Method: GET
+[2025-08-20 11:16:24.743] [INFO] Script start - Action: get_column_data, Method: GET
+[2025-08-20 11:16:24.765] [INFO] Script start - Action: get_segment_titles, Method: GET
+[2025-08-20 11:17:04.503] [INFO] Script start - Action: get_column_data, Method: GET
+[2025-08-20 11:17:04.527] [INFO] Script start - Action: get_segment_titles, Method: GET
+[2025-08-20 11:17:14.397] [INFO] Script start - Action: get_column_data, Method: GET
+[2025-08-20 11:17:14.420] [INFO] Script start - Action: get_segment_titles, Method: GET
+[2025-08-20 11:17:24.195] [INFO] Script start - Action: edit_column, Method: POST
+[2025-08-20 11:17:25.257] [INFO] Script start - Action: edit, Method: GET
+[2025-08-20 11:20:44.902] [INFO] Script start - Action: reorder_columns, Method: POST
+[2025-08-20 11:20:44.902] [INFO] Script start - Action: reorder_columns, Method: POST
+[2025-08-20 11:20:44.903] [INFO] Reordering columns for dashboard 1013
+[2025-08-20 11:20:44.903] [INFO] Reordering columns for dashboard 1013
+[2025-08-20 11:20:44.903] [INFO] Positions data: [{"id":10106,"position":1},{"id":10108,"position":2},{"id":10099,"position":3},{"id":10100,"position":4},{"id":10101,"position":5},{"id":10102,"position":6},{"id":10105,"position":7},{"id":10104,"position":8},{"id":10169,"position":9},{"id":10112,"position":10},{"id":10103,"position":11},{"id":10109,"position":12},{"id":10110,"position":13},{"id":10111,"position":14},{"id":10107,"position":15},{"id":10113,"position":16},{"id":10114,"position":17},{"id":10168,"position":18}]
+[2025-08-20 11:20:44.903] [INFO] Positions data: [{"id":10106,"position":1},{"id":10108,"position":2},{"id":10099,"position":3},{"id":10100,"position":4},{"id":10101,"position":5},{"id":10102,"position":6},{"id":10105,"position":7},{"id":10104,"position":8},{"id":10169,"position":9},{"id":10112,"position":10},{"id":10103,"position":11},{"id":10109,"position":12},{"id":10110,"position":13},{"id":10111,"position":14},{"id":10107,"position":15},{"id":10113,"position":16},{"id":10114,"position":17},{"id":10168,"position":18},{"id":10169,"position":19}]
+[2025-08-20 11:20:44.910] [INFO] Updated column 10106 to position 1 in dashboard.db
+[2025-08-20 11:20:44.912] [INFO] Updated column 10108 to position 2 in dashboard.db
+[2025-08-20 11:20:44.915] [INFO] Updated column 10099 to position 3 in dashboard.db
+[2025-08-20 11:20:44.917] [INFO] Updated column 10100 to position 4 in dashboard.db
+[2025-08-20 11:20:44.921] [INFO] Updated column 10101 to position 5 in dashboard.db
+[2025-08-20 11:20:44.923] [INFO] Updated column 10102 to position 6 in dashboard.db
+[2025-08-20 11:20:44.925] [INFO] Updated column 10105 to position 7 in dashboard.db
+[2025-08-20 11:20:44.928] [INFO] Updated column 10104 to position 8 in dashboard.db
+[2025-08-20 11:20:44.931] [INFO] Updated column 10169 to position 9 in dashboard.db
+[2025-08-20 11:20:44.934] [INFO] Updated column 10112 to position 10 in dashboard.db
+[2025-08-20 11:20:44.936] [INFO] Updated column 10103 to position 11 in dashboard.db
+[2025-08-20 11:20:44.939] [INFO] Updated column 10109 to position 12 in dashboard.db
+[2025-08-20 11:20:44.941] [INFO] Updated column 10110 to position 13 in dashboard.db
+[2025-08-20 11:20:44.943] [INFO] Updated column 10111 to position 14 in dashboard.db
+[2025-08-20 11:20:44.945] [INFO] Updated column 10107 to position 15 in dashboard.db
+[2025-08-20 11:20:44.947] [INFO] Updated column 10113 to position 16 in dashboard.db
+[2025-08-20 11:20:44.950] [INFO] Updated column 10114 to position 17 in dashboard.db
+[2025-08-20 11:20:44.952] [INFO] Updated column 10168 to position 18 in dashboard.db
+[2025-08-20 11:20:44.954] [INFO] Updated column 10169 to position 19 in dashboard.db
+[2025-08-20 11:20:44.968] [INFO] Successfully updated 19 out of 19 columns in dashboard.db
+[2025-08-20 11:20:44.979] [INFO] Updated column 10106 to position 1 in dashboard.db
+[2025-08-20 11:20:44.982] [INFO] Updated column 10108 to position 2 in dashboard.db
+[2025-08-20 11:20:44.984] [INFO] Updated column 10099 to position 3 in dashboard.db
+[2025-08-20 11:20:44.986] [INFO] Updated column 10100 to position 4 in dashboard.db
+[2025-08-20 11:20:44.987] [INFO] Updated column 10101 to position 5 in dashboard.db
+[2025-08-20 11:20:44.990] [INFO] Updated column 10102 to position 6 in dashboard.db
+[2025-08-20 11:20:44.991] [INFO] Updated column 10105 to position 7 in dashboard.db
+[2025-08-20 11:20:44.993] [INFO] Updated column 10104 to position 8 in dashboard.db
+[2025-08-20 11:20:44.997] [INFO] Updated column 10169 to position 9 in dashboard.db
+[2025-08-20 11:20:45.000] [INFO] Updated column 10112 to position 10 in dashboard.db
+[2025-08-20 11:20:45.002] [INFO] Updated column 10103 to position 11 in dashboard.db
+[2025-08-20 11:20:45.005] [INFO] Updated column 10109 to position 12 in dashboard.db
+[2025-08-20 11:20:45.007] [INFO] Updated column 10110 to position 13 in dashboard.db
+[2025-08-20 11:20:45.008] [INFO] Updated column 10111 to position 14 in dashboard.db
+[2025-08-20 11:20:45.011] [INFO] Updated column 10107 to position 15 in dashboard.db
+[2025-08-20 11:20:45.013] [INFO] Updated column 10113 to position 16 in dashboard.db
+[2025-08-20 11:20:45.015] [INFO] Updated column 10114 to position 17 in dashboard.db
+[2025-08-20 11:20:45.017] [INFO] Updated column 10168 to position 18 in dashboard.db
+[2025-08-20 11:20:45.028] [INFO] Successfully updated 18 out of 18 columns in dashboard.db
+[2025-08-20 12:06:34.615] [INFO] Script start - Action: edit, Method: GET
+[2025-08-20 12:06:58.446] [INFO] Script start - Action: reorder_columns, Method: POST
+[2025-08-20 12:06:58.448] [INFO] Reordering columns for dashboard 1013
+[2025-08-20 12:06:58.448] [INFO] Positions data: [{"id":10106,"position":1},{"id":10108,"position":2},{"id":10099,"position":3},{"id":10100,"position":4},{"id":10101,"position":5},{"id":10102,"position":6},{"id":10105,"position":7},{"id":10104,"position":8},{"id":10169,"position":9},{"id":10112,"position":10},{"id":10107,"position":11},{"id":10103,"position":12},{"id":10109,"position":13},{"id":10110,"position":14},{"id":10111,"position":15},{"id":10113,"position":16},{"id":10114,"position":17},{"id":10168,"position":18}]
+[2025-08-20 12:06:58.452] [INFO] Updated column 10106 to position 1 in dashboard.db
+[2025-08-20 12:06:58.454] [INFO] Updated column 10108 to position 2 in dashboard.db
+[2025-08-20 12:06:58.457] [INFO] Updated column 10099 to position 3 in dashboard.db
+[2025-08-20 12:06:58.459] [INFO] Updated column 10100 to position 4 in dashboard.db
+[2025-08-20 12:06:58.461] [INFO] Updated column 10101 to position 5 in dashboard.db
+[2025-08-20 12:06:58.463] [INFO] Updated column 10102 to position 6 in dashboard.db
+[2025-08-20 12:06:58.465] [INFO] Updated column 10105 to position 7 in dashboard.db
+[2025-08-20 12:06:58.467] [INFO] Updated column 10104 to position 8 in dashboard.db
+[2025-08-20 12:06:58.469] [INFO] Updated column 10169 to position 9 in dashboard.db
+[2025-08-20 12:06:58.471] [INFO] Updated column 10112 to position 10 in dashboard.db
+[2025-08-20 12:06:58.475] [INFO] Updated column 10107 to position 11 in dashboard.db
+[2025-08-20 12:06:58.478] [INFO] Updated column 10103 to position 12 in dashboard.db
+[2025-08-20 12:06:58.480] [INFO] Updated column 10109 to position 13 in dashboard.db
+[2025-08-20 12:06:58.482] [INFO] Updated column 10110 to position 14 in dashboard.db
+[2025-08-20 12:06:58.484] [INFO] Updated column 10111 to position 15 in dashboard.db
+[2025-08-20 12:06:58.487] [INFO] Updated column 10113 to position 16 in dashboard.db
+[2025-08-20 12:06:58.489] [INFO] Updated column 10114 to position 17 in dashboard.db
+[2025-08-20 12:06:58.491] [INFO] Updated column 10168 to position 18 in dashboard.db
+[2025-08-20 12:06:58.508] [INFO] Successfully updated 18 out of 18 columns in dashboard.db
+[2025-08-20 12:07:18.704] [INFO] Script start - Action: list, Method: GET
+[2025-08-20 12:07:30.695] [INFO] Script start - Action: edit, Method: GET
+[2025-08-20 12:07:53.182] [INFO] Script start - Action: reorder_columns, Method: POST
+[2025-08-20 12:07:53.183] [INFO] Reordering columns for dashboard 1014
+[2025-08-20 12:07:53.183] [INFO] Positions data: [{"id":10090,"position":1},{"id":10092,"position":2},{"id":10083,"position":3},{"id":10084,"position":4},{"id":10091,"position":5},{"id":10085,"position":6},{"id":10086,"position":7},{"id":10089,"position":8},{"id":10088,"position":9},{"id":10096,"position":10},{"id":10087,"position":11},{"id":10093,"position":12},{"id":10094,"position":13},{"id":10095,"position":14},{"id":10097,"position":15},{"id":10098,"position":16},{"id":10150,"position":17}]
+[2025-08-20 12:07:53.186] [INFO] Updated column 10090 to position 1 in dashboard.db
+[2025-08-20 12:07:53.188] [INFO] Updated column 10092 to position 2 in dashboard.db
+[2025-08-20 12:07:53.190] [INFO] Updated column 10083 to position 3 in dashboard.db
+[2025-08-20 12:07:53.192] [INFO] Updated column 10084 to position 4 in dashboard.db
+[2025-08-20 12:07:53.196] [INFO] Updated column 10091 to position 5 in dashboard.db
+[2025-08-20 12:07:53.198] [INFO] Updated column 10085 to position 6 in dashboard.db
+[2025-08-20 12:07:53.201] [INFO] Updated column 10086 to position 7 in dashboard.db
+[2025-08-20 12:07:53.203] [INFO] Updated column 10089 to position 8 in dashboard.db
+[2025-08-20 12:07:53.205] [INFO] Updated column 10088 to position 9 in dashboard.db
+[2025-08-20 12:07:53.207] [INFO] Updated column 10096 to position 10 in dashboard.db
+[2025-08-20 12:07:53.209] [INFO] Updated column 10087 to position 11 in dashboard.db
+[2025-08-20 12:07:53.212] [INFO] Updated column 10093 to position 12 in dashboard.db
+[2025-08-20 12:07:53.214] [INFO] Updated column 10094 to position 13 in dashboard.db
+[2025-08-20 12:07:53.216] [INFO] Updated column 10095 to position 14 in dashboard.db
+[2025-08-20 12:07:53.218] [INFO] Updated column 10097 to position 15 in dashboard.db
+[2025-08-20 12:07:53.220] [INFO] Updated column 10098 to position 16 in dashboard.db
+[2025-08-20 12:07:53.222] [INFO] Updated column 10150 to position 17 in dashboard.db
+[2025-08-20 12:07:53.233] [INFO] Successfully updated 17 out of 17 columns in dashboard.db
+[2025-08-20 12:07:56.851] [INFO] Script start - Action: edit, Method: POST
+[2025-08-20 12:07:56.852] [INFO] Processing EDIT POST
+[2025-08-20 12:07:56.852] [INFO] === handleDashboardEditProcess() ENTRY ===
+[2025-08-20 12:07:56.852] [INFO] Dashboard ID: 1014
+[2025-08-20 12:07:56.853] [INFO] Form data - Title: 'NIV Inpatients BH', SQL length: 489, Active: 1
+[2025-08-20 12:07:56.853] [INFO] Validation passed, testing SQL
+[2025-08-20 12:07:57.490] [INFO] SQL test result: SUCCESS
+[2025-08-20 12:07:57.491] [INFO] Starting database update
+[2025-08-20 12:07:57.505] [INFO] Database update successful
+[2025-08-20 12:07:57.526] [INFO] Script start - Action: edit, Method: GET
+[2025-08-20 12:08:03.025] [INFO] Script start - Action: list, Method: GET
+[2025-08-20 12:08:16.818] [INFO] Script start - Action: edit, Method: GET
+[2025-08-20 12:09:20.626] [INFO] Script start - Action: edit, Method: GET
+[2025-08-20 12:09:31.365] [INFO] Script start - Action: reorder_columns, Method: POST
+[2025-08-20 12:09:31.366] [INFO] Reordering columns for dashboard 1013
+[2025-08-20 12:09:31.366] [INFO] Positions data: [{"id":10106,"position":1},{"id":10108,"position":2},{"id":10099,"position":3},{"id":10169,"position":4},{"id":10100,"position":5},{"id":10101,"position":6},{"id":10102,"position":7},{"id":10105,"position":8},{"id":10104,"position":9},{"id":10112,"position":10},{"id":10107,"position":11},{"id":10103,"position":12},{"id":10109,"position":13},{"id":10110,"position":14},{"id":10111,"position":15},{"id":10113,"position":16},{"id":10114,"position":17},{"id":10168,"position":18}]
+[2025-08-20 12:09:31.370] [INFO] Updated column 10106 to position 1 in dashboard.db
+[2025-08-20 12:09:31.372] [INFO] Updated column 10108 to position 2 in dashboard.db
+[2025-08-20 12:09:31.375] [INFO] Updated column 10099 to position 3 in dashboard.db
+[2025-08-20 12:09:31.378] [INFO] Updated column 10169 to position 4 in dashboard.db
+[2025-08-20 12:09:31.381] [INFO] Updated column 10100 to position 5 in dashboard.db
+[2025-08-20 12:09:31.383] [INFO] Updated column 10101 to position 6 in dashboard.db
+[2025-08-20 12:09:31.385] [INFO] Updated column 10102 to position 7 in dashboard.db
+[2025-08-20 12:09:31.387] [INFO] Updated column 10105 to position 8 in dashboard.db
+[2025-08-20 12:09:31.389] [INFO] Updated column 10104 to position 9 in dashboard.db
+[2025-08-20 12:09:31.391] [INFO] Updated column 10112 to position 10 in dashboard.db
+[2025-08-20 12:09:31.394] [INFO] Updated column 10107 to position 11 in dashboard.db
+[2025-08-20 12:09:31.396] [INFO] Updated column 10103 to position 12 in dashboard.db
+[2025-08-20 12:09:31.399] [INFO] Updated column 10109 to position 13 in dashboard.db
+[2025-08-20 12:09:31.401] [INFO] Updated column 10110 to position 14 in dashboard.db
+[2025-08-20 12:09:31.403] [INFO] Updated column 10111 to position 15 in dashboard.db
+[2025-08-20 12:09:31.406] [INFO] Updated column 10113 to position 16 in dashboard.db
+[2025-08-20 12:09:31.408] [INFO] Updated column 10114 to position 17 in dashboard.db
+[2025-08-20 12:09:31.411] [INFO] Updated column 10168 to position 18 in dashboard.db
+[2025-08-20 12:09:31.422] [INFO] Successfully updated 18 out of 18 columns in dashboard.db
+[2025-08-20 12:09:48.973] [INFO] Script start - Action: list, Method: GET
+[2025-08-20 12:09:54.501] [INFO] Script start - Action: edit, Method: GET
+[2025-08-20 12:10:09.480] [INFO] Script start - Action: add_column, Method: POST
+[2025-08-20 12:10:09.599] [INFO] Script start - Action: edit, Method: GET
+[2025-08-20 12:10:22.053] [INFO] Script start - Action: reorder_columns, Method: POST
+[2025-08-20 12:10:22.053] [INFO] Reordering columns for dashboard 1014
+[2025-08-20 12:10:22.054] [INFO] Positions data: [{"id":10090,"position":1},{"id":10092,"position":2},{"id":10083,"position":3},{"id":10084,"position":4},{"id":10091,"position":5},{"id":10085,"position":6},{"id":10086,"position":7},{"id":10089,"position":8},{"id":10170,"position":9},{"id":10088,"position":10},{"id":10096,"position":11},{"id":10087,"position":12},{"id":10093,"position":13},{"id":10094,"position":14},{"id":10095,"position":15},{"id":10097,"position":16},{"id":10098,"position":17},{"id":10150,"position":18}]
+[2025-08-20 12:10:22.057] [INFO] Updated column 10090 to position 1 in dashboard.db
+[2025-08-20 12:10:22.059] [INFO] Updated column 10092 to position 2 in dashboard.db
+[2025-08-20 12:10:22.061] [INFO] Updated column 10083 to position 3 in dashboard.db
+[2025-08-20 12:10:22.064] [INFO] Updated column 10084 to position 4 in dashboard.db
+[2025-08-20 12:10:22.066] [INFO] Updated column 10091 to position 5 in dashboard.db
+[2025-08-20 12:10:22.068] [INFO] Updated column 10085 to position 6 in dashboard.db
+[2025-08-20 12:10:22.070] [INFO] Updated column 10086 to position 7 in dashboard.db
+[2025-08-20 12:10:22.073] [INFO] Updated column 10089 to position 8 in dashboard.db
+[2025-08-20 12:10:22.077] [INFO] Updated column 10170 to position 9 in dashboard.db
+[2025-08-20 12:10:22.081] [INFO] Updated column 10088 to position 10 in dashboard.db
+[2025-08-20 12:10:22.084] [INFO] Updated column 10096 to position 11 in dashboard.db
+[2025-08-20 12:10:22.086] [INFO] Updated column 10087 to position 12 in dashboard.db
+[2025-08-20 12:10:22.089] [INFO] Updated column 10093 to position 13 in dashboard.db
+[2025-08-20 12:10:22.091] [INFO] Updated column 10094 to position 14 in dashboard.db
+[2025-08-20 12:10:22.093] [INFO] Updated column 10095 to position 15 in dashboard.db
+[2025-08-20 12:10:22.096] [INFO] Updated column 10097 to position 16 in dashboard.db
+[2025-08-20 12:10:22.099] [INFO] Updated column 10098 to position 17 in dashboard.db
+[2025-08-20 12:10:22.102] [INFO] Updated column 10150 to position 18 in dashboard.db
+[2025-08-20 12:10:22.118] [INFO] Successfully updated 18 out of 18 columns in dashboard.db
+[2025-08-20 12:10:30.088] [INFO] Script start - Action: reorder_columns, Method: POST
+[2025-08-20 12:10:30.089] [INFO] Reordering columns for dashboard 1014
+[2025-08-20 12:10:30.090] [INFO] Positions data: [{"id":10090,"position":1},{"id":10092,"position":2},{"id":10083,"position":3},{"id":10170,"position":4},{"id":10084,"position":5},{"id":10091,"position":6},{"id":10085,"position":7},{"id":10086,"position":8},{"id":10089,"position":9},{"id":10088,"position":10},{"id":10096,"position":11},{"id":10087,"position":12},{"id":10093,"position":13},{"id":10094,"position":14},{"id":10095,"position":15},{"id":10097,"position":16},{"id":10098,"position":17},{"id":10150,"position":18}]
+[2025-08-20 12:10:30.094] [INFO] Updated column 10090 to position 1 in dashboard.db
+[2025-08-20 12:10:30.096] [INFO] Updated column 10092 to position 2 in dashboard.db
+[2025-08-20 12:10:30.098] [INFO] Updated column 10083 to position 3 in dashboard.db
+[2025-08-20 12:10:30.103] [INFO] Updated column 10170 to position 4 in dashboard.db
+[2025-08-20 12:10:30.105] [INFO] Updated column 10084 to position 5 in dashboard.db
+[2025-08-20 12:10:30.107] [INFO] Updated column 10091 to position 6 in dashboard.db
+[2025-08-20 12:10:30.110] [INFO] Updated column 10085 to position 7 in dashboard.db
+[2025-08-20 12:10:30.112] [INFO] Updated column 10086 to position 8 in dashboard.db
+[2025-08-20 12:10:30.114] [INFO] Updated column 10089 to position 9 in dashboard.db
+[2025-08-20 12:10:30.116] [INFO] Updated column 10088 to position 10 in dashboard.db
+[2025-08-20 12:10:30.119] [INFO] Updated column 10096 to position 11 in dashboard.db
+[2025-08-20 12:10:30.121] [INFO] Updated column 10087 to position 12 in dashboard.db
+[2025-08-20 12:10:30.123] [INFO] Updated column 10093 to position 13 in dashboard.db
+[2025-08-20 12:10:30.126] [INFO] Updated column 10094 to position 14 in dashboard.db
+[2025-08-20 12:10:30.128] [INFO] Updated column 10095 to position 15 in dashboard.db
+[2025-08-20 12:10:30.130] [INFO] Updated column 10097 to position 16 in dashboard.db
+[2025-08-20 12:10:30.132] [INFO] Updated column 10098 to position 17 in dashboard.db
+[2025-08-20 12:10:30.134] [INFO] Updated column 10150 to position 18 in dashboard.db
+[2025-08-20 12:10:30.146] [INFO] Successfully updated 18 out of 18 columns in dashboard.db
+[2025-08-20 12:12:02.943] [INFO] Script start - Action: get_column_data, Method: GET
+[2025-08-20 12:12:02.967] [INFO] Script start - Action: get_segment_titles, Method: GET
+[2025-08-20 12:12:39.310] [INFO] Script start - Action: edit_column, Method: POST
+[2025-08-20 12:12:40.365] [INFO] Script start - Action: edit, Method: GET
+[2025-08-21 11:55:49.144] [INFO] Script start - Action: list, Method: GET
+[2025-08-26 09:43:23.190] [INFO] Script start - Action: list, Method: GET
+[2025-08-26 14:57:50.651] [INFO] Script start - Action: list, Method: GET
+[2025-08-26 14:57:56.638] [INFO] Script start - Action: edit, Method: GET
+[2025-08-26 14:58:05.979] [INFO] Script start - Action: add_column, Method: POST
+[2025-08-26 14:58:06.084] [INFO] Script start - Action: edit, Method: GET

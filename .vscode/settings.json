@@ -1,0 +1,8 @@
+{
+    "window.autoDetectColorScheme": true,
+    "editor.semanticHighlighting.enabled": true,
+    "php.stubs": [
+        "oci8",
+        "*"
+    ]
+}

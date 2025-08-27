@@ -1,0 +1,1926 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Millennium Explorer - Code Management System</title>
+    <script src="js/js_enhanced_logger.js"></script>
+    <style>
+        .hub-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hub-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        /* Dashboard Selection Section */
+        .dashboard-section {
+            background: #e8f5e9;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 5px solid #4caf50;
+        }
+
+        .dashboard-selector-container {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .dashboard-selector {
+            flex: 1;
+            min-width: 250px;
+            padding: 12px 20px;
+            border: 2px solid #4caf50;
+            border-radius: 8px;
+            font-size: 16px;
+            background: white;
+            transition: border-color 0.3s ease;
+        }
+
+        .dashboard-selector:focus {
+            outline: none;
+            border-color: #2e7d32;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+        }
+
+        .dashboard-info {
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 6px;
+            padding: 15px;
+            margin-top: 10px;
+            display: none;
+            font-size: 14px;
+        }
+
+        .dashboard-info.visible {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        .cohort-preview {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            padding: 10px;
+            margin-top: 10px;
+            max-height: 120px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+        }
+
+        .search-section {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-left: 5px solid #3498db;
+        }
+
+        .search-container {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 250px;
+            padding: 12px 20px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        .time-period-selector {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            padding: 8px 15px;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+            min-width: 200px;
+        }
+
+        .time-period-selector label {
+            font-weight: 600;
+            color: #555;
+            white-space: nowrap;
+        }
+
+        .time-period-selector select {
+            border: none;
+            background: none;
+            font-size: 16px;
+            color: #333;
+            outline: none;
+            flex: 1;
+            cursor: pointer;
+        }
+
+        .search-btn,
+        .clear-btn {
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            min-width: 120px;
+        }
+
+        .search-btn {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+        }
+
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .clear-btn {
+            background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+            color: white;
+        }
+
+        .clear-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(149, 165, 166, 0.3);
+        }
+
+        /* Selection Controls */
+        .selection-controls {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            border: 2px solid #f39c12;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            display: none;
+            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.2);
+        }
+
+        .selection-controls.visible {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .selection-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .selected-count {
+            font-weight: 700;
+            color: #d68910;
+            font-size: 1.2em;
+        }
+
+        .selection-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .selection-btn {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .selection-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.4);
+        }
+
+        .selection-btn.danger {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+
+        .selection-btn.primary {
+            background: linear-gradient(135deg, #27ae60, #229954);
+            font-size: 16px;
+            padding: 12px 25px;
+        }
+
+        .selected-codes-preview {
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid #f39c12;
+            border-radius: 8px;
+            padding: 15px;
+            max-height: 120px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            color: #2c3e50;
+            word-break: break-all;
+        }
+
+        /* Code Analysis Panel */
+        .code-analysis-panel {
+            background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+            border: 2px solid #4caf50;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            display: none;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.2);
+        }
+
+        .code-analysis-panel.visible {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        .analysis-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .analysis-title {
+            font-weight: 700;
+            color: #2e7d32;
+            font-size: 1.3em;
+        }
+
+        .analysis-close {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: #666;
+            padding: 5px;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .analysis-close:hover {
+            background: #ffebee;
+            color: #e74c3c;
+        }
+
+        .results-section {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            border-left: 5px solid #27ae60;
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .results-count {
+            color: #27ae60;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .results-table thead {
+            background: linear-gradient(135deg, #34495e, #2c3e50);
+            color: white;
+        }
+
+        .results-table th,
+        .results-table td {
+            padding: 12px 10px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .results-table th {
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .results-table tbody tr {
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .results-table tbody tr:hover {
+            background-color: #f8f9fa;
+            transform: scale(1.01);
+        }
+
+        .results-table tbody tr:nth-child(even) {
+            background-color: #fdfdfd;
+        }
+
+        .results-table tbody tr.selected {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb) !important;
+            border-left: 5px solid #2196f3 !important;
+            transform: scale(1.02);
+            box-shadow: 0 2px 8px rgba(33, 150, 243, 0.3);
+        }
+
+        .results-table tbody tr.high-activity {
+            border-left: 4px solid #27ae60;
+            background-color: #f8fff8;
+        }
+
+        .results-table tbody tr.medium-activity {
+            border-left: 4px solid #f39c12;
+            background-color: #fffdf8;
+        }
+
+        .results-table tbody tr.low-activity {
+            border-left: 4px solid #3498db;
+            background-color: #f8fcff;
+        }
+
+        .code-checkbox {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            margin: 0;
+            transform: scale(1.2);
+        }
+
+        .code-value {
+            font-family: 'Courier New', monospace;
+            background: #e8f5e8;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-weight: 600;
+            color: #27ae60;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .code-value:hover {
+            background: #d4edda;
+            transform: scale(1.05);
+            box-shadow: 0 2px 4px rgba(39, 174, 96, 0.3);
+        }
+
+        .code-value.missing-from-lu {
+            background: #ffebee;
+            color: #dc3545;
+            border: 2px solid #ff5722;
+        }
+
+        .display-text {
+            font-weight: 500;
+        }
+
+        .event-count,
+        .hospital-count {
+            font-weight: 600;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .last-used {
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+        }
+
+        .error-message {
+            background: #ffebee;
+            border: 2px solid #f44336;
+            border-radius: 8px;
+            padding: 20px;
+            color: #d32f2f;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .success-message {
+            background: #e8f5e9;
+            border: 2px solid #4caf50;
+            border-radius: 8px;
+            padding: 20px;
+            color: #2e7d32;
+            margin: 20px 0;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .page-size-selector {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .page-size-selector select {
+            padding: 8px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .loading-analysis {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .analysis-spinner {
+            display: inline-block;
+            width: 25px;
+            height: 25px;
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #4caf50;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .modal-overlay.visible {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            width: 90%;
+            max-width: 700px;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .modal-title {
+            font-size: 1.8em;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #95a5a6;
+            padding: 0;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            color: #e74c3c;
+            background: #ffeaea;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 16px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 8px;
+            transition: background-color 0.3s ease;
+        }
+
+        .radio-option:hover {
+            background-color: #f8f9fa;
+        }
+
+        .radio-option input[type="radio"] {
+            width: auto;
+            margin: 0;
+            transform: scale(1.3);
+        }
+
+        .radio-option label {
+            margin: 0;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .modal-btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            min-width: 120px;
+        }
+
+        .modal-btn.primary {
+            background: linear-gradient(135deg, #27ae60, #229954);
+            color: white;
+        }
+
+        .modal-btn.primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(39, 174, 96, 0.3);
+        }
+
+        .modal-btn.secondary {
+            background: #f8f9fa;
+            color: #666;
+            border: 2px solid #ddd;
+        }
+
+        .modal-btn.secondary:hover {
+            background: #e9ecef;
+        }
+
+        .existing-parameters {
+            max-height: 250px;
+            overflow-y: auto;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            background: #fafafa;
+        }
+
+        .parameter-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            margin-bottom: 8px;
+        }
+
+        .parameter-option:hover {
+            background-color: #e3f2fd;
+        }
+
+        .parameter-option input[type="radio"] {
+            width: auto;
+            margin: 0;
+            transform: scale(1.2);
+        }
+
+        .parameter-info {
+            flex: 1;
+        }
+
+        .parameter-name {
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 15px;
+        }
+
+        .parameter-codes {
+            font-size: 12px;
+            color: #7f8c8d;
+            font-family: 'Courier New', monospace;
+            margin-top: 4px;
+        }
+
+        /* Dashboard specific styles */
+        .dashboard-mode-indicator {
+            background: linear-gradient(135deg, #4caf50, #45a049);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+            margin-left: 10px;
+        }
+
+        .cohort-size-indicator {
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <a href="launchpad.html" class="hub-button">
+        🏠 Back to Hub
+    </a>
+    <div class="container">
+        <div class="header">
+            <h1>🔍 Millennium Explorer</h1>
+            <p>Browse, Search & Manage Code Values from Millennium Database</p>
+        </div>
+
+        <div class="content">
+            <!-- Dashboard Selection Section -->
+            <div class="dashboard-section">
+                <h3 style="margin-bottom: 15px; color: #2e7d32;">📊 Dashboard Configuration</h3>
+                <div class="dashboard-selector-container">
+                    <select id="dashboardSelector" class="dashboard-selector">
+                        <option value="">Select Dashboard (Optional - for cohort-based search)</option>
+                    </select>
+                    <button id="loadDashboardBtn" class="search-btn" style="min-width: 150px;" disabled>Load
+                        Dashboard</button>
+                </div>
+
+                <div id="dashboardInfo" class="dashboard-info">
+                    <div id="dashboardDetails"></div>
+                    <div id="cohortPreview" class="cohort-preview" style="display: none;"></div>
+                </div>
+            </div>
+
+            <div class="search-section">
+                <div class="search-container">
+                    <input type="text" id="searchInput" class="search-input"
+                        placeholder="Search by display text (e.g., 'Pain Score', 'Blood Pressure', 'Sodium')..."
+                        autocomplete="off">
+
+                    <div class="time-period-selector">
+                        <label for="timePeriod">Activity period:</label>
+                        <select id="timePeriod">
+                            <option value="1">Last 1 day</option>
+                            <option value="2">Last 2 days</option>
+                            <option value="3">Last 3 days</option>
+                            <option value="5">Last 5 days</option>
+                            <option value="7" selected>Last 7 days</option>
+                            <option value="10">Last 10 days</option>
+                            <option value="14">Last 14 days</option>
+                            <option value="21">Last 21 days</option>
+                            <option value="30">Last 30 days</option>
+                        </select>
+                    </div>
+
+                    <button id="searchBtn" class="search-btn">Search</button>
+                    <button id="clearBtn" class="clear-btn">Clear</button>
+                </div>
+            </div>
+
+            <!-- Code Analysis Panel -->
+            <div id="codeAnalysisPanel" class="code-analysis-panel">
+                <div class="analysis-header">
+                    <div class="analysis-title">📊 Code Analysis</div>
+                    <button class="analysis-close" onclick="explorer.closeAnalysisPanel()">&times;</button>
+                </div>
+
+                <div id="analysisContent">
+                    <div class="loading-analysis">
+                        <div class="analysis-spinner"></div>
+                        Analyzing clinical event data...
+                    </div>
+                </div>
+            </div>
+
+            <!-- Selection Controls -->
+            <div id="selectionControls" class="selection-controls">
+                <div class="selection-header">
+                    <div class="selected-count" id="selectedCount">0 codes selected</div>
+                    <div class="selection-actions">
+                        <button id="selectAllBtn" class="selection-btn">Select All Visible</button>
+                        <button id="clearSelectionBtn" class="selection-btn danger">Clear Selection</button>
+                        <button id="manageCodesBtn" class="selection-btn primary">📋 Manage Selected Codes</button>
+                    </div>
+                </div>
+                <div class="selected-codes-preview" id="selectedCodesPreview">
+                    Select codes from the table below to get started...
+                </div>
+            </div>
+
+            <div class="results-section">
+                <div class="results-header">
+                    <div class="results-count" id="resultsCount">Ready to search</div>
+                    <div class="page-size-selector">
+                        <label for="pageSize">Results per page:</label>
+                        <select id="pageSize">
+                            <option value="25">25</option>
+                            <option value="50" selected>50</option>
+                            <option value="100">100</option>
+                            <option value="200">200</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="resultsContainer">
+                    <div class="no-results">
+                        🔍 Enter a search term above to browse code values from the Millennium database
+                    </div>
+                </div>
+
+                <div id="activeResultsContainer" style="display: none;">
+                    <h3 style="color: #27ae60; margin: 20px 0 10px 0;" id="activeCodesTitle">📊 Active Codes (Used in
+                        Last 7 Days)</h3>
+                    <div id="activeResultsTable" style="min-height: 400px; max-height: 600px; overflow-y: auto;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Code Management Modal -->
+    <div id="codeManagementModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title">📋 Manage Selected Codes</div>
+                <button class="modal-close" onclick="explorer.closeModal()">&times;</button>
+            </div>
+
+            <div class="form-group">
+                <label>Selected Codes (<span id="modalSelectedCount">0</span>):</label>
+                <div id="modalSelectedCodes" class="selected-codes-preview" style="max-height: 150px;">
+                    No codes selected
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Choose Action:</label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="addToExisting" name="action" value="existing" checked>
+                        <label for="addToExisting">Add to existing parameter</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="createNew" name="action" value="new">
+                        <label for="createNew">Create new parameter</label>
+                    </div>
+                </div>
+            </div>
+
+            <div id="existingParameterSection" class="form-group">
+                <label for="existingParameter">Select existing parameter:</label>
+                <div id="existingParametersList" class="existing-parameters">
+                    <div style="text-align: center; padding: 20px; color: #666;">Loading parameters...</div>
+                </div>
+            </div>
+
+            <div id="newParameterSection" class="form-group" style="display: none;">
+                <label for="newParameterName">New parameter name:</label>
+                <input type="text" id="newParameterName"
+                    placeholder="Enter parameter name (e.g., 'SODIUM_CODES', 'PAIN_SCORES')">
+                <small style="color: #666; font-size: 14px; margin-top: 5px; display: block;">
+                    💡 Tip: Use descriptive names like 'ELECTROLYTE_CODES' or 'CARDIAC_MARKERS'
+                </small>
+            </div>
+
+            <div class="modal-actions">
+                <button class="modal-btn secondary" onclick="explorer.closeModal()">Cancel</button>
+                <button class="modal-btn primary" onclick="explorer.saveCodeManagement()">💾 Save Codes</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        class MilleniumExplorer {
+            constructor() {
+                this.currentPage = 1;
+                this.pageSize = 50;
+                this.totalResults = 0;
+                this.currentResults = [];
+                this.activeCodesPage = 1;
+                this.activeCodes = [];
+                this.currentSearchTerm = '';
+                this.timePeriodDays = 7;
+                this.selectedCodes = new Set();
+                this.existingParameters = [];
+                this.currentAnalyzedCode = null;
+                this.availableDashboards = [];
+                this.selectedDashboard = null;
+                this.cohortEncounterIds = [];
+                this.searchType = 'standard'; // 'standard' or 'cohort'
+                this.initializeEventListeners();
+                this.loadDashboards();
+                this.loadExistingParameters();
+            }
+
+            initializeEventListeners() {
+                var self = this;
+
+                // Dashboard controls
+                document.getElementById('dashboardSelector').addEventListener('change', function (e) {
+                    self.onDashboardSelectionChange(e.target.value);
+                });
+
+                document.getElementById('loadDashboardBtn').addEventListener('click', function () {
+                    self.loadSelectedDashboard();
+                });
+
+                // Search controls
+                document.getElementById('searchBtn').addEventListener('click', function () {
+                    self.performSearch();
+                });
+
+                document.getElementById('clearBtn').addEventListener('click', function () {
+                    self.clearSearch();
+                });
+
+                document.getElementById('searchInput').addEventListener('keypress', function (e) {
+                    if (e.key === 'Enter') {
+                        self.performSearch();
+                    }
+                });
+
+                document.getElementById('pageSize').addEventListener('change', function (e) {
+                    self.pageSize = parseInt(e.target.value);
+                    self.activeCodesPage = 1;
+                    if (self.currentSearchTerm) {
+                        self.performSearch();
+                    }
+                });
+
+                document.getElementById('timePeriod').addEventListener('change', function (e) {
+                    self.timePeriodDays = parseInt(e.target.value);
+                    self.updateActiveCodesTitle();
+                    if (self.currentSearchTerm) {
+                        self.performSearch();
+                    }
+                });
+
+                // Selection controls
+                document.getElementById('selectAllBtn').addEventListener('click', function () {
+                    self.selectAllVisibleCodes();
+                });
+
+                document.getElementById('clearSelectionBtn').addEventListener('click', function () {
+                    self.clearSelection();
+                });
+
+                document.getElementById('manageCodesBtn').addEventListener('click', function () {
+                    self.openManageCodesModal();
+                });
+
+                // Modal action type toggle
+                document.getElementById('addToExisting').addEventListener('change', function () {
+                    self.toggleActionType();
+                });
+
+                document.getElementById('createNew').addEventListener('change', function () {
+                    self.toggleActionType();
+                });
+
+                // Row and checkbox click handlers
+                document.addEventListener('click', function (e) {
+                    // Handle checkbox clicks
+                    if (e.target.classList.contains('code-checkbox')) {
+                        var codeValue = e.target.getAttribute('data-code-value');
+                        var display = e.target.getAttribute('data-display');
+                        self.toggleCodeSelection(codeValue, display, e.target.checked);
+                        e.stopPropagation();
+                        return;
+                    }
+
+                    // Handle code value clicks for analysis
+                    if (e.target.classList.contains('code-value')) {
+                        var row = e.target.closest('tr[data-code-value]');
+                        if (row) {
+                            var codeValue = row.getAttribute('data-code-value');
+                            var display = row.getAttribute('data-display');
+                            self.analyzeCode(codeValue, display);
+                            e.stopPropagation();
+                        }
+                        return;
+                    }
+
+                    // Handle row clicks (toggle checkbox)
+                    var row = e.target.closest('tr[data-code-value]');
+                    if (row && !e.target.classList.contains('code-checkbox') && !e.target.classList.contains('code-value')) {
+                        var checkbox = row.querySelector('.code-checkbox');
+                        if (checkbox) {
+                            checkbox.checked = !checkbox.checked;
+                            var codeValue = checkbox.getAttribute('data-code-value');
+                            var display = checkbox.getAttribute('data-display');
+                            self.toggleCodeSelection(codeValue, display, checkbox.checked);
+                        }
+                    }
+                });
+
+                document.getElementById('searchInput').focus();
+                this.updateActiveCodesTitle();
+            }
+
+            async loadDashboards() {
+                try {
+                    var response = await fetch('dashboard_api.php', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ action: 'get_dashboards' })
+                    });
+
+                    if (response.ok) {
+                        var data = await response.json();
+                        if (data.success) {
+                            this.availableDashboards = data.dashboards || [];
+                            this.populateDashboardSelector();
+                        } else {
+                            console.warn('No dashboards available:', data.message);
+                            this.showDashboardError('No dashboards available in the system');
+                        }
+                    } else {
+                        console.warn('Dashboard API not available, using standard search mode');
+                        this.showDashboardError('Dashboard API not available - using standard search');
+                    }
+                } catch (error) {
+                    console.warn('Dashboard functionality not available:', error.message);
+                    this.showDashboardError('Dashboard functionality not available - using standard search');
+                }
+            }
+
+            showDashboardError(message) {
+                var selector = document.getElementById('dashboardSelector');
+                selector.innerHTML = '<option value="">' + message + '</option>';
+                selector.disabled = true;
+                document.getElementById('loadDashboardBtn').disabled = true;
+            }
+
+            populateDashboardSelector() {
+                var selector = document.getElementById('dashboardSelector');
+
+                if (this.availableDashboards.length === 0) {
+                    selector.innerHTML = '<option value="">No dashboards available</option>';
+                    selector.disabled = true;
+                    return;
+                }
+
+                var html = '<option value="">Select Dashboard (Optional - for cohort-based search)</option>';
+                for (var i = 0; i < this.availableDashboards.length; i++) {
+                    var dashboard = this.availableDashboards[i];
+                    html += '<option value="' + dashboard.id + '">' + this.escapeHtml(dashboard.title) + '</option>';
+                }
+                selector.innerHTML = html;
+                selector.disabled = false;
+            }
+
+            onDashboardSelectionChange(dashboardId) {
+                var loadBtn = document.getElementById('loadDashboardBtn');
+                var infoPanel = document.getElementById('dashboardInfo');
+
+                if (dashboardId) {
+                    loadBtn.disabled = false;
+                    var dashboard = this.availableDashboards.find(d => d.id == dashboardId);
+                    if (dashboard) {
+                        this.showDashboardPreview(dashboard);
+                        infoPanel.classList.add('visible');
+                    }
+                } else {
+                    loadBtn.disabled = true;
+                    infoPanel.classList.remove('visible');
+                    this.selectedDashboard = null;
+                    this.cohortEncounterIds = [];
+                    this.searchType = 'standard';
+                    this.updateSearchModeIndicator();
+                }
+            }
+
+            showDashboardPreview(dashboard) {
+                var detailsDiv = document.getElementById('dashboardDetails');
+                var html = '<strong>Dashboard:</strong> ' + this.escapeHtml(dashboard.title) + '<br>';
+
+                if (dashboard.description) {
+                    html += '<strong>Description:</strong> ' + this.escapeHtml(dashboard.description) + '<br>';
+                }
+
+                html += '<small style="color: #666;">Click "Load Dashboard" to retrieve the patient cohort and enable cohort-based searching.</small>';
+                detailsDiv.innerHTML = html;
+            }
+
+            async loadSelectedDashboard() {
+                var dashboardId = document.getElementById('dashboardSelector').value;
+                if (!dashboardId) return;
+
+                var loadBtn = document.getElementById('loadDashboardBtn');
+                var originalText = loadBtn.textContent;
+                loadBtn.textContent = 'Loading...';
+                loadBtn.disabled = true;
+
+                try {
+                    var response = await fetch('dashboard_api.php', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            action: 'get_dashboard_cohort',
+                            dashboard_id: dashboardId
+                        })
+                    });
+
+                    if (response.ok) {
+                        var data = await response.json();
+                        if (data.success) {
+                            this.selectedDashboard = data.dashboard;
+                            this.cohortEncounterIds = data.encounter_ids || [];
+                            this.searchType = 'cohort';
+                            this.showCohortPreview(data);
+                            this.updateSearchModeIndicator();
+
+                            this.showSuccessMessage('Dashboard cohort loaded: ' + this.cohortEncounterIds.length + ' patients');
+                        } else {
+                            this.showError('Failed to load dashboard cohort: ' + data.message);
+                        }
+                    } else {
+                        this.showError('Failed to load dashboard cohort: Server error');
+                    }
+                } catch (error) {
+                    this.showError('Failed to load dashboard cohort: ' + error.message);
+                } finally {
+                    loadBtn.textContent = originalText;
+                    loadBtn.disabled = false;
+                }
+            }
+
+            showCohortPreview(data) {
+                var previewDiv = document.getElementById('cohortPreview');
+                var detailsDiv = document.getElementById('dashboardDetails');
+
+                var html = '<strong>Dashboard:</strong> ' + this.escapeHtml(data.dashboard.title);
+                html += '<span class="dashboard-mode-indicator">COHORT MODE</span><br>';
+                html += '<strong>Cohort Size:</strong> <span class="cohort-size-indicator">' + data.encounter_ids.length + ' patients</span><br>';
+
+                if (data.sample_data && data.sample_data.length > 0) {
+                    html += '<strong>Sample Patients:</strong> ';
+                    var sampleNames = data.sample_data.slice(0, 3).map(function (p) {
+                        return p.patient_name || 'Patient ' + p.encntr_id;
+                    });
+                    html += sampleNames.join(', ');
+                    if (data.sample_data.length > 3) {
+                        html += ' and ' + (data.sample_data.length - 3) + ' more...';
+                    }
+                }
+
+                detailsDiv.innerHTML = html;
+
+                // Show cohort preview
+                if (data.sample_data && data.sample_data.length > 0) {
+                    var previewHtml = '<strong>Cohort Preview:</strong><br>';
+                    for (var i = 0; i < Math.min(3, data.sample_data.length); i++) {
+                        var patient = data.sample_data[i];
+                        previewHtml += 'ID: ' + patient.encntr_id + ' - ' + (patient.patient_name || 'Unknown') + '<br>';
+                    }
+                    if (data.sample_data.length > 3) {
+                        previewHtml += '... and ' + (data.sample_data.length - 3) + ' more patients';
+                    }
+                    previewDiv.innerHTML = previewHtml;
+                    previewDiv.style.display = 'block';
+                } else {
+                    previewDiv.style.display = 'none';
+                }
+            }
+
+            updateSearchModeIndicator() {
+                var resultsCount = document.getElementById('resultsCount');
+                var currentText = resultsCount.textContent;
+
+                if (this.searchType === 'cohort' && this.cohortEncounterIds.length > 0) {
+                    if (!currentText.includes('COHORT MODE')) {
+                        resultsCount.textContent = 'COHORT MODE (' + this.cohortEncounterIds.length + ' patients) - ' + currentText;
+                    }
+                } else {
+                    resultsCount.textContent = currentText.replace(/COHORT MODE \(\d+ patients\) - /, '');
+                }
+            }
+
+            async loadExistingParameters() {
+                try {
+                    var response = await fetch('lu_cerner_codes_api.php', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ action: 'get_parameters' })
+                    });
+
+                    if (response.ok) {
+                        var data = await response.json();
+                        if (data.success) {
+                            this.existingParameters = data.parameters || [];
+                            this.updateExistingParametersList();
+                        } else {
+                            console.error('Failed to load parameters:', data.message);
+                        }
+                    }
+                } catch (error) {
+                    console.error('Failed to load existing parameters:', error);
+                }
+            }
+
+            updateExistingParametersList() {
+                var container = document.getElementById('existingParametersList');
+
+                if (this.existingParameters.length === 0) {
+                    container.innerHTML = '<div style="text-align: center; padding: 20px; color: #666;">No existing parameters found. Create your first one!</div>';
+                    return;
+                }
+
+                var html = '';
+                for (var i = 0; i < this.existingParameters.length; i++) {
+                    var param = this.existingParameters[i];
+                    var codesPreview = param.codes ? param.codes.substring(0, 80) + (param.codes.length > 80 ? '...' : '') : 'No codes';
+                    var codeCount = param.codes ? param.codes.split(',').length : 0;
+
+                    html += '<div class="parameter-option">';
+                    html += '<input type="radio" name="existingParam" value="' + this.escapeHtml(param.parameter) + '" id="param_' + i + '">';
+                    html += '<div class="parameter-info">';
+                    html += '<div class="parameter-name">' + this.escapeHtml(param.parameter) + ' (' + codeCount + ' codes)</div>';
+                    html += '<div class="parameter-codes">' + this.escapeHtml(codesPreview) + '</div>';
+                    html += '</div></div>';
+                }
+
+                container.innerHTML = html;
+            }
+
+            toggleActionType() {
+                var isExisting = document.getElementById('addToExisting').checked;
+                document.getElementById('existingParameterSection').style.display = isExisting ? 'block' : 'none';
+                document.getElementById('newParameterSection').style.display = isExisting ? 'none' : 'block';
+            }
+
+            toggleCodeSelection(codeValue, display, isSelected) {
+                var codeData = JSON.stringify({ code: codeValue, display: display });
+
+                if (isSelected) {
+                    this.selectedCodes.add(codeData);
+                } else {
+                    this.selectedCodes.delete(codeData);
+                }
+
+                this.updateSelectionControls();
+                this.updateRowSelection(codeValue, isSelected);
+            }
+
+            updateRowSelection(codeValue, isSelected) {
+                var row = document.querySelector('tr[data-code-value="' + codeValue + '"]');
+                if (row) {
+                    if (isSelected) {
+                        row.classList.add('selected');
+                    } else {
+                        row.classList.remove('selected');
+                    }
+                }
+            }
+
+            updateSelectionControls() {
+                var count = this.selectedCodes.size;
+                var controls = document.getElementById('selectionControls');
+                var countElement = document.getElementById('selectedCount');
+                var preview = document.getElementById('selectedCodesPreview');
+
+                if (count > 0) {
+                    controls.classList.add('visible');
+                    countElement.textContent = count + ' code' + (count === 1 ? '' : 's') + ' selected';
+
+                    var codes = Array.from(this.selectedCodes).map(function (item) {
+                        var parsed = JSON.parse(item);
+                        return parsed.code + ' (' + parsed.display.substring(0, 30) + (parsed.display.length > 30 ? '...' : '') + ')';
+                    });
+                    preview.innerHTML = codes.join('<br>');
+                } else {
+                    controls.classList.remove('visible');
+                    preview.textContent = 'Select codes from the table below to get started...';
+                }
+            }
+
+            selectAllVisibleCodes() {
+                var checkboxes = document.querySelectorAll('.code-checkbox:not(:checked)');
+                for (var i = 0; i < checkboxes.length; i++) {
+                    var checkbox = checkboxes[i];
+                    checkbox.checked = true;
+                    var codeValue = checkbox.getAttribute('data-code-value');
+                    var display = checkbox.getAttribute('data-display');
+                    this.toggleCodeSelection(codeValue, display, true);
+                }
+            }
+
+            clearSelection() {
+                var checkboxes = document.querySelectorAll('.code-checkbox:checked');
+                for (var i = 0; i < checkboxes.length; i++) {
+                    checkboxes[i].checked = false;
+                }
+
+                var rows = document.querySelectorAll('tr.selected');
+                for (var i = 0; i < rows.length; i++) {
+                    rows[i].classList.remove('selected');
+                }
+
+                this.selectedCodes.clear();
+                this.updateSelectionControls();
+            }
+
+            openManageCodesModal() {
+                if (this.selectedCodes.size === 0) {
+                    alert('Please select at least one code first by clicking the checkboxes.');
+                    return;
+                }
+                var modal = document.getElementById('codeManagementModal');
+                var modalCount = document.getElementById('modalSelectedCount');
+                var modalCodes = document.getElementById('modalSelectedCodes');
+
+                modalCount.textContent = this.selectedCodes.size;
+
+                var codes = Array.from(this.selectedCodes).map(function (item) {
+                    var parsed = JSON.parse(item);
+                    return parsed.code + ' (' + parsed.display + ')';
+                });
+                modalCodes.innerHTML = codes.join('<br>');
+
+                modal.classList.add('visible');
+                this.toggleActionType();
+            }
+
+            closeModal() {
+                document.getElementById('codeManagementModal').classList.remove('visible');
+                document.getElementById('newParameterName').value = '';
+                document.getElementById('addToExisting').checked = true;
+                this.toggleActionType();
+            }
+
+            async saveCodeManagement() {
+                var isExisting = document.getElementById('addToExisting').checked;
+                var selectedCodes = Array.from(this.selectedCodes).map(function (item) {
+                    return JSON.parse(item).code;
+                });
+
+                var requestData = {
+                    action: isExisting ? 'add_to_existing' : 'create_new',
+                    codes: selectedCodes
+                };
+
+                if (isExisting) {
+                    var selectedParam = document.querySelector('input[name="existingParam"]:checked');
+                    if (!selectedParam) {
+                        alert('Please select an existing parameter.');
+                        return;
+                    }
+                    requestData.parameter = selectedParam.value;
+                } else {
+                    var newParamName = document.getElementById('newParameterName').value.trim();
+                    if (!newParamName) {
+                        alert('Please enter a parameter name.');
+                        return;
+                    }
+                    requestData.parameter = newParamName;
+                }
+
+                try {
+                    var saveBtn = document.querySelector('.modal-btn.primary');
+                    var originalText = saveBtn.textContent;
+                    saveBtn.textContent = '💾 Saving...';
+                    saveBtn.disabled = true;
+
+                    var response = await fetch('lu_cerner_codes_api.php', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(requestData)
+                    });
+
+                    var result = await response.json();
+
+                    if (result.success) {
+                        this.showSuccessMessage(result.message);
+                        this.closeModal();
+                        this.clearSelection();
+                        this.loadExistingParameters();
+                    } else {
+                        alert('Error: ' + result.message);
+                    }
+                } catch (error) {
+                    console.error('Error saving codes:', error);
+                    alert('Failed to save codes. Please check the console for details.');
+                } finally {
+                    var saveBtn = document.querySelector('.modal-btn.primary');
+                    saveBtn.textContent = originalText;
+                    saveBtn.disabled = false;
+                }
+            }
+
+            showSuccessMessage(message) {
+                var container = document.getElementById('resultsContainer');
+                var successDiv = document.createElement('div');
+                successDiv.className = 'success-message';
+                successDiv.innerHTML = '<strong>🎉 Success!</strong> ' + message;
+
+                if (container.firstChild) {
+                    container.insertBefore(successDiv, container.firstChild);
+                } else {
+                    container.appendChild(successDiv);
+                }
+
+                successDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+                setTimeout(function () {
+                    if (successDiv.parentNode) {
+                        successDiv.style.animation = 'fadeOut 0.5s ease';
+                        setTimeout(function () {
+                            if (successDiv.parentNode) {
+                                successDiv.parentNode.removeChild(successDiv);
+                            }
+                        }, 500);
+                    }
+                }, 8000);
+            }
+
+            async analyzeCode(codeValue, display) {
+                if (this.currentAnalyzedCode === codeValue) {
+                    document.getElementById('codeAnalysisPanel').classList.add('visible');
+                    return;
+                }
+
+                this.currentAnalyzedCode = codeValue;
+                var panel = document.getElementById('codeAnalysisPanel');
+                var content = document.getElementById('analysisContent');
+
+                panel.classList.add('visible');
+                content.innerHTML = '<div class="loading-analysis"><div class="analysis-spinner"></div>Analyzing clinical event data for code ' + codeValue + '...<br><small>Querying Oracle Millennium database</small></div>';
+
+                try {
+                    console.log('Analyzing code:', codeValue);
+
+                    var response = await fetch('code_analysis_api.php', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            action: 'get_result_values',
+                            event_code: codeValue,
+                            limit: 50
+                        })
+                    });
+
+                    console.log('Response status:', response.status);
+
+                    if (!response.ok) {
+                        throw new Error('HTTP ' + response.status + ': Network error');
+                    }
+
+                    var result = await response.json();
+                    console.log('Analysis result:', result);
+
+                    if (result.success) {
+                        this.displayCodeAnalysis(result);
+                    } else {
+                        this.displayAnalysisError(result.message || 'Unknown error occurred', result);
+                    }
+                } catch (error) {
+                    console.error('Analysis failed:', error);
+                    this.displayAnalysisError(error.message, { event_code: codeValue, display: display });
+                }
+            }
+
+            displayCodeAnalysis(data) {
+                var content = document.getElementById('analysisContent');
+
+                var codeInfo = '<div style="background: rgba(255, 255, 255, 0.9); border-radius: 6px; padding: 12px; margin-bottom: 12px; border-left: 3px solid #4caf50;">';
+                codeInfo += '<h4 style="margin: 0 0 4px 0; color: #2e7d32; font-size: 1.1em;">Code: ' + data.event_code + '</h4>';
+                codeInfo += '<p style="margin: 3px 0; color: #555; font-size: 13px;"><strong>Display:</strong> ' + this.escapeHtml(data.code_display) + '</p>';
+                codeInfo += '<p style="margin: 3px 0; color: #555; font-size: 13px;"><strong>Total Records:</strong> ' + data.total_records.toLocaleString();
+                if (data.unique_values) {
+                    codeInfo += ' | <strong>Unique Values:</strong> ' + data.unique_values.toLocaleString();
+                }
+                codeInfo += '</p></div>';
+
+                var analysisHtml = '';
+                if (data.result_values && data.result_values.length > 0) {
+                    // Limit to top 50 results
+                    var topResults = data.result_values.slice(0, 50);
+
+                    analysisHtml += '<div style="background: white; border-radius: 6px; overflow: hidden; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);">';
+                    analysisHtml += '<h5 style="background: #4caf50; color: white; margin: 0; padding: 8px 12px; font-size: 0.95em;">📊 Top 50 Most Frequent Values</h5>';
+                    analysisHtml += '<div style="max-height: 280px; overflow-y: auto;">';
+
+                    for (var i = 0; i < topResults.length; i++) {
+                        var value = topResults[i];
+                        var displayValue = value.result_val;
+                        if (displayValue.length > 35) {
+                            displayValue = displayValue.substring(0, 35) + '...';
+                        }
+
+                        // Add rank number
+                        var rank = (i + 1).toString().padStart(2, '0');
+
+                        analysisHtml += '<div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 12px; border-bottom: 1px solid #f0f0f0; ' + (i % 2 === 0 ? 'background: #fafafa;' : '') + '">';
+                        analysisHtml += '<div style="display: flex; align-items: center; gap: 8px; flex: 1;">';
+                        analysisHtml += '<span style="background: #e0e0e0; color: #666; padding: 2px 6px; border-radius: 10px; font-size: 10px; font-weight: 600; min-width: 20px; text-align: center;">' + rank + '</span>';
+                        analysisHtml += '<div style="font-family: Courier New, monospace; font-weight: 600; color: #333; font-size: 13px;" title="' + this.escapeHtml(value.result_val) + '">' + this.escapeHtml(displayValue) + '</div>';
+                        analysisHtml += '</div>';
+                        analysisHtml += '<div style="display: flex; align-items: center; gap: 8px; font-size: 11px;">';
+                        analysisHtml += '<span style="background: #e3f2fd; color: #1976d2; padding: 2px 6px; border-radius: 8px; font-weight: 600;">' + value.frequency.toLocaleString() + '</span>';
+                        if (value.percentage) {
+                            analysisHtml += '<span style="color: #666; font-weight: 500; min-width: 35px; text-align: right;">' + value.percentage + '%</span>';
+                        }
+                        analysisHtml += '</div></div>';
+                    }
+
+                    analysisHtml += '</div>';
+
+                    // Add summary footer if there are more than 10 results
+                    if (data.result_values.length > 10) {
+                        analysisHtml += '<div style="background: #f5f5f5; padding: 6px 12px; text-align: center; font-size: 11px; color: #666; border-top: 1px solid #e0e0e0;">';
+                        analysisHtml += 'Showing top 10 of ' + data.result_values.length + ' unique values';
+                        analysisHtml += '</div>';
+                    }
+
+                    analysisHtml += '</div>';
+                } else {
+                    analysisHtml += '<div style="background: #fff3e0; border: 1px solid #ff9800; border-radius: 6px; padding: 12px; text-align: center; color: #ef6c00; font-size: 13px;">';
+                    analysisHtml += '<strong>No result values found</strong><br>This code may not have data in the clinical_event table.';
+                    analysisHtml += '</div>';
+                }
+
+                content.innerHTML = codeInfo + analysisHtml;
+            }
+
+            displayAnalysisError(message, data) {
+                var content = document.getElementById('analysisContent');
+                var eventCode = data.event_code || 'Unknown';
+                var displayText = data.display || data.code_display || 'Unknown';
+
+                var html = '<div style="background: rgba(255, 255, 255, 0.8); border-radius: 8px; padding: 15px; margin-bottom: 15px; border-left: 4px solid #f44336;">';
+                html += '<h4 style="margin: 0 0 5px 0; color: #d32f2f;">Analysis Failed</h4>';
+                html += '<p style="margin: 5px 0; color: #555;"><strong>Code:</strong> ' + eventCode + '</p>';
+                html += '<p style="margin: 5px 0; color: #555;"><strong>Display:</strong> ' + this.escapeHtml(displayText) + '</p>';
+                html += '</div>';
+
+                html += '<div style="background: #ffebee; border: 2px solid #f44336; border-radius: 8px; padding: 15px; color: #d32f2f; margin: 20px 0;">';
+                html += '<strong>Error:</strong> ' + this.escapeHtml(message);
+                html += '</div>';
+
+                html += '<div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-top: 15px;">';
+                html += '<h5>Troubleshooting:</h5>';
+                html += '<ul style="margin: 10px 0; padding-left: 20px;">';
+                html += '<li>Create <code>code_analysis_api.php</code> file</li>';
+                html += '<li>Check Oracle database connection</li>';
+                html += '<li>Verify code exists in clinical_event table</li>';
+                html += '</ul>';
+                html += '<button onclick="explorer.analyzeCode(\'' + eventCode + '\', \'' + this.escapeHtml(displayText) + '\')" ';
+                html += 'style="background: #3498db; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; margin-top: 10px;">';
+                html += 'Retry Analysis</button>';
+                html += '</div>';
+
+                content.innerHTML = html;
+            }
+
+            closeAnalysisPanel() {
+                document.getElementById('codeAnalysisPanel').classList.remove('visible');
+                this.currentAnalyzedCode = null;
+            }
+
+            updateActiveCodesTitle() {
+                var title = document.getElementById('activeCodesTitle');
+                var dayText = this.timePeriodDays === 1 ? 'Day' : 'Days';
+                title.textContent = 'Active Codes (Used in Last ' + this.timePeriodDays + ' ' + dayText + ')';
+            }
+
+            async performSearch() {
+                var searchTerm = document.getElementById('searchInput').value.trim();
+                if (!searchTerm) {
+                    this.showError('Please enter a search term');
+                    return;
+                }
+
+                this.currentSearchTerm = searchTerm;
+                this.activeCodesPage = 1;
+                this.clearSelection();
+                this.showLoading();
+
+                try {
+                    console.log('Starting search for:', searchTerm);
+                    var results = await this.searchCodeValues(searchTerm);
+                    console.log('Search results received:', results);
+                    this.displayResults(results);
+                } catch (error) {
+                    console.error('Search failed:', error);
+                    this.showError('Search failed: ' + error.message);
+                }
+            }
+
+            async searchCodeValues(searchTerm) {
+                var requestData = {
+                    search_term: searchTerm,
+                    page: this.activeCodesPage,
+                    page_size: this.pageSize,
+                    time_period_days: this.timePeriodDays,
+                    search_type: this.searchType
+                };
+
+                // Add cohort information if in cohort mode
+                if (this.searchType === 'cohort' && this.cohortEncounterIds.length > 0) {
+                    requestData.cohort_encounter_ids = this.cohortEncounterIds;
+                    requestData.dashboard_id = this.selectedDashboard.id;
+                }
+
+                var response = await fetch('millenium_search_direct.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(requestData)
+                });
+
+                if (!response.ok) {
+                    throw new Error('HTTP ' + response.status + ': Search service error');
+                }
+
+                return await response.json();
+            }
+
+            displayResults(results) {
+                this.currentResults = results.data || [];
+                this.totalResults = results.total || 0;
+                this.activeCodes = results.active_codes || [];
+
+                var resultsContainer = document.getElementById('resultsContainer');
+                var resultsCount = document.getElementById('resultsCount');
+                var activeContainer = document.getElementById('activeResultsContainer');
+
+                activeContainer.style.display = 'none';
+
+                if (this.currentResults.length === 0) {
+                    resultsContainer.innerHTML = '<div class="no-results">No code values found for "' + this.currentSearchTerm + '"</div>';
+                    resultsCount.textContent = 'No results found';
+                    return;
+                }
+
+                var activeCount = results.active_count || 0;
+                var totalActiveEvents = results.total_active_events || 0;
+                var timePeriodText = this.timePeriodDays === 1 ? 'day' : this.timePeriodDays + ' days';
+
+                var resultsMessage = 'Found ' + activeCount + ' active codes (' + totalActiveEvents.toLocaleString() + ' total events) - Activity period: ' + timePeriodText;
+
+                // Add search mode indicator
+                if (this.searchType === 'cohort') {
+                    resultsMessage = 'COHORT MODE (' + this.cohortEncounterIds.length + ' patients) - ' + resultsMessage;
+                }
+
+                resultsCount.textContent = resultsMessage;
+                resultsContainer.style.display = 'none';
+
+                if (this.activeCodes && this.activeCodes.length > 0) {
+                    this.displayActiveCodes(this.activeCodes, results.missing_from_lu_cerner_codes || []);
+                }
+            }
+
+            displayActiveCodes(activeCodes, missingFromLu) {
+                var activeContainer = document.getElementById('activeResultsTable');
+                var timePeriodText = this.timePeriodDays === 1 ? '1d' : this.timePeriodDays + 'd';
+
+                var tableHTML = '<table class="results-table" style="table-layout: fixed; width: 100%;">';
+                tableHTML += '<thead><tr>';
+                tableHTML += '<th style="width: 6%;">Select</th>';
+                tableHTML += '<th style="width: 12%;">Code Value</th>';
+                tableHTML += '<th style="width: 28%;">Display</th>';
+                tableHTML += '<th style="width: 8%;">Total (' + timePeriodText + ')</th>';
+                tableHTML += '<th style="width: 12%;">Barnet Hospital</th>';
+                tableHTML += '<th style="width: 12%;">Chase Farm Hospital</th>';
+                tableHTML += '<th style="width: 12%;">Royal Free Hospital</th>';
+                tableHTML += '<th style="width: 10%;">Last Used</th>';
+                tableHTML += '</tr></thead><tbody>';
+
+                for (var i = 0; i < activeCodes.length; i++) {
+                    var row = activeCodes[i];
+                    var lastUsed = 'Never';
+
+                    if (row.last_used) {
+                        try {
+                            var date = new Date(row.last_used);
+                            if (!isNaN(date.getTime())) {
+                                var dateStr = date.getDate().toString().padStart(2, '0') + '/' +
+                                    (date.getMonth() + 1).toString().padStart(2, '0') + '/' +
+                                    date.getFullYear().toString().substr(-2);
+                                var timeStr = date.getHours().toString().padStart(2, '0') + ':' +
+                                    date.getMinutes().toString().padStart(2, '0');
+                                lastUsed = dateStr + ' ' + timeStr;
+                            } else {
+                                lastUsed = row.last_used;
+                            }
+                        } catch (e) {
+                            lastUsed = row.last_used;
+                        }
+                    }
+
+                    var totalEvents = row.total_events || 0;
+                    var hospital1Events = row.hospital_1_events || 0;
+                    var hospital2Events = row.hospital_2_events || 0;
+                    var hospital3Events = row.hospital_3_events || 0;
+
+                    var activityClass = 'no-activity';
+                    if (totalEvents > 100) {
+                        activityClass = 'high-activity';
+                    } else if (totalEvents > 10) {
+                        activityClass = 'medium-activity';
+                    } else if (totalEvents > 0) {
+                        activityClass = 'low-activity';
+                    }
+
+                    var isMissingFromLu = missingFromLu && missingFromLu.indexOf(row.code_value) !== -1;
+                    var missingClass = isMissingFromLu ? ' missing-from-lu' : '';
+                    var codeValueTitle = 'title="Click to analyze result values for this code"';
+
+                    tableHTML += '<tr class="' + activityClass + '" data-code-value="' + row.code_value + '" data-display="' + this.escapeHtml(row.display) + '">';
+                    tableHTML += '<td style="text-align: center; padding: 15px 5px;"><input type="checkbox" class="code-checkbox" data-code-value="' + row.code_value + '" data-display="' + this.escapeHtml(row.display) + '"></td>';
+                    tableHTML += '<td><span class="code-value' + missingClass + '" ' + codeValueTitle + ' style="cursor: pointer;">' + row.code_value + '</span></td>';
+                    tableHTML += '<td><span class="display-text" title="' + this.escapeHtml(row.display) + '">' + this.escapeHtml(row.display) + '</span></td>';
+                    tableHTML += '<td style="text-align: center;"><span class="event-count">' + totalEvents.toLocaleString() + '</span></td>';
+                    tableHTML += '<td style="text-align: center;"><span class="hospital-count">' + hospital1Events.toLocaleString() + '</span></td>';
+                    tableHTML += '<td style="text-align: center;"><span class="hospital-count">' + hospital2Events.toLocaleString() + '</span></td>';
+                    tableHTML += '<td style="text-align: center;"><span class="hospital-count">' + hospital3Events.toLocaleString() + '</span></td>';
+                    tableHTML += '<td style="text-align: left; padding-left: 10px;"><span class="last-used">' + lastUsed + '</span></td>';
+                    tableHTML += '</tr>';
+                }
+
+                tableHTML += '</tbody></table>';
+
+                activeContainer.innerHTML = tableHTML;
+                document.getElementById('activeResultsContainer').style.display = 'block';
+            }
+
+            clearSearch() {
+                document.getElementById('searchInput').value = '';
+                document.getElementById('timePeriod').value = '7';
+                this.timePeriodDays = 7;
+
+                document.getElementById('resultsContainer').innerHTML = '<div class="no-results">Enter a search term above to browse code values from the Millennium database</div>';
+                document.getElementById('resultsContainer').style.display = 'block';
+                document.getElementById('activeResultsContainer').style.display = 'none';
+
+                var baseMessage = 'Ready to search';
+                if (this.searchType === 'cohort' && this.cohortEncounterIds.length > 0) {
+                    baseMessage = 'COHORT MODE (' + this.cohortEncounterIds.length + ' patients) - ' + baseMessage;
+                }
+                document.getElementById('resultsCount').textContent = baseMessage;
+
+                this.currentSearchTerm = '';
+                this.activeCodesPage = 1;
+                this.activeCodes = [];
+                this.clearSelection();
+                this.closeAnalysisPanel();
+                this.updateActiveCodesTitle();
+                document.getElementById('searchInput').focus();
+            }
+
+            showLoading() {
+                document.getElementById('resultsContainer').innerHTML = '<div class="loading"><div class="spinner"></div>Searching Millennium database...</div>';
+                document.getElementById('resultsContainer').style.display = 'block';
+                document.getElementById('activeResultsContainer').style.display = 'none';
+            }
+
+            showError(message) {
+                document.getElementById('resultsContainer').innerHTML = '<div class="error-message"><strong>Error:</strong> ' + message + '</div>';
+                document.getElementById('resultsContainer').style.display = 'block';
+                document.getElementById('activeResultsContainer').style.display = 'none';
+            }
+
+            escapeHtml(text) {
+                var div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            }
+        }
+
+        // Add fade out animation to CSS
+        var style = document.createElement('style');
+        style.textContent = '@keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }';
+        document.head.appendChild(style);
+
+        // Initialize the explorer
+        var explorer = new MilleniumExplorer();
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,1 @@
+[27-Aug-2025 06:56:15 Europe/Berlin] PHP Fatal error:  Cannot redeclare getLuCernerParametersSQLite() (previously declared in C:\xampp\htdocs\cleandash\sqlite_utils.php:88) in C:\xampp\htdocs\cleandash\sqlite_utils.php on line 360

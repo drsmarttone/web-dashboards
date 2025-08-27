@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQLite Database Viewer/Editor</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-wasm.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 25px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .file-input-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .drag-hint {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .file-button {
+            background: #3498db;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .file-button:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .file-button.loading {
+            background: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .file-button.loading::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            margin: -10px 0 0 -10px;
+            border: 2px solid transparent;
+            border-top: 2px solid #fff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(3px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1500;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .loading-overlay.show {
+            display: flex;
+        }
+
+        .loading-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            min-width: 300px;
+        }
+
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #e3e3e3;
+            border-top: 4px solid #2196f3;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .loading-text {
+            font-size: 16px;
+            color: #2c3e50;
+            font-weight: 500;
+        }
+
+        .progress-container {
+            width: 100%;
+            max-width: 250px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 8px;
+            margin: 10px 0;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #2196f3, #1976d2);
+            border-radius: 10px;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            font-size: 14px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .loading-steps {
+            font-size: 12px;
+            color: #888;
+            text-align: left;
+            width: 100%;
+        }
+
+        .loading-step {
+            margin: 5px 0;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .loading-step.active {
+            background: #e3f2fd;
+            color: #1976d2;
+            font-weight: 500;
+        }
+
+        .loading-step.completed {
+            background: #e8f5e8;
+            color: #2e7d32;
+        }
+
+        .loading-step.completed::before {
+            content: '✓ ';
+            color: #4caf50;
+            font-weight: bold;
+        }
+
+        .main-content {
+            display: flex;
+            height: calc(100vh - 200px);
+        }
+
+        .sidebar {
+            width: 300px;
+            background: #f8f9fa;
+            border-right: 1px solid #e9ecef;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .sidebar h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .table-list {
+            list-style: none;
+        }
+
+        .table-item {
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            background: white;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .table-item:hover {
+            background: #e3f2fd;
+            transform: translateX(5px);
+        }
+
+        .table-item.active {
+            background: #2196f3;
+            color: white;
+            border-color: #1976d2;
+        }
+
+        .content-area {
+            flex: 1;
+            padding: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .query-section {
+            margin-bottom: 20px;
+        }
+
+        .query-input {
+            width: 100%;
+            min-height: 120px;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 14px;
+            resize: vertical;
+            transition: border-color 0.3s ease;
+        }
+
+        .query-input:focus {
+            outline: none;
+            border-color: #2196f3;
+        }
+
+        .query-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #2196f3;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1976d2;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .table-container {
+            flex: 1;
+            overflow: auto;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            background: white;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .data-table th {
+            background: #f8f9fa;
+            padding: 12px 8px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid #dee2e6;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .data-table td {
+            padding: 8px;
+            border-bottom: 1px solid #dee2e6;
+            max-width: 200px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .data-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .editable {
+            cursor: pointer;
+            position: relative;
+        }
+
+        .editable:hover {
+            background: #fff3cd;
+        }
+
+        .edit-input {
+            width: 100%;
+            padding: 4px;
+            border: 2px solid #007bff;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .status {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 12px 20px;
+            border-radius: 6px;
+            color: white;
+            font-weight: 500;
+            transform: translateY(-100px);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        .status.show {
+            transform: translateY(0);
+        }
+
+        .status.success {
+            background: #28a745;
+        }
+
+        .status.error {
+            background: #dc3545;
+        }
+
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: #6c757d;
+            text-align: center;
+        }
+
+        .empty-state h3 {
+            margin-bottom: 10px;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .cell-editor-modal {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: scale(0.9) translateY(-20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 20px 25px;
+            border-radius: 15px 15px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .modal-body {
+            padding: 25px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cell-info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #2196f3;
+        }
+
+        .cell-info-item {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        .cell-info-label {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .large-editor {
+            width: 100%;
+            min-height: 300px;
+            max-height: 400px;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: 'Monaco', 'Menlo', 'Consolas', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            resize: vertical;
+            transition: border-color 0.3s ease;
+            flex: 1;
+        }
+
+        .large-editor:focus {
+            outline: none;
+            border-color: #2196f3;
+            box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1);
+        }
+
+        .modal-footer {
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 0 0 15px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-save {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-save:hover {
+            background: #218838;
+        }
+
+        .btn-cancel {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-cancel:hover {
+            background: #5a6268;
+        }
+
+        .editor-stats {
+            font-size: 12px;
+            color: #6c757d;
+            display: flex;
+            gap: 15px;
+        }
+
+        .char-count {
+            padding: 5px 10px;
+            background: #e9ecef;
+            border-radius: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: 200px;
+            }
+
+            .cell-editor-modal {
+                width: 95%;
+                height: 90vh;
+            }
+
+            .modal-footer {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .editor-stats {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>SQLite Database Viewer/Editor</h1>
+            <div class="file-input-wrapper">
+                <input type="file" id="fileInput" class="file-input" accept=".db,.sqlite,.sqlite3">
+                <button class="file-button" onclick="document.getElementById('fileInput').click()">
+                    Load Database
+                </button>
+                <div class="drag-hint">or drag & drop your .db file</div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <h3>Tables</h3>
+                <ul class="table-list" id="tableList">
+                    <li class="empty-state">
+                        <div>No database loaded</div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="content-area">
+                <div class="query-section">
+                    <textarea class="query-input" id="queryInput" placeholder="Enter SQL query here...
+Examples:
+SELECT * FROM table_name;
+INSERT INTO table_name (column1, column2) VALUES ('value1', 'value2');
+UPDATE table_name SET column1 = 'new_value' WHERE id = 1;
+DELETE FROM table_name WHERE id = 1;"></textarea>
+                    <div class="query-buttons">
+                        <button class="btn btn-primary" onclick="executeQuery()">Execute Query</button>
+                        <button class="btn btn-secondary" onclick="clearQuery()">Clear</button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <div class="empty-state" id="emptyState">
+                        <h3>Welcome to SQLite Viewer/Editor</h3>
+                        <p>Load a database file to get started</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="status" id="status"></div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <div class="loading-text" id="loadingText">Loading database...</div>
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <div class="progress-text" id="progressText">0%</div>
+            <div class="loading-steps">
+                <div class="loading-step" id="step1">Reading file...</div>
+                <div class="loading-step" id="step2">Initializing SQL.js...</div>
+                <div class="loading-step" id="step3">Parsing database...</div>
+                <div class="loading-step" id="step4">Loading tables...</div>
+                <div class="loading-step" id="step5">Ready!</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cell Editor Modal -->
+    <div class="modal-overlay" id="cellEditorModal">
+        <div class="cell-editor-modal">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Edit Cell</h3>
+                <button class="modal-close" onclick="closeCellEditor()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="cell-info" id="cellInfo">
+                    <div class="cell-info-item">
+                        <span class="cell-info-label">Table:</span>
+                        <span id="cellTable">-</span>
+                    </div>
+                    <div class="cell-info-item">
+                        <span class="cell-info-label">Column:</span>
+                        <span id="cellColumn">-</span>
+                    </div>
+                    <div class="cell-info-item">
+                        <span class="cell-info-label">Row:</span>
+                        <span id="cellRow">-</span>
+                    </div>
+                </div>
+                <textarea class="large-editor" id="largeEditor" placeholder="Enter cell content here..."
+                    oninput="updateCharCount()"></textarea>
+            </div>
+            <div class="modal-footer">
+                <div class="editor-stats">
+                    <div class="char-count" id="charCount">0 characters</div>
+                    <div class="char-count" id="lineCount">1 line</div>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn-cancel" onclick="closeCellEditor()">Cancel</button>
+                    <button class="btn btn-save" onclick="saveCellFromEditor()">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let db = null;
+        let currentTable = null;
+        let currentEditCell = null;
+        let currentEditRowIndex = null;
+        let currentEditColumn = null;
+
+        // Initialize SQL.js
+        const config = {
+            locateFile: file => `https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/${file}`
+        };
+
+        initSqlJs(config).then(function (SQL) {
+            console.log("SQL.js initialized");
+        });
+
+        // File input handler
+        document.getElementById('fileInput').addEventListener('change', handleFile);
+
+        // Show loading immediately when file input changes
+        document.getElementById('fileInput').addEventListener('change', function () {
+            if (this.files.length > 0) {
+                showLoading(true);
+                const fileButton = document.querySelector('.file-button');
+                fileButton.classList.add('loading');
+                updateProgress(1, 5, 'Preparing to load file...');
+            }
+        });
+
+        // Drag and drop functionality
+        document.body.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            document.body.style.backgroundColor = 'rgba(33, 150, 243, 0.1)';
+        });
+
+        document.body.addEventListener('dragleave', (e) => {
+            if (!e.relatedTarget) {
+                document.body.style.backgroundColor = '';
+            }
+        });
+
+        document.body.addEventListener('drop', (e) => {
+            e.preventDefault();
+            document.body.style.backgroundColor = '';
+
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                const file = files[0];
+                if (file.name.endsWith('.db') || file.name.endsWith('.sqlite') || file.name.endsWith('.sqlite3')) {
+                    // Show loading immediately
+                    showLoading(true);
+                    const fileButton = document.querySelector('.file-button');
+                    fileButton.classList.add('loading');
+                    updateProgress(1, 5, 'Preparing to load file...');
+
+                    // Small delay to let the UI update, then start processing
+                    setTimeout(() => handleFileFromDrop(file), 50);
+                } else {
+                    showStatus('Please drop a valid SQLite database file (.db, .sqlite, .sqlite3)', 'error');
+                }
+            }
+        });
+
+        async function handleFileFromDrop(file) {
+            // Loading indicator is already shown, so we don't need to show it again
+
+            try {
+                // Step 1: Reading file
+                updateProgress(1, 20, 'Reading file...');
+                await new Promise(resolve => setTimeout(resolve, 100)); // Small delay to show step
+                const arrayBuffer = await file.arrayBuffer();
+
+                // Step 2: Initializing SQL.js
+                updateProgress(2, 40, 'Initializing SQL.js...');
+                const SQL = await initSqlJs(config);
+
+                // Step 3: Parsing database
+                updateProgress(3, 60, 'Parsing database...');
+                const uint8Array = new Uint8Array(arrayBuffer);
+                await new Promise(resolve => setTimeout(resolve, 200)); // Small delay to show progress
+
+                db = new SQL.Database(uint8Array);
+
+                // Step 4: Loading tables
+                updateProgress(4, 80, 'Loading tables...');
+                await new Promise(resolve => setTimeout(resolve, 200)); // Small delay to show progress
+                loadTables();
+
+                // Step 5: Complete
+                updateProgress(5, 100, 'Complete!');
+                await new Promise(resolve => setTimeout(resolve, 500)); // Show completion
+
+                showStatus(`Database "${file.name}" loaded successfully!`, 'success');
+            } catch (error) {
+                showStatus('Error loading database: ' + error.message, 'error');
+                console.error('Error loading database:', error);
+            } finally {
+                showLoading(false);
+                const fileButton = document.querySelector('.file-button');
+                fileButton.classList.remove('loading');
+            }
+        }
+
+        async function handleFile(event) {
+            const file = event.target.files[0];
+            if (!file) {
+                // Hide loading if no file selected
+                showLoading(false);
+                const fileButton = document.querySelector('.file-button');
+                fileButton.classList.remove('loading');
+                return;
+            }
+
+            // Loading indicator is already shown from the change event
+
+            try {
+                // Step 1: Reading file
+                updateProgress(1, 20, 'Reading file...');
+                await new Promise(resolve => setTimeout(resolve, 100)); // Small delay to show step
+                const arrayBuffer = await file.arrayBuffer();
+
+                // Step 2: Initializing SQL.js
+                updateProgress(2, 40, 'Initializing SQL.js...');
+                const SQL = await initSqlJs(config);
+
+                // Step 3: Parsing database
+                updateProgress(3, 60, 'Parsing database...');
+                const uint8Array = new Uint8Array(arrayBuffer);
+                await new Promise(resolve => setTimeout(resolve, 200)); // Small delay to show progress
+
+                db = new SQL.Database(uint8Array);
+
+                // Step 4: Loading tables
+                updateProgress(4, 80, 'Loading tables...');
+                await new Promise(resolve => setTimeout(resolve, 200)); // Small delay to show progress
+                loadTables();
+
+                // Step 5: Complete
+                updateProgress(5, 100, 'Complete!');
+                await new Promise(resolve => setTimeout(resolve, 500)); // Show completion
+
+                showStatus('Database loaded successfully!', 'success');
+            } catch (error) {
+                showStatus('Error loading database: ' + error.message, 'error');
+                console.error('Error loading database:', error);
+            } finally {
+                showLoading(false);
+                const fileButton = document.querySelector('.file-button');
+                fileButton.classList.remove('loading');
+                // Clear the file input so the same file can be selected again
+                event.target.value = '';
+            }
+        }
+
+        function loadTables() {
+            if (!db) return;
+
+            try {
+                const stmt = db.prepare("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name");
+                const tables = [];
+
+                while (stmt.step()) {
+                    const row = stmt.getAsObject();
+                    tables.push(row.name);
+                }
+                stmt.free();
+
+                const tableList = document.getElementById('tableList');
+                tableList.innerHTML = '';
+
+                if (tables.length === 0) {
+                    tableList.innerHTML = '<li class="empty-state"><div>No tables found</div></li>';
+                    return;
+                }
+
+                tables.forEach(tableName => {
+                    const li = document.createElement('li');
+                    li.className = 'table-item';
+                    li.textContent = tableName;
+                    li.onclick = () => selectTable(tableName);
+                    tableList.appendChild(li);
+                });
+
+            } catch (error) {
+                showStatus('Error loading tables: ' + error.message, 'error');
+            }
+        }
+
+        function selectTable(tableName) {
+            currentTable = tableName;
+
+            // Update active table
+            document.querySelectorAll('.table-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Load table data
+            const query = `SELECT * FROM "${tableName}" LIMIT 1000`;
+            document.getElementById('queryInput').value = query;
+            executeQuery();
+        }
+
+        function executeQuery() {
+            if (!db) {
+                showStatus('No database loaded', 'error');
+                return;
+            }
+
+            const query = document.getElementById('queryInput').value.trim();
+            if (!query) {
+                showStatus('Please enter a query', 'error');
+                return;
+            }
+
+            try {
+                const results = db.exec(query);
+                displayResults(results);
+
+                if (query.toLowerCase().includes('insert') ||
+                    query.toLowerCase().includes('update') ||
+                    query.toLowerCase().includes('delete')) {
+                    showStatus('Query executed successfully!', 'success');
+                }
+            } catch (error) {
+                showStatus('Query error: ' + error.message, 'error');
+                console.error('Query error:', error);
+            }
+        }
+
+        function displayResults(results) {
+            const container = document.querySelector('.table-container');
+            const emptyState = document.getElementById('emptyState');
+
+            if (emptyState) {
+                emptyState.remove();
+            }
+
+            if (!results || results.length === 0) {
+                container.innerHTML = '<div class="empty-state"><h3>No results</h3><p>Query executed but returned no data</p></div>';
+                return;
+            }
+
+            const result = results[0];
+            const { columns, values } = result;
+
+            let tableHtml = '<table class="data-table"><thead><tr>';
+            columns.forEach(col => {
+                tableHtml += `<th>${col}</th>`;
+            });
+            tableHtml += '</tr></thead><tbody>';
+
+            values.forEach((row, rowIndex) => {
+                tableHtml += '<tr>';
+                row.forEach((cell, cellIndex) => {
+                    const cellValue = cell === null ? '<em>NULL</em>' : String(cell);
+                    tableHtml += `<td class="editable" onclick="editCell(this, ${rowIndex}, '${columns[cellIndex]}')">${cellValue}</td>`;
+                });
+                tableHtml += '</tr>';
+            });
+
+            tableHtml += '</tbody></table>';
+            container.innerHTML = tableHtml;
+        }
+
+        function editCell(td, rowIndex, columnName) {
+            if (!currentTable) return;
+
+            // Store references for saving
+            currentEditCell = td;
+            currentEditRowIndex = rowIndex;
+            currentEditColumn = columnName;
+
+            // Get current value
+            const currentValue = td.textContent === 'NULL' ? '' : td.textContent;
+
+            // Update modal content
+            document.getElementById('cellTable').textContent = currentTable;
+            document.getElementById('cellColumn').textContent = columnName;
+            document.getElementById('cellRow').textContent = rowIndex + 1;
+            document.getElementById('largeEditor').value = currentValue;
+
+            // Show modal
+            document.getElementById('cellEditorModal').classList.add('show');
+
+            // Focus the editor
+            setTimeout(() => {
+                const editor = document.getElementById('largeEditor');
+                editor.focus();
+                editor.setSelectionRange(editor.value.length, editor.value.length);
+                updateCharCount();
+            }, 100);
+        }
+
+        function closeCellEditor() {
+            document.getElementById('cellEditorModal').classList.remove('show');
+            currentEditCell = null;
+            currentEditRowIndex = null;
+            currentEditColumn = null;
+        }
+
+        function saveCellFromEditor() {
+            if (!currentEditCell || !currentTable || !db) return;
+
+            const newValue = document.getElementById('largeEditor').value;
+
+            try {
+                // This is a simplified approach - in a real app, you'd need proper row identification
+                const updateQuery = `UPDATE "${currentTable}" SET "${currentEditColumn}" = ? WHERE rowid = (SELECT rowid FROM "${currentTable}" LIMIT 1 OFFSET ${currentEditRowIndex})`;
+                db.run(updateQuery, [newValue]);
+
+                // Update the cell display
+                currentEditCell.textContent = newValue || 'NULL';
+                if (newValue === '') {
+                    currentEditCell.innerHTML = '<em>NULL</em>';
+                }
+
+                closeCellEditor();
+                showStatus('Cell updated successfully!', 'success');
+            } catch (error) {
+                showStatus('Error updating cell: ' + error.message, 'error');
+                console.error('Update error:', error);
+            }
+        }
+
+        function updateCharCount() {
+            const editor = document.getElementById('largeEditor');
+            const text = editor.value;
+            const charCount = text.length;
+            const lineCount = text.split('\n').length;
+
+            document.getElementById('charCount').textContent = `${charCount} characters`;
+            document.getElementById('lineCount').textContent = `${lineCount} ${lineCount === 1 ? 'line' : 'lines'}`;
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('cellEditorModal').addEventListener('click', function (e) {
+            if (e.target === this) {
+                closeCellEditor();
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && document.getElementById('cellEditorModal').classList.contains('show')) {
+                closeCellEditor();
+            }
+        });
+
+        function clearQuery() {
+            document.getElementById('queryInput').value = '';
+        }
+
+        function showStatus(message, type) {
+            const status = document.getElementById('status');
+            status.textContent = message;
+            status.className = `status ${type} show`;
+
+            setTimeout(() => {
+                status.classList.remove('show');
+            }, 3000);
+        }
+
+        function showLoading(show) {
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            if (show) {
+                loadingOverlay.classList.add('show');
+                resetProgress();
+            } else {
+                loadingOverlay.classList.remove('show');
+            }
+        }
+
+        function updateProgress(step, percentage, message) {
+            // Update progress bar
+            const progressBar = document.getElementById('progressBar');
+            const progressText = document.getElementById('progressText');
+            const loadingText = document.getElementById('loadingText');
+
+            progressBar.style.width = percentage + '%';
+            progressText.textContent = percentage + '%';
+            loadingText.textContent = message;
+
+            // Update step indicators
+            for (let i = 1; i <= 5; i++) {
+                const stepElement = document.getElementById(`step${i}`);
+                stepElement.classList.remove('active', 'completed');
+
+                if (i < step) {
+                    stepElement.classList.add('completed');
+                } else if (i === step) {
+                    stepElement.classList.add('active');
+                }
+            }
+        }
+
+        function resetProgress() {
+            const progressBar = document.getElementById('progressBar');
+            const progressText = document.getElementById('progressText');
+            const loadingText = document.getElementById('loadingText');
+
+            progressBar.style.width = '0%';
+            progressText.textContent = '0%';
+            loadingText.textContent = 'Loading database...';
+
+            // Reset all steps
+            for (let i = 1; i <= 5; i++) {
+                const stepElement = document.getElementById(`step${i}`);
+                stepElement.classList.remove('active', 'completed');
+            }
+        }
+
+        // Sample queries for demonstration
+        const sampleQueries = [
+            "SELECT * FROM table_name LIMIT 10;",
+            "SELECT COUNT(*) FROM table_name;",
+            "CREATE TABLE example (id INTEGER PRIMARY KEY, name TEXT, email TEXT);",
+            "INSERT INTO example (name, email) VALUES ('John Doe', 'john@example.com');",
+            "UPDATE example SET email = 'newemail@example.com' WHERE id = 1;",
+            "DELETE FROM example WHERE id = 1;"
+        ];
+    </script>
+</body>
+
+</html>

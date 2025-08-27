@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Applications Hub</title>
+    <!-- Save this file as: index.html or launch_page.html -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 90%;
+            padding: 2rem;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(45deg, #fff, #e0e7ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 300;
+        }
+
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .app-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 1.5rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .app-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .app-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .app-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .app-card:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        .app-card:nth-child(5) {
+            animation-delay: 0.5s;
+        }
+
+        .app-card:nth-child(6) {
+            animation-delay: 0.6s;
+        }
+
+        .app-card:nth-child(7) {
+            animation-delay: 0.7s;
+        }
+
+        .app-card:nth-child(8) {
+            animation-delay: 0.8s;
+        }
+
+        .app-card:nth-child(9) {
+            animation-delay: 0.9s;
+        }
+
+        .app-card:nth-child(10) {
+            animation-delay: 1.0s;
+        }
+
+        .app-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.6s;
+        }
+
+        .app-card:hover::before {
+            left: 100%;
+        }
+
+        .app-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            border-color: rgba(255, 255, 255, 0.4);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .app-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            color: white;
+            box-shadow: 0 6px 16px rgba(238, 90, 36, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .app-card:hover .app-icon {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 12px 30px rgba(238, 90, 36, 0.4);
+        }
+
+        .app-card:nth-child(1) .app-icon {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .app-card:nth-child(2) .app-icon {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+        }
+
+        .app-card:nth-child(3) .app-icon {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+        }
+
+        .app-card:nth-child(4) .app-icon {
+            background: linear-gradient(135deg, #43e97b, #38f9d7);
+        }
+
+        .app-card:nth-child(5) .app-icon {
+            background: linear-gradient(135deg, #fa709a, #fee140);
+        }
+
+        .app-card:nth-child(6) .app-icon {
+            background: linear-gradient(135deg, #ff9a9e, #fecfef);
+        }
+
+        .app-card:nth-child(7) .app-icon {
+            background: linear-gradient(135deg, #a8edea, #fed6e3);
+        }
+
+        .app-card:nth-child(8) .app-icon {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .app-card:nth-child(9) .app-icon {
+            background: linear-gradient(135deg, #ffecd2, #fcb69f);
+        }
+
+        .app-card:nth-child(10) .app-icon {
+            background: linear-gradient(135deg, #16a085, #48c9b0);
+        }
+
+        .app-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 0.6rem;
+            transition: color 0.3s ease;
+        }
+
+        .app-description {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.4;
+            margin-bottom: 1rem;
+        }
+
+        .app-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-circle:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-circle:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            top: 60%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+
+        .floating-circle:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            top: 80%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @media (max-width: 1200px) and (min-width: 769px) {
+            .apps-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+
+            .apps-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+
+            .app-card {
+                padding: 1.5rem;
+            }
+
+            .app-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+
+            .app-title {
+                font-size: 1.2rem;
+            }
+
+            .app-description {
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .apps-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="floating-elements">
+        <div class="floating-circle"></div>
+        <div class="floating-circle"></div>
+        <div class="floating-circle"></div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>Dashboard Developer Hub</h1>
+            <p>Access your powerful web tools and applications</p>
+        </div>
+
+        <div class="apps-grid">
+            <div class="app-card" onclick="window.open('Dashboard_designer.php', '_blank')">
+                <div class="app-icon">📊</div>
+                <div class="app-title">Dashboard Designer</div>
+                <div class="app-description">Create and customize interactive dashboards with drag-and-drop
+                    functionality and real-time data visualization.</div>
+                <div class="app-badge">Design Tool</div>
+            </div>
+
+            <div class="app-card" onclick="window.open('dsst.php', '_blank')">
+                <div class="app-icon">🔍</div>
+                <div class="app-title">SQL Segments Tester</div>
+                <div class="app-description">Test and validate SQL queries with advanced segment analysis and
+                    performance optimization tools.</div>
+                <div class="app-badge">Database</div>
+            </div>
+
+            <div class="app-card" onclick="window.open('sql_interface.html', '_blank')">
+                <div class="app-icon">💻</div>
+                <div class="app-title">SQL Query Interface</div>
+                <div class="app-description">Advanced Oracle SQL query interface with execution plan analysis,
+                    multi-tab support, and intelligent error suggestions.</div>
+                <div class="app-badge">Database Tool</div>
+            </div>
+
+            <div class="app-card" onclick="window.open('millenium_explorer.html', '_blank')">
+                <div class="app-icon">🚀</div>
+                <div class="app-title">Millennium Explorer</div>
+                <div class="app-description">Navigate and explore the Millennium platform with comprehensive data
+                    analysis and visualization capabilities.</div>
+                <div class="app-badge">Explorer</div>
+            </div>
+
+            <div class="app-card" onclick="window.open('millenium_bot.html', '_blank')">
+                <div class="app-icon">🤖</div>
+                <div class="app-title">Millennium Bot</div>
+                <div class="app-description">Intelligent automation bot for Millennium platform operations with
+                    AI-powered decision making.</div>
+                <div class="app-badge">AI Bot</div>
+            </div>
+
+            <div class="app-card" onclick="window.open('psd.php', '_blank')">
+                <div class="app-icon">🏥</div>
+                <div class="app-title">Patient Safety Dashboard</div>
+                <div class="app-description">Application for display of live healthcare data to improve patient care.
+                </div>
+                <div class="app-badge">Live Dashboard</div>
+            </div>
+
+            <div class="app-card" onclick="window.open('sql_segment_designer.php', '_blank')">
+                <div class="app-icon">⚙️</div>
+                <div class="app-title">SQL Segment Designer</div>
+                <div class="app-description">Visual design tool for creating and managing SQL segments with intuitive
+                    drag-and-drop interface and real-time preview.</div>
+                <div class="app-badge">Design Tool</div>
+            </div>
+
+            <div class="app-card" onclick="window.open('db_editor.html', '_blank')">
+                <div class="app-icon">🗃️</div>
+                <div class="app-title">Database Editor</div>
+                <div class="app-description">Direct database editing interface with advanced query capabilities and
+                    real-time data manipulation tools.</div>
+                <div class="app-badge">Database</div>
+            </div>
+
+            <div class="app-card" onclick="window.open('phpliteadmin.php', '_blank')">
+                <div class="app-icon">🗄️</div>
+                <div class="app-title">PHP Lite Admin</div>
+                <div class="app-description">Web-based SQLite database administration tool for managing database
+                    structures, executing queries, and data manipulation.</div>
+                <div class="app-badge">DB Admin</div>
+            </div>
+
+            <div class="app-card" onclick="window.open('millenium bot summary.html', '_blank')">
+                <div class="app-icon">📋</div>
+                <div class="app-title">Bot Summary</div>
+                <div class="app-description">Comprehensive analytics and performance summary for Millennium Bot
+                    operations and insights.</div>
+                <div class="app-badge">Documentation</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add subtle parallax effect to floating elements
+        document.addEventListener('mousemove', (e) => {
+            const circles = document.querySelectorAll('.floating-circle');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+
+            circles.forEach((circle, index) => {
+                const speed = (index + 1) * 0.5;
+                const xPos = (x - 0.5) * speed * 20;
+                const yPos = (y - 0.5) * speed * 20;
+                circle.style.transform = `translate(${xPos}px, ${yPos}px)`;
+            });
+        });
+
+        // Add click ripple effect
+        document.querySelectorAll('.app-card').forEach(card => {
+            card.addEventListener('click', function (e) {
+                const ripple = document.createElement('span');
+                const rect = card.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+
+                ripple.style.cssText = `
+                    position: absolute;
+                    width: ${size}px;
+                    height: ${size}px;
+                    left: ${x}px;
+                    top: ${y}px;
+                    background: rgba(255,255,255,0.3);
+                    border-radius: 50%;
+                    transform: scale(0);
+                    animation: ripple 0.6s ease-out;
+                    pointer-events: none;
+                `;
+
+                card.appendChild(ripple);
+
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+
+        // Add CSS for ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(2);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+
+</html>

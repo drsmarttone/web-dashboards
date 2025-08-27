@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Interface Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --success: #16a34a;
+            --error: #dc2626;
+            --warning: #ea580c;
+            --info: #0891b2;
+            --bg-dark: #111827;
+            --bg-light: #1f2937;
+            --bg-panel: #374151;
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --border: #4b5563;
+            --accent: #f59e0b;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #0f172a 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .dashboard-header {
+            background: rgba(17, 24, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1800px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .oracle-badge {
+            background: linear-gradient(135deg, #dc2626, #991b1b);
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.375rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-btn {
+            padding: 0.5rem 1rem;
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            border-radius: 0.375rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            font-size: 0.875rem;
+        }
+
+        .nav-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .nav-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .dashboard-main {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            min-height: calc(100vh - 80px);
+        }
+
+        .sidebar {
+            background: var(--bg-light);
+            border-right: 1px solid var(--border);
+            padding: 1.5rem;
+            overflow-y: auto;
+        }
+
+        .content-area {
+            padding: 1.5rem;
+            overflow-y: auto;
+        }
+
+        .quick-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .feature-card {
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            border-color: var(--primary);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-description {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            line-height: 1.6;
+        }
+
+        .sidebar-section {
+            margin-bottom: 2rem;
+        }
+
+        .sidebar-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            border-radius: 0.375rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 0.5rem;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .menu-item:hover {
+            background: var(--bg-panel);
+        }
+
+        .menu-item.active {
+            background: var(--primary);
+        }
+
+        .quick-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .action-btn {
+            padding: 0.75rem 1rem;
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            border-radius: 0.375rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .action-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .recent-queries {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .query-item {
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .query-item:hover {
+            background: var(--bg-panel);
+        }
+
+        .query-time {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.25rem;
+        }
+
+        .query-text {
+            font-size: 0.875rem;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .query-stats {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        .welcome-section {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(79, 70, 229, 0.1));
+            border-radius: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .welcome-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .welcome-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 0.375rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .cta-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .cta-btn.secondary {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+        }
+
+        .cta-btn.secondary:hover {
+            background: var(--bg-panel);
+        }
+
+        .schema-tree {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .tree-item {
+            padding: 0.5rem;
+            cursor: pointer;
+            border-radius: 0.25rem;
+            margin-bottom: 0.25rem;
+            transition: background 0.2s;
+        }
+
+        .tree-item:hover {
+            background: var(--bg-panel);
+        }
+
+        .tree-table {
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .tree-column {
+            color: var(--text-secondary);
+            margin-left: 1rem;
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 1024px) {
+            .dashboard-main {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                display: none;
+            }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-light);
+            border-radius: 0.5rem;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            border-radius: 0.375rem;
+            color: var(--text-primary);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.375rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            border-radius: 0.375rem;
+            color: white;
+            font-weight: 500;
+            z-index: 1100;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            background: var(--success);
+        }
+
+        .notification.error {
+            background: var(--error);
+        }
+
+        .notification.info {
+            background: var(--info);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard-header">
+        <div class="header-content">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2" />
+                    <path d="M9 3v18M15 3v18M3 9h18M3 15h18" />
+                </svg>
+                SQL Interface Suite
+                <span class="oracle-badge">Oracle DB</span>
+            </div>
+            <div class="nav-buttons">
+                <a href="#" class="nav-btn active" onclick="showSection('dashboard')">Dashboard</a>
+                <a href="#" class="nav-btn" onclick="openSQLInterface()">SQL Editor</a>
+                <a href="#" class="nav-btn" onclick="openQueryBuilder()">Query Builder</a>
+                <a href="#" class="nav-btn" onclick="showSection('schema')">Schema Explorer</a>
+                <a href="#" class="nav-btn" onclick="showSettings()">Settings</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-main">
+        <div class="sidebar">
+            <div class="sidebar-section">
+                <div class="sidebar-title">
+                    <span>🚀</span> Quick Actions
+                </div>
+                <div class="quick-actions">
+                    <button class="action-btn" onclick="openSQLInterface()">
+                        <span>⚡</span> New SQL Query
+                    </button>
+                    <button class="action-btn" onclick="openQueryBuilder()">
+                        <span>🔧</span> Visual Query Builder
+                    </button>
+                    <button class="action-btn" onclick="showTemplates()">
+                        <span>📝</span> Query Templates
+                    </button>
+                    <button class="action-btn" onclick="showSchemaExplorer()">
+                        <span>🗂️</span> Browse Schema
+                    </button>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-title">
+                    <span>📊</span> Recent Queries
+                </div>
+                <div class="recent-queries" id="recentQueries">
+                    <div class="query-item">
+                        <div class="query-time">2 minutes ago</div>
+                        <div class="query-text">SELECT * FROM patients WHERE...</div>
+                        <div class="query-stats">245 rows • 1.2s</div>
+                    </div>
+                    <div class="query-item">
+                        <div class="query-time">15 minutes ago</div>
+                        <div class="query-text">SELECT p.name, e.admission_date...</div>
+                        <div class="query-stats">89 rows • 0.8s</div>
+                    </div>
+                    <div class="query-item">
+                        <div class="query-time">1 hour ago</div>
+                        <div class="query-text">SELECT COUNT(*) FROM encounters...</div>
+                        <div class="query-stats">1 row • 0.3s</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-title">
+                    <span>🏗️</span> Schema Browser
+                </div>
+                <div class="schema-tree" id="schemaTree">
+                    <div class="tree-item tree-table" onclick="loadTableInfo('PATIENTS')">📋 PATIENTS</div>
+                    <div class="tree-item tree-column">├─ PATIENT_ID</div>
+                    <div class="tree-item tree-column">├─ NAME</div>
+                    <div class="tree-item tree-column">└─ DOB</div>
+
+                    <div class="tree-item tree-table" onclick="loadTableInfo('ENCOUNTERS')">📋 ENCOUNTERS</div>
+                    <div class="tree-item tree-column">├─ ENCNTR_ID</div>
+                    <div class="tree-item tree-column">├─ PATIENT_ID</div>
+                    <div class="tree-item tree-column">└─ ADMISSION_DATE</div>
+
+                    <div class="tree-item tree-table" onclick="loadTableInfo('CLINICAL_EVENTS')">📋 CLINICAL_EVENTS
+                    </div>
+                    <div class="tree-item tree-column">├─ EVENT_ID</div>
+                    <div class="tree-item tree-column">├─ ENCNTR_ID</div>
+                    <div class="tree-item tree-column">└─ RESULT_VAL</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-area">
+            <div id="dashboardSection">
+                <div class="welcome-section">
+                    <h1 class="welcome-title">SQL Interface Suite</h1>
+                    <p class="welcome-subtitle">Powerful Oracle database tools for developers and analysts</p>
+                    <div class="cta-buttons">
+                        <a href="#" class="cta-btn" onclick="openSQLInterface()">Start Querying</a>
+                        <a href="#" class="cta-btn secondary" onclick="openQueryBuilder()">Visual Builder</a>
+                        <a href="#" class="cta-btn secondary" onclick="showSchemaExplorer()">Explore Schema</a>
+                    </div>
+                </div>
+
+                <div class="quick-stats">
+                    <div class="stat-card">
+                        <div class="stat-value" id="tableCount">156</div>
+                        <div class="stat-label">Tables</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="queryCount">2,847</div>
+                        <div class="stat-label">Queries Today</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="avgResponseTime">0.8s</div>
+                        <div class="stat-label">Avg Response</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="dbSize">2.4GB</div>
+                        <div class="stat-label">Database Size</div>
+                    </div>
+                </div>
+
+                <div class="feature-grid">
+                    <div class="feature-card" onclick="openSQLInterface()">
+                        <div class="feature-icon">⚡</div>
+                        <div class="feature-title">SQL Editor</div>
+                        <div class="feature-description">
+                            Advanced SQL editor with syntax highlighting, auto-completion, and real-time validation.
+                            Execute queries with comprehensive error analysis and performance metrics.
+                        </div>
+                    </div>
+
+                    <div class="feature-card" onclick="openQueryBuilder()">
+                        <div class="feature-icon">🔧</div>
+                        <div class="feature-title">Visual Query Builder</div>
+                        <div class="feature-description">
+                            Build complex SQL queries without writing code. Drag-and-drop interface for joins,
+                            filters, and aggregations with live SQL preview.
+                        </div>
+                    </div>
+
+                    <div class="feature-card" onclick="showSchemaExplorer()">
+                        <div class="feature-icon">🗂️</div>
+                        <div class="feature-title">Schema Explorer</div>
+                        <div class="feature-description">
+                            Browse database structure, view table relationships, indexes, and constraints.
+                            Generate DDL and analyze table statistics with detailed insights.
+                        </div>
+                    </div>
+
+                    <div class="feature-card" onclick="showQueryHistory()">
+                        <div class="feature-icon">📊</div>
+                        <div class="feature-title">Query Analytics</div>
+                        <div class="feature-description">
+                            Track query performance, identify slow queries, and optimize database operations.
+                            Comprehensive analytics and reporting dashboard.
+                        </div>
+                    </div>
+
+                    <div class="feature-card" onclick="showTemplates()">
+                        <div class="feature-icon">📝</div>
+                        <div class="feature-title">Query Templates</div>
+                        <div class="feature-description">
+                            Pre-built query templates for common database operations. Customize and save
+                            your own templates for repeated use across projects.
+                        </div>
+                    </div>
+
+                    <div class="feature-card" onclick="showDataExport()">
+                        <div class="feature-icon">📤</div>
+                        <div class="feature-title">Data Export</div>
+                        <div class="feature-description">
+                            Export query results in multiple formats including CSV, JSON, and Excel.
+                            Schedule automated exports and data synchronization tasks.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Settings</h2>
+                <button class="close-btn" onclick="hideSettings()">&times;</button>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Query Timeout (seconds)</label>
+                <input type="number" class="form-input" id="queryTimeout" value="120" min="1" max="600">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Default Row Limit</label>
+                <input type="number" class="form-input" id="defaultRowLimit" value="100" min="1" max="10000">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Auto-save Queries</label>
+                <select class="form-input" id="autoSave">
+                    <option value="true">Enabled</option>
+                    <option value="false">Disabled</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Theme</label>
+                <select class="form-input" id="theme">
+                    <option value="dark">Dark</option>
+                    <option value="light">Light</option>
+                </select>
+            </div>
+            <button class="btn btn-primary" onclick="saveSettings()">Save Settings</button>
+        </div>
+    </div>
+
+    <script>
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function () {
+            loadDashboardStats();
+            loadRecentQueries();
+            loadSchemaTree();
+            loadSettings();
+        });
+
+        // Navigation functions
+        function showSection(section) {
+            // Remove active class from all nav buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Add active class to clicked button
+            event.target.classList.add('active');
+
+            // Show appropriate section
+            switch (section) {
+                case 'dashboard':
+                    document.getElementById('dashboardSection').style.display = 'block';
+                    break;
+                case 'schema':
+                    showSchemaExplorer();
+                    break;
+            }
+        }
+
+        function openSQLInterface() {
+            window.open('sql_interface.html', '_blank');
+        }
+
+        function openQueryBuilder() {
+            window.open('sql_query_builder.html', '_blank');
+        }
+
+        function showSchemaExplorer() {
+            // This would open a dedicated schema explorer interface
+            showNotification('Schema Explorer coming soon!', 'info');
+        }
+
+        function showSettings() {
+            document.getElementById('settingsModal').classList.add('active');
+        }
+
+        function hideSettings() {
+            document.getElementById('settingsModal').classList.remove('active');
+        }
+
+        function saveSettings() {
+            const settings = {
+                queryTimeout: document.getElementById('queryTimeout').value,
+                defaultRowLimit: document.getElementById('defaultRowLimit').value,
+                autoSave: document.getElementById('autoSave').value === 'true',
+                theme: document.getElementById('theme').value
+            };
+
+            localStorage.setItem('sqlInterfaceSettings', JSON.stringify(settings));
+            showNotification('Settings saved successfully!', 'success');
+            hideSettings();
+        }
+
+        function loadSettings() {
+            const settings = JSON.parse(localStorage.getItem('sqlInterfaceSettings') || '{}');
+
+            if (settings.queryTimeout) {
+                document.getElementById('queryTimeout').value = settings.queryTimeout;
+            }
+            if (settings.defaultRowLimit) {
+                document.getElementById('defaultRowLimit').value = settings.defaultRowLimit;
+            }
+            if (settings.autoSave !== undefined) {
+                document.getElementById('autoSave').value = settings.autoSave ? 'true' : 'false';
+            }
+            if (settings.theme) {
+                document.getElementById('theme').value = settings.theme;
+            }
+        }
+
+        // Dashboard data loading functions
+        async function loadDashboardStats() {
+            try {
+                // This would make real API calls to get statistics
+                // For now, we'll simulate with random data
+
+                // Simulate loading delay
+                setTimeout(() => {
+                    // Update stats with animated counting
+                    animateCounter('tableCount', 156);
+                    animateCounter('queryCount', 2847);
+
+                    // Update other stats
+                    document.getElementById('avgResponseTime').textContent = (Math.random() * 2 + 0.3).toFixed(1) + 's';
+                    document.getElementById('dbSize').textContent = (Math.random() * 5 + 1).toFixed(1) + 'GB';
+                }, 500);
+
+            } catch (error) {
+                console.error('Failed to load dashboard stats:', error);
+            }
+        }
+
+        function animateCounter(elementId, targetValue) {
+            const element = document.getElementById(elementId);
+            const startValue = 0;
+            const duration = 1000;
+            const startTime = Date.now();
+
+            function updateCounter() {
+                const elapsed = Date.now() - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const currentValue = Math.floor(startValue + (targetValue - startValue) * progress);
+
+                element.textContent = currentValue.toLocaleString();
+
+                if (progress < 1) {
+                    requestAnimationFrame(updateCounter);
+                }
+            }
+
+            updateCounter();
+        }
+
+        function loadRecentQueries() {
+            // Load from localStorage
+            const queries = JSON.parse(localStorage.getItem('sqlQueryHistory') || '[]');
+            const container = document.getElementById('recentQueries');
+
+            if (queries.length === 0) {
+                container.innerHTML = '<div style="text-align: center; color: var(--text-secondary); padding: 1rem;">No recent queries</div>';
+                return;
+            }
+
+            container.innerHTML = '';
+
+            queries.slice(0, 10).forEach(query => {
+                const queryItem = document.createElement('div');
+                queryItem.className = 'query-item';
+                queryItem.onclick = () => openQueryInEditor(query.sql);
+
+                const date = new Date(query.timestamp);
+                const timeAgo = getTimeAgo(date);
+
+                queryItem.innerHTML = `
+                    <div class="query-time">${timeAgo}</div>
+                    <div class="query-text">${query.sql.substring(0, 50)}${query.sql.length > 50 ? '...' : ''}</div>
+                    <div class="query-stats">${query.rowCount} rows • ${query.executionTime}s</div>
+                `;
+
+                container.appendChild(queryItem);
+            });
+        }
+
+        function loadSchemaTree() {
+            // This would make an API call to get schema information
+            // For now, we'll show placeholder data
+            console.log('Schema tree loaded');
+        }
+
+        function openQueryInEditor(sql) {
+            const encodedSQL = encodeURIComponent(sql);
+            window.open(`sql_interface.html?autoload=${encodedSQL}`, '_blank');
+        }
+
+        function loadTableInfo(tableName) {
+            showNotification(`Loading information for ${tableName}...`, 'info');
+            // This would open a table details modal or navigate to schema explorer
+        }
+
+        // Utility functions
+        function getTimeAgo(date) {
+            const now = new Date();
+            const diffMs = now - date;
+            const diffMins = Math.floor(diffMs / 60000);
+            const diffHours = Math.floor(diffMs / 3600000);
+            const diffDays = Math.floor(diffMs / 86400000);
+
+            if (diffMins < 1) return 'Just now';
+            if (diffMins < 60) return `${diffMins} minute${diffMins > 1 ? 's' : ''} ago`;
+            if (diffHours < 24) return `${diffHours} hour${diffHours > 1 ? 's' : ''} ago`;
+            return `${diffDays} day${diffDays > 1 ? 's' : ''} ago`;
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 100);
+
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Feature functions
+        function showTemplates() {
+            const templates = [
+                'Basic SELECT with filtering',
+                'JOIN multiple tables',
+                'Aggregation and GROUP BY',
+                'Window functions',
+                'Common Table Expressions (CTE)',
+                'Subqueries and EXISTS',
+                'Date/time operations',
+                'String manipulation',
+                'Performance optimization'
+            ];
+
+            let message = 'Available query templates:\n\n';
+            templates.forEach((template, index) => {
+                message += `${index + 1}. ${template}\n`;
+            });
+
+            alert(message);
+        }
+
+        function showQueryHistory() {
+            showNotification('Query Analytics dashboard coming soon!', 'info');
+        }
+
+        function showDataExport() {
+            showNotification('Data Export tools coming soon!', 'info');
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function (e) {
+            // Ctrl+N - New SQL Query
+            if (e.ctrlKey && e.key === 'n') {
+                e.preventDefault();
+                openSQLInterface();
+            }
+
+            // Ctrl+B - Query Builder
+            if (e.ctrlKey && e.key === 'b') {
+                e.preventDefault();
+                openQueryBuilder();
+            }
+
+            // Ctrl+E - Schema Explorer
+            if (e.ctrlKey && e.key === 'e') {
+                e.preventDefault();
+                showSchemaExplorer();
+            }
+
+            // Escape - Close modals
+            if (e.key === 'Escape') {
+                hideSettings();
+            }
+        });
+
+        // Auto-refresh dashboard stats every 30 seconds
+        setInterval(loadDashboardStats, 30000);
+
+        // Auto-refresh recent queries every 60 seconds
+        setInterval(loadRecentQueries, 60000);
+
+        // Show welcome message for new users
+        if (!localStorage.getItem('sqlInterfaceVisited')) {
+            setTimeout(() => {
+                showNotification('Welcome to SQL Interface Suite! Press Ctrl+N to start querying.', 'info');
+                localStorage.setItem('sqlInterfaceVisited', 'true');
+            }, 1000);
+        }
+    </script>
+</body>
+
+</html>

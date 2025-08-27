@@ -1,0 +1,2064 @@
+=== item_done ===
+DEF: [background-color: palegreen; color: #2e7d32; font-size: 24px; font-weight: bold; display: flex; align-items: center; justify-content: center; padding: 8px;]
+BEF: []
+AFT: []
+=== overdue ===
+DEF: [box-shadow: inset 0 0 2px 2px #007bff;
+padding: 4px 8px;]
+BEF: []
+AFT: []
+=== cnormal ===
+DEF: [color: #98fb98; font-size: 20px; text-align: center;]
+BEF: []
+AFT: []
+=== center_plain ===
+DEF: [background-color: #f1f1f1; color: black; font-size: 40px; font-family: Arial, Helvetica,sans-serif;]
+BEF: []
+AFT: []
+=== left_plain ===
+DEF: [background-color: grey; font-size: 20px; text-align: left;]
+BEF: []
+AFT: []
+=== anon ===
+DEF: [cursor: pointer;]
+BEF: []
+AFT: []
+=== gradient_success ===
+DEF: [background: linear-gradient(135deg, #d4edda, #c3e6cb); color: #155724;]
+BEF: []
+AFT: []
+=== gradient_warning ===
+DEF: [background: linear-gradient(135deg, #fff3cd, #ffeaa7); color: #856404;]
+BEF: []
+AFT: []
+=== gradient_danger ===
+DEF: [background: linear-gradient(135deg, #f8d7da, #fab1a0); color: #721c24;]
+BEF: []
+AFT: []
+=== glow_green ===
+DEF: [background-color: #d4edda; color: #155724; box-shadow: 0 0 15px rgba(40, 167, 69, 0.7), inset 0 0 10px rgba(40, 167, 69, 0.3); border-radius: 6px; padding: 8px; font-weight: bold; border: 1px solid rgba(40, 167, 69, 0.4);]
+BEF: []
+AFT: []
+=== glow_red ===
+DEF: [background-color: #f8d7da; color: #721c24; box-shadow: 0 0 10px rgba(220, 53, 69, 0.5); animation: glow-red 2s ease-in-out infinite alternate;]
+BEF: []
+AFT: []
+=== glow_amber ===
+DEF: [background-color: #fff3cd; color: #856404; box-shadow: 0 0 10px rgba(255, 193, 7, 0.5); animation: glow-amber 2s ease-in-out infinite alternate;]
+BEF: []
+AFT: []
+=== pulse_urgent ===
+DEF: [background-color: #dc3545; color: white; animation: pulse-urgent 1s infinite; font-weight: bold;]
+BEF: []
+AFT: []
+=== flash_critical ===
+DEF: [animation: flash-critical 0.5s infinite alternate;
+font-weight: bold;]
+BEF: []
+AFT: []
+=== heartbeat ===
+DEF: [animation: heartbeat 1.5s ease-in-out infinite; color: #dc3545;]
+BEF: []
+AFT: []
+=== progress_low ===
+DEF: [background: linear-gradient(90deg, #28a745 var(--progress, 0%), #e9ecef var(--progress, 0%)); color: white; position: relative;]
+BEF: []
+AFT: []
+=== progress_medium ===
+DEF: [background: linear-gradient(90deg, #ffc107 var(--progress, 0%), #e9ecef var(--progress, 0%)); color: black; position: relative;]
+BEF: []
+AFT: []
+=== progress_high ===
+DEF: [background: linear-gradient(90deg, #dc3545 var(--progress, 0%), #e9ecef var(--progress, 0%)); color: white; position: relative;]
+BEF: []
+AFT: []
+=== temp_cold ===
+DEF: [background-color: #e3f2fd; color: #0d47a1; border: 2px solid #2196f3; font-weight: bold;]
+BEF: []
+AFT: []
+=== temp_normal ===
+DEF: [background-color: #e8f5e8; color: #2e7d32; border: 2px solid #4caf50; font-weight: bold;]
+BEF: []
+AFT: []
+=== temp_warm ===
+DEF: [background-color: #fff3e0; color: #ef6c00; border: 2px solid #ff9800; font-weight: bold;]
+BEF: []
+AFT: []
+=== temp_hot ===
+DEF: [background-color: #ffebee; color: #c62828; border: 2px solid #f44336; font-weight: bold; animation: pulse-warm 2s infinite;]
+BEF: []
+AFT: []
+=== status_complete ===
+DEF: [background-color: #d4edda; color: #155724; position: relative; padding-left: 25px;]
+BEF: []
+AFT: []
+=== status_pending ===
+DEF: [background-color: #fff3cd; color: #856404; position: relative; padding-left: 25px;]
+BEF: []
+AFT: []
+=== status_overdue ===
+DEF: [background-color: #f8d7da;
+color: #721c24;
+position: relative;
+padding-left: 25px;
+animation: urgent-blink 1s infinite;]
+BEF: []
+AFT: []
+=== status_missing ===
+DEF: [background-color: #f1f1f1; color: #6c757d; position: relative; padding-left: 25px;]
+BEF: []
+AFT: []
+=== risk_minimal ===
+DEF: [background: linear-gradient(135deg, #d4edda, #c3e6cb);
+color: #155724;
+font-size: 12px;
+font-weight: bold;
+text-transform: uppercase;]
+BEF: []
+AFT: []
+=== risk_low ===
+DEF: [background: linear-gradient(135deg, #d1ecf1, #bee5eb);
+color: #0c5460;
+font-size: 12px;
+font-weight: bold;
+text-transform: uppercase;]
+BEF: []
+AFT: []
+=== risk_moderate ===
+DEF: [background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+color: #856404;
+font-size: 12px;
+font-weight: bold;
+text-transform: uppercase;]
+BEF: []
+AFT: []
+=== risk_high ===
+DEF: [background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+color: #721c24;
+font-size: 12px;
+font-weight: bold;
+text-transform: uppercase;]
+BEF: []
+AFT: []
+=== risk_critical ===
+DEF: [background: linear-gradient(135deg, #dc3545, #c82333); color: white; padding: 4px 8px; font-size: 12px; font-weight: bold; text-transform: uppercase; animation: critical-pulse 1s infinite;]
+BEF: []
+AFT: []
+=== time_fresh ===
+DEF: [border-left: 4px solid #28a745;]
+BEF: []
+AFT: []
+=== time_stale ===
+DEF: [border-left: 4px solid #ffc107;]
+BEF: []
+AFT: []
+=== time_old ===
+DEF: [border-left: 4px solid #dc3545;]
+BEF: []
+AFT: []
+=== vital_normal ===
+DEF: [background-color: #e8f5e8; color: #2e7d32; border: 2px solid #4caf50; border-radius: 12px; font-weight: bold; font-size: 16px;]
+BEF: []
+AFT: []
+=== vital_concern ===
+DEF: [background-color: #fff3e0;
+color: #ef6c00;
+border: 2px solid #ff9800;
+border-radius: 12px;
+font-weight: bold;
+font-size: 16px;
+animation: concern-pulse 2s infinite;]
+BEF: []
+AFT: []
+=== vital_critical ===
+DEF: [background-color: #ffebee;
+color: #c62828;
+border: 2px solid #f44336;
+border-radius: 12px;
+font-weight: bold;
+font-size: 16px;
+animation: critical-flash 1s infinite;]
+BEF: []
+AFT: []
+=== score_excellent ===
+DEF: [background: radial-gradient(circle, #4caf50, #388e3c); color: white; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;]
+BEF: []
+AFT: []
+=== score_good ===
+DEF: [background: radial-gradient(circle, #8bc34a, #689f38); color: white; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;]
+BEF: []
+AFT: []
+=== score_average ===
+DEF: [background: radial-gradient(circle, #ffc107, #f57c00); color: black; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;]
+BEF: []
+AFT: []
+=== score_poor ===
+DEF: [background: radial-gradient(circle, #ff5722, #d84315); color: white; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;]
+BEF: []
+AFT: []
+=== score_critical ===
+DEF: [background: radial-gradient(circle, #f44336, #c62828); color: white; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; animation: critical-spin 2s infinite;]
+BEF: []
+AFT: []
+=== hover_highlight ===
+DEF: [transition: all 0.3s ease; cursor: pointer;]
+BEF: []
+AFT: []
+=== clickable_cell ===
+DEF: [cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease;]
+BEF: []
+AFT: []
+=== expandable ===
+DEF: [cursor: pointer; position: relative; overflow: hidden; transition: all 0.3s ease;]
+BEF: []
+AFT: []
+=== data_verified ===
+DEF: [background-color: #e8f5e8; color: #2e7d32; border: 2px solid #4caf50; position: relative;]
+BEF: []
+AFT: []
+=== data_estimated ===
+DEF: [background-color: #e3f2fd; color: #1565c0; border: 2px dashed #2196f3; position: relative;]
+BEF: []
+AFT: []
+=== data_provisional ===
+DEF: [background-color: #fff3e0; color: #ef6c00; border: 2px dotted #ff9800; position: relative;]
+BEF: []
+AFT: []
+=== data_error ===
+DEF: [background-color: #ffebee; color: #c62828; border: 2px solid #f44336; position: relative; animation: error-shake 0.5s;]
+BEF: []
+AFT: []
+=== trend_up ===
+DEF: [background-color: #e8f5e8; color: #2e7d32; position: relative; padding-right: 20px;]
+BEF: []
+AFT: []
+=== trend_down ===
+DEF: [background-color: #ffebee; color: #c62828; position: relative; padding-right: 20px;]
+BEF: []
+AFT: []
+=== trend_stable ===
+DEF: [background-color: #e3f2fd; color: #1565c0; position: relative; padding-right: 20px;]
+BEF: []
+AFT: []
+=== compact_badge ===
+DEF: [background-color: #6c757d;
+color: white;
+border-radius: 12px;
+font-size: 0.8em;
+font-weight: bold;
+text-transform: uppercase;
+display: inline-block;]
+BEF: []
+AFT: []
+=== compact_pill ===
+DEF: [background-color: #007bff; color: white; border-radius: 20px; padding: 4px 12px; font-size: 12px; font-weight: bold; display: inline-block;]
+BEF: []
+AFT: []
+=== compact_tag ===
+DEF: [background-color: #28a744; color: white; border-radius: 4px; padding: 2px 6px; font-size: 10px; font-weight: bold; text-transform: uppercase; display: inline-block;]
+BEF: []
+AFT: []
+=== temperature_heatmap ===
+DEF: [chart: heatmap min:32 max:42 ranges:cold:35-36,normal:36-37.5,warm:37.5-38.5,hot:38.5-42; base: if value in range(35-36) then 'temp_cold' else if value in range(36-37.5) then 'temp_normal' else if value in range(37.5-38.5) then 'temp_warm' else 'temp_hot';]
+BEF: []
+AFT: []
+=== icon_check ===
+DEF: []
+BEF: [color: #28a745; font-size: 16px; font-weight: bold; content: "✓";]
+AFT: []
+=== icon_warning ===
+DEF: []
+BEF: [content: "⚠"; color: black; font-size: 16px; font-weight: bold; padding-right: 0.4em;]
+AFT: []
+=== icon_error ===
+DEF: []
+BEF: [content: "✗ "; color: #dc3545; font-size: 16px; font-weight: bold;]
+AFT: []
+=== icon_clock ===
+DEF: [position: relative; padding-right: 1.2em; /* reserve space for icon */]
+BEF: [content: "🕐"; color: #6c757d; font-size: 14px;]
+AFT: [content: "🕐"; position: absolute; right: 0.2em; top: 50%; transform: translateY(-50%); color: #6c757d; font-size: 14px;]
+=== icon_trend_up ===
+DEF: []
+BEF: []
+AFT: [content: "↗"; color: #28a745; font-size: 16px; font-weight: bold;]
+=== icon_trend_down ===
+DEF: []
+BEF: [content: "↘"; color: #dc3545; font-size: 16px; font-weight: bold;]
+AFT: []
+=== icon_trend_stable ===
+DEF: [content: "→"; color: #007bff; font-size: 16px; font-weight: bold;]
+BEF: []
+AFT: []
+=== high_risk ===
+DEF: [background-color: pink;
+color: black;]
+BEF: []
+AFT: []
+=== medium_risk ===
+DEF: [background-color: yellow; color: black; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== normal ===
+DEF: [background-color: lightgreen;]
+BEF: []
+AFT: []
+=== missing ===
+DEF: [background-color: #66FFF0;
+color: black;
+font-style: italic;
+padding: 4px 8px;]
+BEF: []
+AFT: []
+=== tony_style ===
+DEF: [color: blue;
+font-weight: bold;
+padding-right: 20px;
+font-size: 12px;
+background-color: aqua;]
+BEF: []
+AFT: []
+=== yellow ===
+DEF: [background-color: yellow;
+color: #000000;]
+BEF: []
+AFT: []
+=== red ===
+DEF: [background-color: #DC3545; color: white; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== green ===
+DEF: [background-color: #28A745; color: white; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== blue ===
+DEF: [background-color: #007BFF;
+color: white;]
+BEF: []
+AFT: []
+=== orange ===
+DEF: [background-color: #FD7E14; color: black; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== purple ===
+DEF: [background-color: #6F42C1; color: white; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== black ===
+DEF: [background-color: #000000;
+color: white;]
+BEF: []
+AFT: []
+=== white ===
+DEF: [background-color: #FFFFFF; color: black; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== gray ===
+DEF: [background-color: #6C757D; color: white; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== darkgreen ===
+DEF: [background-color: #155724;
+color: white;]
+BEF: []
+AFT: []
+=== darkred ===
+DEF: [background-color: #721C24; color: white; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== lightgreen ===
+DEF: [background-color: #D4EDDA; color: black; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== lightred ===
+DEF: [background-color: #F8D7DA; color: black; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== navy ===
+DEF: [background-color: #004085; color: white; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== maroon ===
+DEF: [background-color: #721C24; color: white; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== teal ===
+DEF: [background-color: #20C997; color: black; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== silver ===
+DEF: [background-color: #E9ECEF; color: black; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== pink ===
+DEF: [background-color: #FFC0CB;
+color: black;]
+BEF: []
+AFT: []
+=== lime ===
+DEF: [background-color: #32CD32; color: black; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== aqua ===
+DEF: [background-color: #00FFFF;
+color: black;]
+BEF: []
+AFT: []
+=== fuchsia ===
+DEF: [background-color: #FF00FF; color: white; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== staleish ===
+DEF: [box-shadow: inset 0 0 0 2px blue; padding: 4px 8px; color: #6c757d; font-style: italic;]
+BEF: []
+AFT: []
+=== stale ===
+DEF: [box-shadow: inset 0 0 0 2px blue; padding: 4px 8px; color: grey; font-style: italic;]
+BEF: []
+AFT: []
+=== plain ===
+DEF: [background-color: #f1f1f1; color: black; font-size: 20px; text-align: left;]
+BEF: []
+AFT: []
+=== yellow_cell ===
+DEF: [background-color: #fce300; color: black;]
+BEF: []
+AFT: []
+=== crimson ===
+DEF: [background-color: #E91E63;
+color: white;]
+BEF: []
+AFT: []
+=== left_small_normal ===
+DEF: [background-color: lightgreen;
+text-align: left;
+font-size: small;
+color: black;]
+BEF: []
+AFT: []
+=== tick ===
+DEF: []
+BEF: []
+AFT: [content: "✓";]
+=== cyan ===
+DEF: [background-color: #00E6FF;
+color: #000000;]
+BEF: []
+AFT: []
+=== color: ===
+DEF: [background-color: #aaaaaa;
+color: #FF61E5;]
+BEF: []
+AFT: []
+=== word-wrap: ===
+DEF: [background-color: #aaaaaa;
+word-wrap; word-break;
+color: #000000;]
+BEF: []
+AFT: []
+=== word-wrap ===
+DEF: [background-color: #aaaaaa;
+word-wrap: normal;
+color: #000000;]
+BEF: []
+AFT: []
+=== indigo ===
+DEF: [background-color: #261DAA;
+color: #FFFFFF;]
+BEF: []
+AFT: []
+=== violet ===
+DEF: [background-color: #FC45F6;
+color: #000000;]
+BEF: []
+AFT: []
+=== left_normal ===
+DEF: [background-color: lightgreen;
+color: #000000;
+text-align: left;]
+BEF: []
+AFT: []
+=== right_normal ===
+DEF: [background-color: lightgreen;
+text-align: right;
+color: #000000;]
+BEF: []
+AFT: []
+=== done ===
+DEF: [background-color: lightgreen;
+color: #000000;]
+BEF: []
+AFT: []
+=== alert ===
+DEF: [background-color: yellow;
+color: #000000;]
+BEF: []
+AFT: []
+=== warn ===
+DEF: [background-color:yellow;
+color: #000000;]
+BEF: []
+AFT: []
+=== right_small_normal ===
+DEF: [background-color: lightgreen;
+font-size: small;
+text-align: right;
+color: #000000;]
+BEF: []
+AFT: []
+=== right ===
+DEF: [text-align: right;]
+BEF: []
+AFT: []
+=== left ===
+DEF: [text-align: left;]
+BEF: []
+AFT: []
+=== item_done ===
+DEF: [background-color: palegreen; color: #2e7d32; font-size: 24px; font-weight: bold; display: flex; align-items: center; justify-content: center; padding: 8px;]
+BEF: []
+AFT: []
+=== overdue ===
+DEF: [box-shadow: inset 0 0 2px 2px #007bff;
+padding: 4px 8px;]
+BEF: []
+AFT: []
+=== cnormal ===
+DEF: [color: #98fb98; font-size: 20px; text-align: center;]
+BEF: []
+AFT: []
+=== center_plain ===
+DEF: [background-color: #f1f1f1; color: black; font-size: 40px; font-family: Arial, Helvetica,sans-serif;]
+BEF: []
+AFT: []
+=== left_plain ===
+DEF: [background-color: grey; font-size: 20px; text-align: left;]
+BEF: []
+AFT: []
+=== anon ===
+DEF: [cursor: pointer;]
+BEF: []
+AFT: []
+=== gradient_success ===
+DEF: [background: linear-gradient(135deg, #d4edda, #c3e6cb); color: #155724;]
+BEF: []
+AFT: []
+=== gradient_warning ===
+DEF: [background: linear-gradient(135deg, #fff3cd, #ffeaa7); color: #856404;]
+BEF: []
+AFT: []
+=== gradient_danger ===
+DEF: [background: linear-gradient(135deg, #f8d7da, #fab1a0); color: #721c24;]
+BEF: []
+AFT: []
+=== glow_green ===
+DEF: [background-color: #d4edda; color: #155724; box-shadow: 0 0 15px rgba(40, 167, 69, 0.7), inset 0 0 10px rgba(40, 167, 69, 0.3); border-radius: 6px; padding: 8px; font-weight: bold; border: 1px solid rgba(40, 167, 69, 0.4);]
+BEF: []
+AFT: []
+=== glow_red ===
+DEF: [background-color: #f8d7da; color: #721c24; box-shadow: 0 0 10px rgba(220, 53, 69, 0.5); animation: glow-red 2s ease-in-out infinite alternate;]
+BEF: []
+AFT: []
+=== glow_amber ===
+DEF: [background-color: #fff3cd; color: #856404; box-shadow: 0 0 10px rgba(255, 193, 7, 0.5); animation: glow-amber 2s ease-in-out infinite alternate;]
+BEF: []
+AFT: []
+=== pulse_urgent ===
+DEF: [background-color: #dc3545; color: white; animation: pulse-urgent 1s infinite; font-weight: bold;]
+BEF: []
+AFT: []
+=== flash_critical ===
+DEF: [animation: flash-critical 0.5s infinite alternate;
+font-weight: bold;]
+BEF: []
+AFT: []
+=== heartbeat ===
+DEF: [animation: heartbeat 1.5s ease-in-out infinite; color: #dc3545;]
+BEF: []
+AFT: []
+=== progress_low ===
+DEF: [background: linear-gradient(90deg, #28a745 var(--progress, 0%), #e9ecef var(--progress, 0%)); color: white; position: relative;]
+BEF: []
+AFT: []
+=== progress_medium ===
+DEF: [background: linear-gradient(90deg, #ffc107 var(--progress, 0%), #e9ecef var(--progress, 0%)); color: black; position: relative;]
+BEF: []
+AFT: []
+=== progress_high ===
+DEF: [background: linear-gradient(90deg, #dc3545 var(--progress, 0%), #e9ecef var(--progress, 0%)); color: white; position: relative;]
+BEF: []
+AFT: []
+=== temp_cold ===
+DEF: [background-color: #e3f2fd; color: #0d47a1; border: 2px solid #2196f3; font-weight: bold;]
+BEF: []
+AFT: []
+=== temp_normal ===
+DEF: [background-color: #e8f5e8; color: #2e7d32; border: 2px solid #4caf50; font-weight: bold;]
+BEF: []
+AFT: []
+=== temp_warm ===
+DEF: [background-color: #fff3e0; color: #ef6c00; border: 2px solid #ff9800; font-weight: bold;]
+BEF: []
+AFT: []
+=== temp_hot ===
+DEF: [background-color: #ffebee; color: #c62828; border: 2px solid #f44336; font-weight: bold; animation: pulse-warm 2s infinite;]
+BEF: []
+AFT: []
+=== status_complete ===
+DEF: [background-color: #d4edda; color: #155724; position: relative; padding-left: 25px;]
+BEF: []
+AFT: []
+=== status_pending ===
+DEF: [background-color: #fff3cd; color: #856404; position: relative; padding-left: 25px;]
+BEF: []
+AFT: []
+=== status_overdue ===
+DEF: [background-color: #f8d7da;
+color: #721c24;
+position: relative;
+padding-left: 25px;
+animation: urgent-blink 1s infinite;]
+BEF: []
+AFT: []
+=== status_missing ===
+DEF: [background-color: #f1f1f1; color: #6c757d; position: relative; padding-left: 25px;]
+BEF: []
+AFT: []
+=== risk_minimal ===
+DEF: [background: linear-gradient(135deg, #d4edda, #c3e6cb);
+color: #155724;
+font-size: 12px;
+font-weight: bold;
+text-transform: uppercase;]
+BEF: []
+AFT: []
+=== risk_low ===
+DEF: [background: linear-gradient(135deg, #d1ecf1, #bee5eb);
+color: #0c5460;
+font-size: 12px;
+font-weight: bold;
+text-transform: uppercase;]
+BEF: []
+AFT: []
+=== risk_moderate ===
+DEF: [background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+color: #856404;
+font-size: 12px;
+font-weight: bold;
+text-transform: uppercase;]
+BEF: []
+AFT: []
+=== risk_high ===
+DEF: [background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+color: #721c24;
+font-size: 12px;
+font-weight: bold;
+text-transform: uppercase;]
+BEF: []
+AFT: []
+=== risk_critical ===
+DEF: [background: linear-gradient(135deg, #dc3545, #c82333); color: white; padding: 4px 8px; font-size: 12px; font-weight: bold; text-transform: uppercase; animation: critical-pulse 1s infinite;]
+BEF: []
+AFT: []
+=== time_fresh ===
+DEF: [border-left: 4px solid #28a745;]
+BEF: []
+AFT: []
+=== time_stale ===
+DEF: [border-left: 4px solid #ffc107;]
+BEF: []
+AFT: []
+=== time_old ===
+DEF: [border-left: 4px solid #dc3545;]
+BEF: []
+AFT: []
+=== vital_normal ===
+DEF: [background-color: #e8f5e8; color: #2e7d32; border: 2px solid #4caf50; border-radius: 12px; font-weight: bold; font-size: 16px;]
+BEF: []
+AFT: []
+=== vital_concern ===
+DEF: [background-color: #fff3e0;
+color: #ef6c00;
+border: 2px solid #ff9800;
+border-radius: 12px;
+font-weight: bold;
+font-size: 16px;
+animation: concern-pulse 2s infinite;]
+BEF: []
+AFT: []
+=== vital_critical ===
+DEF: [background-color: #ffebee;
+color: #c62828;
+border: 2px solid #f44336;
+border-radius: 12px;
+font-weight: bold;
+font-size: 16px;
+animation: critical-flash 1s infinite;]
+BEF: []
+AFT: []
+=== score_excellent ===
+DEF: [background: radial-gradient(circle, #4caf50, #388e3c); color: white; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;]
+BEF: []
+AFT: []
+=== score_good ===
+DEF: [background: radial-gradient(circle, #8bc34a, #689f38); color: white; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;]
+BEF: []
+AFT: []
+=== score_average ===
+DEF: [background: radial-gradient(circle, #ffc107, #f57c00); color: black; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;]
+BEF: []
+AFT: []
+=== score_poor ===
+DEF: [background: radial-gradient(circle, #ff5722, #d84315); color: white; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;]
+BEF: []
+AFT: []
+=== score_critical ===
+DEF: [background: radial-gradient(circle, #f44336, #c62828); color: white; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; animation: critical-spin 2s infinite;]
+BEF: []
+AFT: []
+=== hover_highlight ===
+DEF: [transition: all 0.3s ease; cursor: pointer;]
+BEF: []
+AFT: []
+=== clickable_cell ===
+DEF: [cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease;]
+BEF: []
+AFT: []
+=== expandable ===
+DEF: [cursor: pointer; position: relative; overflow: hidden; transition: all 0.3s ease;]
+BEF: []
+AFT: []
+=== data_verified ===
+DEF: [background-color: #e8f5e8; color: #2e7d32; border: 2px solid #4caf50; position: relative;]
+BEF: []
+AFT: []
+=== data_estimated ===
+DEF: [background-color: #e3f2fd; color: #1565c0; border: 2px dashed #2196f3; position: relative;]
+BEF: []
+AFT: []
+=== data_provisional ===
+DEF: [background-color: #fff3e0; color: #ef6c00; border: 2px dotted #ff9800; position: relative;]
+BEF: []
+AFT: []
+=== data_error ===
+DEF: [background-color: #ffebee; color: #c62828; border: 2px solid #f44336; position: relative; animation: error-shake 0.5s;]
+BEF: []
+AFT: []
+=== trend_up ===
+DEF: [background-color: #e8f5e8; color: #2e7d32; position: relative; padding-right: 20px;]
+BEF: []
+AFT: []
+=== trend_down ===
+DEF: [background-color: #ffebee; color: #c62828; position: relative; padding-right: 20px;]
+BEF: []
+AFT: []
+=== trend_stable ===
+DEF: [background-color: #e3f2fd; color: #1565c0; position: relative; padding-right: 20px;]
+BEF: []
+AFT: []
+=== compact_badge ===
+DEF: [background-color: #6c757d;
+color: white;
+border-radius: 12px;
+font-size: 0.8em;
+font-weight: bold;
+text-transform: uppercase;
+display: inline-block;]
+BEF: []
+AFT: []
+=== compact_pill ===
+DEF: [background-color: #007bff; color: white; border-radius: 20px; padding: 4px 12px; font-size: 12px; font-weight: bold; display: inline-block;]
+BEF: []
+AFT: []
+=== compact_tag ===
+DEF: [background-color: #28a744; color: white; border-radius: 4px; padding: 2px 6px; font-size: 10px; font-weight: bold; text-transform: uppercase; display: inline-block;]
+BEF: []
+AFT: []
+=== temperature_heatmap ===
+DEF: [chart: heatmap min:32 max:42 ranges:cold:35-36,normal:36-37.5,warm:37.5-38.5,hot:38.5-42; base: if value in range(35-36) then 'temp_cold' else if value in range(36-37.5) then 'temp_normal' else if value in range(37.5-38.5) then 'temp_warm' else 'temp_hot';]
+BEF: []
+AFT: []
+=== icon_check ===
+DEF: []
+BEF: [color: #28a745; font-size: 16px; font-weight: bold; content: "✓";]
+AFT: []
+=== icon_warning ===
+DEF: []
+BEF: [content: "⚠"; color: black; font-size: 16px; font-weight: bold; padding-right: 0.4em;]
+AFT: []
+=== icon_error ===
+DEF: []
+BEF: [content: "✗ "; color: #dc3545; font-size: 16px; font-weight: bold;]
+AFT: []
+=== icon_clock ===
+DEF: [position: relative; padding-right: 1.2em; /* reserve space for icon */]
+BEF: [content: "🕐"; color: #6c757d; font-size: 14px;]
+AFT: [content: "🕐"; position: absolute; right: 0.2em; top: 50%; transform: translateY(-50%); color: #6c757d; font-size: 14px;]
+=== icon_trend_up ===
+DEF: []
+BEF: []
+AFT: [content: "↗"; color: #28a745; font-size: 16px; font-weight: bold;]
+=== icon_trend_down ===
+DEF: []
+BEF: [content: "↘"; color: #dc3545; font-size: 16px; font-weight: bold;]
+AFT: []
+=== icon_trend_stable ===
+DEF: [content: "→"; color: #007bff; font-size: 16px; font-weight: bold;]
+BEF: []
+AFT: []
+=== high_risk ===
+DEF: [background-color: pink;
+color: black;]
+BEF: []
+AFT: []
+=== medium_risk ===
+DEF: [background-color: yellow; color: black; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== normal ===
+DEF: [background-color: lightgreen;]
+BEF: []
+AFT: []
+=== missing ===
+DEF: [background-color: #66FFF0;
+color: black;
+font-style: italic;
+padding: 4px 8px;]
+BEF: []
+AFT: []
+=== tony_style ===
+DEF: [color: blue;
+font-weight: bold;
+padding-right: 20px;
+font-size: 12px;
+background-color: aqua;]
+BEF: []
+AFT: []
+=== yellow ===
+DEF: [background-color: yellow;
+color: #000000;]
+BEF: []
+AFT: []
+=== red ===
+DEF: [background-color: #DC3545; color: white; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== green ===
+DEF: [background-color: #28A745; color: white; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== blue ===
+DEF: [background-color: #007BFF;
+color: white;]
+BEF: []
+AFT: []
+=== orange ===
+DEF: [background-color: #FD7E14; color: black; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== purple ===
+DEF: [background-color: #6F42C1; color: white; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== black ===
+DEF: [background-color: #000000;
+color: white;]
+BEF: []
+AFT: []
+=== white ===
+DEF: [background-color: #FFFFFF; color: black; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== gray ===
+DEF: [background-color: #6C757D; color: white; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== darkgreen ===
+DEF: [background-color: #155724;
+color: white;]
+BEF: []
+AFT: []
+=== darkred ===
+DEF: [background-color: #721C24; color: white; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== lightgreen ===
+DEF: [background-color: #D4EDDA; color: black; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== lightred ===
+DEF: [background-color: #F8D7DA; color: black; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== navy ===
+DEF: [background-color: #004085; color: white; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== maroon ===
+DEF: [background-color: #721C24; color: white; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== teal ===
+DEF: [background-color: #20C997; color: black; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== silver ===
+DEF: [background-color: #E9ECEF; color: black; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== pink ===
+DEF: [background-color: #FFC0CB;
+color: black;]
+BEF: []
+AFT: []
+=== lime ===
+DEF: [background-color: #32CD32; color: black; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== aqua ===
+DEF: [background-color: #00FFFF;
+color: black;]
+BEF: []
+AFT: []
+=== fuchsia ===
+DEF: [background-color: #FF00FF; color: white; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== staleish ===
+DEF: [box-shadow: inset 0 0 0 2px blue; padding: 4px 8px; color: #6c757d; font-style: italic;]
+BEF: []
+AFT: []
+=== stale ===
+DEF: [box-shadow: inset 0 0 0 2px blue; padding: 4px 8px; color: grey; font-style: italic;]
+BEF: []
+AFT: []
+=== plain ===
+DEF: [background-color: #f1f1f1; color: black; font-size: 20px; text-align: left;]
+BEF: []
+AFT: []
+=== yellow_cell ===
+DEF: [background-color: #fce300; color: black;]
+BEF: []
+AFT: []
+=== crimson ===
+DEF: [background-color: #E91E63;
+color: white;]
+BEF: []
+AFT: []
+=== left_small_normal ===
+DEF: [background-color: lightgreen;
+text-align: left;
+font-size: small;
+color: black;]
+BEF: []
+AFT: []
+=== tick ===
+DEF: []
+BEF: []
+AFT: [content: "✓";]
+=== cyan ===
+DEF: [background-color: #00E6FF;
+color: #000000;]
+BEF: []
+AFT: []
+=== color: ===
+DEF: [background-color: #aaaaaa;
+color: #FF61E5;]
+BEF: []
+AFT: []
+=== word-wrap: ===
+DEF: [background-color: #aaaaaa;
+word-wrap; word-break;
+color: #000000;]
+BEF: []
+AFT: []
+=== word-wrap ===
+DEF: [background-color: #aaaaaa;
+word-wrap: normal;
+color: #000000;]
+BEF: []
+AFT: []
+=== indigo ===
+DEF: [background-color: #261DAA;
+color: #FFFFFF;]
+BEF: []
+AFT: []
+=== violet ===
+DEF: [background-color: #FC45F6;
+color: #000000;]
+BEF: []
+AFT: []
+=== left_normal ===
+DEF: [background-color: lightgreen;
+color: #000000;
+text-align: left;]
+BEF: []
+AFT: []
+=== right_normal ===
+DEF: [background-color: lightgreen;
+text-align: right;
+color: #000000;]
+BEF: []
+AFT: []
+=== done ===
+DEF: [background-color: lightgreen;
+color: #000000;]
+BEF: []
+AFT: []
+=== alert ===
+DEF: [background-color: yellow;
+color: #000000;]
+BEF: []
+AFT: []
+=== warn ===
+DEF: [background-color:yellow;
+color: #000000;]
+BEF: []
+AFT: []
+=== right_small_normal ===
+DEF: [background-color: lightgreen;
+font-size: small;
+text-align: right;
+color: #000000;]
+BEF: []
+AFT: []
+=== right ===
+DEF: [text-align: right;]
+BEF: []
+AFT: []
+=== left ===
+DEF: [text-align: left;]
+BEF: []
+AFT: []
+=== item_done ===
+DEF: [background-color: palegreen; color: #2e7d32; font-size: 24px; font-weight: bold; display: flex; align-items: center; justify-content: center; padding: 8px;]
+BEF: []
+AFT: []
+=== overdue ===
+DEF: [box-shadow: inset 0 0 2px 2px #007bff;
+padding: 4px 8px;]
+BEF: []
+AFT: []
+=== cnormal ===
+DEF: [color: #98fb98; font-size: 20px; text-align: center;]
+BEF: []
+AFT: []
+=== center_plain ===
+DEF: [background-color: #f1f1f1; color: black; font-size: 40px; font-family: Arial, Helvetica,sans-serif;]
+BEF: []
+AFT: []
+=== left_plain ===
+DEF: [background-color: grey; font-size: 20px; text-align: left;]
+BEF: []
+AFT: []
+=== anon ===
+DEF: [cursor: pointer;]
+BEF: []
+AFT: []
+=== gradient_success ===
+DEF: [background: linear-gradient(135deg, #d4edda, #c3e6cb); color: #155724;]
+BEF: []
+AFT: []
+=== gradient_warning ===
+DEF: [background: linear-gradient(135deg, #fff3cd, #ffeaa7); color: #856404;]
+BEF: []
+AFT: []
+=== gradient_danger ===
+DEF: [background: linear-gradient(135deg, #f8d7da, #fab1a0); color: #721c24;]
+BEF: []
+AFT: []
+=== glow_green ===
+DEF: [background-color: #d4edda; color: #155724; box-shadow: 0 0 15px rgba(40, 167, 69, 0.7), inset 0 0 10px rgba(40, 167, 69, 0.3); border-radius: 6px; padding: 8px; font-weight: bold; border: 1px solid rgba(40, 167, 69, 0.4);]
+BEF: []
+AFT: []
+=== glow_red ===
+DEF: [background-color: #f8d7da; color: #721c24; box-shadow: 0 0 10px rgba(220, 53, 69, 0.5); animation: glow-red 2s ease-in-out infinite alternate;]
+BEF: []
+AFT: []
+=== glow_amber ===
+DEF: [background-color: #fff3cd; color: #856404; box-shadow: 0 0 10px rgba(255, 193, 7, 0.5); animation: glow-amber 2s ease-in-out infinite alternate;]
+BEF: []
+AFT: []
+=== pulse_urgent ===
+DEF: [background-color: #dc3545; color: white; animation: pulse-urgent 1s infinite; font-weight: bold;]
+BEF: []
+AFT: []
+=== flash_critical ===
+DEF: [animation: flash-critical 0.5s infinite alternate;
+font-weight: bold;]
+BEF: []
+AFT: []
+=== heartbeat ===
+DEF: [animation: heartbeat 1.5s ease-in-out infinite; color: #dc3545;]
+BEF: []
+AFT: []
+=== progress_low ===
+DEF: [background: linear-gradient(90deg, #28a745 var(--progress, 0%), #e9ecef var(--progress, 0%)); color: white; position: relative;]
+BEF: []
+AFT: []
+=== progress_medium ===
+DEF: [background: linear-gradient(90deg, #ffc107 var(--progress, 0%), #e9ecef var(--progress, 0%)); color: black; position: relative;]
+BEF: []
+AFT: []
+=== progress_high ===
+DEF: [background: linear-gradient(90deg, #dc3545 var(--progress, 0%), #e9ecef var(--progress, 0%)); color: white; position: relative;]
+BEF: []
+AFT: []
+=== temp_cold ===
+DEF: [background-color: #e3f2fd; color: #0d47a1; border: 2px solid #2196f3; font-weight: bold;]
+BEF: []
+AFT: []
+=== temp_normal ===
+DEF: [background-color: #e8f5e8; color: #2e7d32; border: 2px solid #4caf50; font-weight: bold;]
+BEF: []
+AFT: []
+=== temp_warm ===
+DEF: [background-color: #fff3e0; color: #ef6c00; border: 2px solid #ff9800; font-weight: bold;]
+BEF: []
+AFT: []
+=== temp_hot ===
+DEF: [background-color: #ffebee; color: #c62828; border: 2px solid #f44336; font-weight: bold; animation: pulse-warm 2s infinite;]
+BEF: []
+AFT: []
+=== status_complete ===
+DEF: [background-color: #d4edda; color: #155724; position: relative; padding-left: 25px;]
+BEF: []
+AFT: []
+=== status_pending ===
+DEF: [background-color: #fff3cd; color: #856404; position: relative; padding-left: 25px;]
+BEF: []
+AFT: []
+=== status_overdue ===
+DEF: [background-color: #f8d7da;
+color: #721c24;
+position: relative;
+padding-left: 25px;
+animation: urgent-blink 1s infinite;]
+BEF: []
+AFT: []
+=== status_missing ===
+DEF: [background-color: #f1f1f1; color: #6c757d; position: relative; padding-left: 25px;]
+BEF: []
+AFT: []
+=== risk_minimal ===
+DEF: [background: linear-gradient(135deg, #d4edda, #c3e6cb);
+color: #155724;
+font-size: 12px;
+font-weight: bold;
+text-transform: uppercase;]
+BEF: []
+AFT: []
+=== risk_low ===
+DEF: [background: linear-gradient(135deg, #d1ecf1, #bee5eb);
+color: #0c5460;
+font-size: 12px;
+font-weight: bold;
+text-transform: uppercase;]
+BEF: []
+AFT: []
+=== risk_moderate ===
+DEF: [background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+color: #856404;
+font-size: 12px;
+font-weight: bold;
+text-transform: uppercase;]
+BEF: []
+AFT: []
+=== risk_high ===
+DEF: [background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+color: #721c24;
+font-size: 12px;
+font-weight: bold;
+text-transform: uppercase;]
+BEF: []
+AFT: []
+=== risk_critical ===
+DEF: [background: linear-gradient(135deg, #dc3545, #c82333); color: white; padding: 4px 8px; font-size: 12px; font-weight: bold; text-transform: uppercase; animation: critical-pulse 1s infinite;]
+BEF: []
+AFT: []
+=== time_fresh ===
+DEF: [border-left: 4px solid #28a745;]
+BEF: []
+AFT: []
+=== time_stale ===
+DEF: [border-left: 4px solid #ffc107;]
+BEF: []
+AFT: []
+=== time_old ===
+DEF: [border-left: 4px solid #dc3545;]
+BEF: []
+AFT: []
+=== vital_normal ===
+DEF: [background-color: #e8f5e8; color: #2e7d32; border: 2px solid #4caf50; border-radius: 12px; font-weight: bold; font-size: 16px;]
+BEF: []
+AFT: []
+=== vital_concern ===
+DEF: [background-color: #fff3e0;
+color: #ef6c00;
+border: 2px solid #ff9800;
+border-radius: 12px;
+font-weight: bold;
+font-size: 16px;
+animation: concern-pulse 2s infinite;]
+BEF: []
+AFT: []
+=== vital_critical ===
+DEF: [background-color: #ffebee;
+color: #c62828;
+border: 2px solid #f44336;
+border-radius: 12px;
+font-weight: bold;
+font-size: 16px;
+animation: critical-flash 1s infinite;]
+BEF: []
+AFT: []
+=== score_excellent ===
+DEF: [background: radial-gradient(circle, #4caf50, #388e3c); color: white; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;]
+BEF: []
+AFT: []
+=== score_good ===
+DEF: [background: radial-gradient(circle, #8bc34a, #689f38); color: white; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;]
+BEF: []
+AFT: []
+=== score_average ===
+DEF: [background: radial-gradient(circle, #ffc107, #f57c00); color: black; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;]
+BEF: []
+AFT: []
+=== score_poor ===
+DEF: [background: radial-gradient(circle, #ff5722, #d84315); color: white; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;]
+BEF: []
+AFT: []
+=== score_critical ===
+DEF: [background: radial-gradient(circle, #f44336, #c62828); color: white; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; animation: critical-spin 2s infinite;]
+BEF: []
+AFT: []
+=== hover_highlight ===
+DEF: [transition: all 0.3s ease; cursor: pointer;]
+BEF: []
+AFT: []
+=== clickable_cell ===
+DEF: [cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease;]
+BEF: []
+AFT: []
+=== expandable ===
+DEF: [cursor: pointer; position: relative; overflow: hidden; transition: all 0.3s ease;]
+BEF: []
+AFT: []
+=== data_verified ===
+DEF: [background-color: #e8f5e8; color: #2e7d32; border: 2px solid #4caf50; position: relative;]
+BEF: []
+AFT: []
+=== data_estimated ===
+DEF: [background-color: #e3f2fd; color: #1565c0; border: 2px dashed #2196f3; position: relative;]
+BEF: []
+AFT: []
+=== data_provisional ===
+DEF: [background-color: #fff3e0; color: #ef6c00; border: 2px dotted #ff9800; position: relative;]
+BEF: []
+AFT: []
+=== data_error ===
+DEF: [background-color: #ffebee; color: #c62828; border: 2px solid #f44336; position: relative; animation: error-shake 0.5s;]
+BEF: []
+AFT: []
+=== trend_up ===
+DEF: [background-color: #e8f5e8; color: #2e7d32; position: relative; padding-right: 20px;]
+BEF: []
+AFT: []
+=== trend_down ===
+DEF: [background-color: #ffebee; color: #c62828; position: relative; padding-right: 20px;]
+BEF: []
+AFT: []
+=== trend_stable ===
+DEF: [background-color: #e3f2fd; color: #1565c0; position: relative; padding-right: 20px;]
+BEF: []
+AFT: []
+=== compact_badge ===
+DEF: [background-color: #6c757d;
+color: white;
+border-radius: 12px;
+font-size: 0.8em;
+font-weight: bold;
+text-transform: uppercase;
+display: inline-block;]
+BEF: []
+AFT: []
+=== compact_pill ===
+DEF: [background-color: #007bff; color: white; border-radius: 20px; padding: 4px 12px; font-size: 12px; font-weight: bold; display: inline-block;]
+BEF: []
+AFT: []
+=== compact_tag ===
+DEF: [background-color: #28a744; color: white; border-radius: 4px; padding: 2px 6px; font-size: 10px; font-weight: bold; text-transform: uppercase; display: inline-block;]
+BEF: []
+AFT: []
+=== temperature_heatmap ===
+DEF: [chart: heatmap min:32 max:42 ranges:cold:35-36,normal:36-37.5,warm:37.5-38.5,hot:38.5-42; base: if value in range(35-36) then 'temp_cold' else if value in range(36-37.5) then 'temp_normal' else if value in range(37.5-38.5) then 'temp_warm' else 'temp_hot';]
+BEF: []
+AFT: []
+=== icon_check ===
+DEF: []
+BEF: [color: #28a745; font-size: 16px; font-weight: bold; content: "✓";]
+AFT: []
+=== icon_warning ===
+DEF: []
+BEF: [content: "⚠"; color: black; font-size: 16px; font-weight: bold; padding-right: 0.4em;]
+AFT: []
+=== icon_error ===
+DEF: []
+BEF: [content: "✗ "; color: #dc3545; font-size: 16px; font-weight: bold;]
+AFT: []
+=== icon_clock ===
+DEF: [position: relative; padding-right: 1.2em; /* reserve space for icon */]
+BEF: [content: "🕐"; color: #6c757d; font-size: 14px;]
+AFT: [content: "🕐"; position: absolute; right: 0.2em; top: 50%; transform: translateY(-50%); color: #6c757d; font-size: 14px;]
+=== icon_trend_up ===
+DEF: []
+BEF: []
+AFT: [content: "↗"; color: #28a745; font-size: 16px; font-weight: bold;]
+=== icon_trend_down ===
+DEF: []
+BEF: [content: "↘"; color: #dc3545; font-size: 16px; font-weight: bold;]
+AFT: []
+=== icon_trend_stable ===
+DEF: [content: "→"; color: #007bff; font-size: 16px; font-weight: bold;]
+BEF: []
+AFT: []
+=== high_risk ===
+DEF: [background-color: pink;
+color: black;]
+BEF: []
+AFT: []
+=== medium_risk ===
+DEF: [background-color: yellow; color: black; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== normal ===
+DEF: [background-color: lightgreen;]
+BEF: []
+AFT: []
+=== missing ===
+DEF: [background-color: #66FFF0;
+color: black;
+font-style: italic;
+padding: 4px 8px;]
+BEF: []
+AFT: []
+=== tony_style ===
+DEF: [color: blue;
+font-weight: bold;
+padding-right: 20px;
+font-size: 12px;
+background-color: aqua;]
+BEF: []
+AFT: []
+=== yellow ===
+DEF: [background-color: yellow;
+color: #000000;]
+BEF: []
+AFT: []
+=== red ===
+DEF: [background-color: #DC3545; color: white; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== green ===
+DEF: [background-color: #28A745; color: white; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== blue ===
+DEF: [background-color: #007BFF;
+color: white;]
+BEF: []
+AFT: []
+=== orange ===
+DEF: [background-color: #FD7E14; color: black; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== purple ===
+DEF: [background-color: #6F42C1; color: white; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== black ===
+DEF: [background-color: #000000;
+color: white;]
+BEF: []
+AFT: []
+=== white ===
+DEF: [background-color: #FFFFFF; color: black; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== gray ===
+DEF: [background-color: #6C757D; color: white; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== darkgreen ===
+DEF: [background-color: #155724;
+color: white;]
+BEF: []
+AFT: []
+=== darkred ===
+DEF: [background-color: #721C24; color: white; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== lightgreen ===
+DEF: [background-color: #D4EDDA; color: black; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== lightred ===
+DEF: [background-color: #F8D7DA; color: black; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== navy ===
+DEF: [background-color: #004085; color: white; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== maroon ===
+DEF: [background-color: #721C24; color: white; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== teal ===
+DEF: [background-color: #20C997; color: black; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== silver ===
+DEF: [background-color: #E9ECEF; color: black; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== pink ===
+DEF: [background-color: #FFC0CB;
+color: black;]
+BEF: []
+AFT: []
+=== lime ===
+DEF: [background-color: #32CD32; color: black; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== aqua ===
+DEF: [background-color: #00FFFF;
+color: black;]
+BEF: []
+AFT: []
+=== fuchsia ===
+DEF: [background-color: #FF00FF; color: white; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== staleish ===
+DEF: [box-shadow: inset 0 0 0 2px blue; padding: 4px 8px; color: #6c757d; font-style: italic;]
+BEF: []
+AFT: []
+=== stale ===
+DEF: [box-shadow: inset 0 0 0 2px blue; padding: 4px 8px; color: grey; font-style: italic;]
+BEF: []
+AFT: []
+=== plain ===
+DEF: [background-color: #f1f1f1; color: black; font-size: 20px; text-align: left;]
+BEF: []
+AFT: []
+=== yellow_cell ===
+DEF: [background-color: #fce300; color: black;]
+BEF: []
+AFT: []
+=== crimson ===
+DEF: [background-color: #E91E63;
+color: white;]
+BEF: []
+AFT: []
+=== left_small_normal ===
+DEF: [background-color: lightgreen;
+text-align: left;
+font-size: small;
+color: black;]
+BEF: []
+AFT: []
+=== tick ===
+DEF: []
+BEF: []
+AFT: [content: "✓";]
+=== cyan ===
+DEF: [background-color: #00E6FF;
+color: #000000;]
+BEF: []
+AFT: []
+=== color: ===
+DEF: [background-color: #aaaaaa;
+color: #FF61E5;]
+BEF: []
+AFT: []
+=== word-wrap: ===
+DEF: [background-color: #aaaaaa;
+word-wrap; word-break;
+color: #000000;]
+BEF: []
+AFT: []
+=== word-wrap ===
+DEF: [background-color: #aaaaaa;
+word-wrap: normal;
+color: #000000;]
+BEF: []
+AFT: []
+=== indigo ===
+DEF: [background-color: #261DAA;
+color: #FFFFFF;]
+BEF: []
+AFT: []
+=== violet ===
+DEF: [background-color: #FC45F6;
+color: #000000;]
+BEF: []
+AFT: []
+=== left_normal ===
+DEF: [background-color: lightgreen;
+color: #000000;
+text-align: left;]
+BEF: []
+AFT: []
+=== right_normal ===
+DEF: [background-color: lightgreen;
+text-align: right;
+color: #000000;]
+BEF: []
+AFT: []
+=== done ===
+DEF: [background-color: lightgreen;
+color: #000000;]
+BEF: []
+AFT: []
+=== alert ===
+DEF: [background-color: yellow;
+color: #000000;]
+BEF: []
+AFT: []
+=== warn ===
+DEF: [background-color:yellow;
+color: #000000;]
+BEF: []
+AFT: []
+=== right_small_normal ===
+DEF: [background-color: lightgreen;
+font-size: small;
+text-align: right;
+color: #000000;]
+BEF: []
+AFT: []
+=== right ===
+DEF: [text-align: right;]
+BEF: []
+AFT: []
+=== left ===
+DEF: [text-align: left;]
+BEF: []
+AFT: []
+=== item_done ===
+DEF: [background-color: palegreen; color: #2e7d32; font-size: 24px; font-weight: bold; display: flex; align-items: center; justify-content: center; padding: 8px;]
+BEF: []
+AFT: []
+=== overdue ===
+DEF: [box-shadow: inset 0 0 2px 2px #007bff;
+padding: 4px 8px;]
+BEF: []
+AFT: []
+=== cnormal ===
+DEF: [color: #98fb98; font-size: 20px; text-align: center;]
+BEF: []
+AFT: []
+=== center_plain ===
+DEF: [background-color: #f1f1f1; color: black; font-size: 40px; font-family: Arial, Helvetica,sans-serif;]
+BEF: []
+AFT: []
+=== left_plain ===
+DEF: [background-color: grey; font-size: 20px; text-align: left;]
+BEF: []
+AFT: []
+=== anon ===
+DEF: [cursor: pointer;]
+BEF: []
+AFT: []
+=== gradient_success ===
+DEF: [background: linear-gradient(135deg, #d4edda, #c3e6cb); color: #155724;]
+BEF: []
+AFT: []
+=== gradient_warning ===
+DEF: [background: linear-gradient(135deg, #fff3cd, #ffeaa7); color: #856404;]
+BEF: []
+AFT: []
+=== gradient_danger ===
+DEF: [background: linear-gradient(135deg, #f8d7da, #fab1a0); color: #721c24;]
+BEF: []
+AFT: []
+=== glow_green ===
+DEF: [background-color: #d4edda; color: #155724; box-shadow: 0 0 15px rgba(40, 167, 69, 0.7), inset 0 0 10px rgba(40, 167, 69, 0.3); border-radius: 6px; padding: 8px; font-weight: bold; border: 1px solid rgba(40, 167, 69, 0.4);]
+BEF: []
+AFT: []
+=== glow_red ===
+DEF: [background-color: #f8d7da; color: #721c24; box-shadow: 0 0 10px rgba(220, 53, 69, 0.5); animation: glow-red 2s ease-in-out infinite alternate;]
+BEF: []
+AFT: []
+=== glow_amber ===
+DEF: [background-color: #fff3cd; color: #856404; box-shadow: 0 0 10px rgba(255, 193, 7, 0.5); animation: glow-amber 2s ease-in-out infinite alternate;]
+BEF: []
+AFT: []
+=== pulse_urgent ===
+DEF: [background-color: #dc3545; color: white; animation: pulse-urgent 1s infinite; font-weight: bold;]
+BEF: []
+AFT: []
+=== flash_critical ===
+DEF: [animation: flash-critical 0.5s infinite alternate;
+font-weight: bold;]
+BEF: []
+AFT: []
+=== heartbeat ===
+DEF: [animation: heartbeat 1.5s ease-in-out infinite; color: #dc3545;]
+BEF: []
+AFT: []
+=== progress_low ===
+DEF: [background: linear-gradient(90deg, #28a745 var(--progress, 0%), #e9ecef var(--progress, 0%)); color: white; position: relative;]
+BEF: []
+AFT: []
+=== progress_medium ===
+DEF: [background: linear-gradient(90deg, #ffc107 var(--progress, 0%), #e9ecef var(--progress, 0%)); color: black; position: relative;]
+BEF: []
+AFT: []
+=== progress_high ===
+DEF: [background: linear-gradient(90deg, #dc3545 var(--progress, 0%), #e9ecef var(--progress, 0%)); color: white; position: relative;]
+BEF: []
+AFT: []
+=== temp_cold ===
+DEF: [background-color: #e3f2fd; color: #0d47a1; border: 2px solid #2196f3; font-weight: bold;]
+BEF: []
+AFT: []
+=== temp_normal ===
+DEF: [background-color: #e8f5e8; color: #2e7d32; border: 2px solid #4caf50; font-weight: bold;]
+BEF: []
+AFT: []
+=== temp_warm ===
+DEF: [background-color: #fff3e0; color: #ef6c00; border: 2px solid #ff9800; font-weight: bold;]
+BEF: []
+AFT: []
+=== temp_hot ===
+DEF: [background-color: #ffebee; color: #c62828; border: 2px solid #f44336; font-weight: bold; animation: pulse-warm 2s infinite;]
+BEF: []
+AFT: []
+=== status_complete ===
+DEF: [background-color: #d4edda; color: #155724; position: relative; padding-left: 25px;]
+BEF: []
+AFT: []
+=== status_pending ===
+DEF: [background-color: #fff3cd; color: #856404; position: relative; padding-left: 25px;]
+BEF: []
+AFT: []
+=== status_overdue ===
+DEF: [background-color: #f8d7da;
+color: #721c24;
+position: relative;
+padding-left: 25px;
+animation: urgent-blink 1s infinite;]
+BEF: []
+AFT: []
+=== status_missing ===
+DEF: [background-color: #f1f1f1; color: #6c757d; position: relative; padding-left: 25px;]
+BEF: []
+AFT: []
+=== risk_minimal ===
+DEF: [background: linear-gradient(135deg, #d4edda, #c3e6cb);
+color: #155724;
+font-size: 12px;
+font-weight: bold;
+text-transform: uppercase;]
+BEF: []
+AFT: []
+=== risk_low ===
+DEF: [background: linear-gradient(135deg, #d1ecf1, #bee5eb);
+color: #0c5460;
+font-size: 12px;
+font-weight: bold;
+text-transform: uppercase;]
+BEF: []
+AFT: []
+=== risk_moderate ===
+DEF: [background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+color: #856404;
+font-size: 12px;
+font-weight: bold;
+text-transform: uppercase;]
+BEF: []
+AFT: []
+=== risk_high ===
+DEF: [background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+color: #721c24;
+font-size: 12px;
+font-weight: bold;
+text-transform: uppercase;]
+BEF: []
+AFT: []
+=== risk_critical ===
+DEF: [background: linear-gradient(135deg, #dc3545, #c82333); color: white; padding: 4px 8px; font-size: 12px; font-weight: bold; text-transform: uppercase; animation: critical-pulse 1s infinite;]
+BEF: []
+AFT: []
+=== time_fresh ===
+DEF: [border-left: 4px solid #28a745;]
+BEF: []
+AFT: []
+=== time_stale ===
+DEF: [border-left: 4px solid #ffc107;]
+BEF: []
+AFT: []
+=== time_old ===
+DEF: [border-left: 4px solid #dc3545;]
+BEF: []
+AFT: []
+=== vital_normal ===
+DEF: [background-color: #e8f5e8; color: #2e7d32; border: 2px solid #4caf50; border-radius: 12px; font-weight: bold; font-size: 16px;]
+BEF: []
+AFT: []
+=== vital_concern ===
+DEF: [background-color: #fff3e0;
+color: #ef6c00;
+border: 2px solid #ff9800;
+border-radius: 12px;
+font-weight: bold;
+font-size: 16px;
+animation: concern-pulse 2s infinite;]
+BEF: []
+AFT: []
+=== vital_critical ===
+DEF: [background-color: #ffebee;
+color: #c62828;
+border: 2px solid #f44336;
+border-radius: 12px;
+font-weight: bold;
+font-size: 16px;
+animation: critical-flash 1s infinite;]
+BEF: []
+AFT: []
+=== score_excellent ===
+DEF: [background: radial-gradient(circle, #4caf50, #388e3c); color: white; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;]
+BEF: []
+AFT: []
+=== score_good ===
+DEF: [background: radial-gradient(circle, #8bc34a, #689f38); color: white; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;]
+BEF: []
+AFT: []
+=== score_average ===
+DEF: [background: radial-gradient(circle, #ffc107, #f57c00); color: black; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;]
+BEF: []
+AFT: []
+=== score_poor ===
+DEF: [background: radial-gradient(circle, #ff5722, #d84315); color: white; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;]
+BEF: []
+AFT: []
+=== score_critical ===
+DEF: [background: radial-gradient(circle, #f44336, #c62828); color: white; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; animation: critical-spin 2s infinite;]
+BEF: []
+AFT: []
+=== hover_highlight ===
+DEF: [transition: all 0.3s ease; cursor: pointer;]
+BEF: []
+AFT: []
+=== clickable_cell ===
+DEF: [cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease;]
+BEF: []
+AFT: []
+=== expandable ===
+DEF: [cursor: pointer; position: relative; overflow: hidden; transition: all 0.3s ease;]
+BEF: []
+AFT: []
+=== data_verified ===
+DEF: [background-color: #e8f5e8; color: #2e7d32; border: 2px solid #4caf50; position: relative;]
+BEF: []
+AFT: []
+=== data_estimated ===
+DEF: [background-color: #e3f2fd; color: #1565c0; border: 2px dashed #2196f3; position: relative;]
+BEF: []
+AFT: []
+=== data_provisional ===
+DEF: [background-color: #fff3e0; color: #ef6c00; border: 2px dotted #ff9800; position: relative;]
+BEF: []
+AFT: []
+=== data_error ===
+DEF: [background-color: #ffebee; color: #c62828; border: 2px solid #f44336; position: relative; animation: error-shake 0.5s;]
+BEF: []
+AFT: []
+=== trend_up ===
+DEF: [background-color: #e8f5e8; color: #2e7d32; position: relative; padding-right: 20px;]
+BEF: []
+AFT: []
+=== trend_down ===
+DEF: [background-color: #ffebee; color: #c62828; position: relative; padding-right: 20px;]
+BEF: []
+AFT: []
+=== trend_stable ===
+DEF: [background-color: #e3f2fd; color: #1565c0; position: relative; padding-right: 20px;]
+BEF: []
+AFT: []
+=== compact_badge ===
+DEF: [background-color: #6c757d;
+color: white;
+border-radius: 12px;
+font-size: 0.8em;
+font-weight: bold;
+text-transform: uppercase;
+display: inline-block;]
+BEF: []
+AFT: []
+=== compact_pill ===
+DEF: [background-color: #007bff; color: white; border-radius: 20px; padding: 4px 12px; font-size: 12px; font-weight: bold; display: inline-block;]
+BEF: []
+AFT: []
+=== compact_tag ===
+DEF: [background-color: #28a744; color: white; border-radius: 4px; padding: 2px 6px; font-size: 10px; font-weight: bold; text-transform: uppercase; display: inline-block;]
+BEF: []
+AFT: []
+=== temperature_heatmap ===
+DEF: [chart: heatmap min:32 max:42 ranges:cold:35-36,normal:36-37.5,warm:37.5-38.5,hot:38.5-42; base: if value in range(35-36) then 'temp_cold' else if value in range(36-37.5) then 'temp_normal' else if value in range(37.5-38.5) then 'temp_warm' else 'temp_hot';]
+BEF: []
+AFT: []
+=== icon_check ===
+DEF: []
+BEF: [color: #28a745; font-size: 16px; font-weight: bold; content: "✓";]
+AFT: []
+=== icon_warning ===
+DEF: []
+BEF: [content: "⚠"; color: black; font-size: 16px; font-weight: bold; padding-right: 0.4em;]
+AFT: []
+=== icon_error ===
+DEF: []
+BEF: [content: "✗ "; color: #dc3545; font-size: 16px; font-weight: bold;]
+AFT: []
+=== icon_clock ===
+DEF: [position: relative; padding-right: 1.2em; /* reserve space for icon */]
+BEF: [content: "🕐"; color: #6c757d; font-size: 14px;]
+AFT: [content: "🕐"; position: absolute; right: 0.2em; top: 50%; transform: translateY(-50%); color: #6c757d; font-size: 14px;]
+=== icon_trend_up ===
+DEF: []
+BEF: []
+AFT: [content: "↗"; color: #28a745; font-size: 16px; font-weight: bold;]
+=== icon_trend_down ===
+DEF: []
+BEF: [content: "↘"; color: #dc3545; font-size: 16px; font-weight: bold;]
+AFT: []
+=== icon_trend_stable ===
+DEF: [content: "→"; color: #007bff; font-size: 16px; font-weight: bold;]
+BEF: []
+AFT: []
+=== high_risk ===
+DEF: [background-color: pink;
+color: black;]
+BEF: []
+AFT: []
+=== medium_risk ===
+DEF: [background-color: yellow; color: black; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== normal ===
+DEF: [background-color: lightgreen;]
+BEF: []
+AFT: []
+=== missing ===
+DEF: [background-color: #66FFF0;
+color: black;
+font-style: italic;
+padding: 4px 8px;]
+BEF: []
+AFT: []
+=== tony_style ===
+DEF: [color: blue;
+font-weight: bold;
+padding-right: 20px;
+font-size: 12px;
+background-color: aqua;]
+BEF: []
+AFT: []
+=== yellow ===
+DEF: [background-color: yellow;
+color: #000000;]
+BEF: []
+AFT: []
+=== red ===
+DEF: [background-color: #DC3545; color: white; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== green ===
+DEF: [background-color: #28A745; color: white; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== blue ===
+DEF: [background-color: #007BFF;
+color: white;]
+BEF: []
+AFT: []
+=== orange ===
+DEF: [background-color: #FD7E14; color: black; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== purple ===
+DEF: [background-color: #6F42C1; color: white; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== black ===
+DEF: [background-color: #000000;
+color: white;]
+BEF: []
+AFT: []
+=== white ===
+DEF: [background-color: #FFFFFF; color: black; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== gray ===
+DEF: [background-color: #6C757D; color: white; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== darkgreen ===
+DEF: [background-color: #155724;
+color: white;]
+BEF: []
+AFT: []
+=== darkred ===
+DEF: [background-color: #721C24; color: white; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== lightgreen ===
+DEF: [background-color: #D4EDDA; color: black; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== lightred ===
+DEF: [background-color: #F8D7DA; color: black; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== navy ===
+DEF: [background-color: #004085; color: white; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== maroon ===
+DEF: [background-color: #721C24; color: white; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== teal ===
+DEF: [background-color: #20C997; color: black; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== silver ===
+DEF: [background-color: #E9ECEF; color: black; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== pink ===
+DEF: [background-color: #FFC0CB;
+color: black;]
+BEF: []
+AFT: []
+=== lime ===
+DEF: [background-color: #32CD32; color: black; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== aqua ===
+DEF: [background-color: #00FFFF;
+color: black;]
+BEF: []
+AFT: []
+=== fuchsia ===
+DEF: [background-color: #FF00FF; color: white; padding: 4px 8px;]
+BEF: []
+AFT: []
+=== staleish ===
+DEF: [box-shadow: inset 0 0 0 2px blue; padding: 4px 8px; color: #6c757d; font-style: italic;]
+BEF: []
+AFT: []
+=== stale ===
+DEF: [box-shadow: inset 0 0 0 2px blue; padding: 4px 8px; color: grey; font-style: italic;]
+BEF: []
+AFT: []
+=== plain ===
+DEF: [background-color: #f1f1f1; color: black; font-size: 20px; text-align: left;]
+BEF: []
+AFT: []
+=== yellow_cell ===
+DEF: [background-color: #fce300; color: black;]
+BEF: []
+AFT: []
+=== crimson ===
+DEF: [background-color: #E91E63;
+color: white;]
+BEF: []
+AFT: []
+=== left_small_normal ===
+DEF: [background-color: lightgreen;
+text-align: left;
+font-size: small;
+color: black;]
+BEF: []
+AFT: []
+=== tick ===
+DEF: []
+BEF: []
+AFT: [content: "✓";]
+=== cyan ===
+DEF: [background-color: #00E6FF;
+color: #000000;]
+BEF: []
+AFT: []
+=== color: ===
+DEF: [background-color: #aaaaaa;
+color: #FF61E5;]
+BEF: []
+AFT: []
+=== word-wrap: ===
+DEF: [background-color: #aaaaaa;
+word-wrap; word-break;
+color: #000000;]
+BEF: []
+AFT: []
+=== word-wrap ===
+DEF: [background-color: #aaaaaa;
+word-wrap: normal;
+color: #000000;]
+BEF: []
+AFT: []
+=== indigo ===
+DEF: [background-color: #261DAA;
+color: #FFFFFF;]
+BEF: []
+AFT: []
+=== violet ===
+DEF: [background-color: #FC45F6;
+color: #000000;]
+BEF: []
+AFT: []
+=== left_normal ===
+DEF: [background-color: lightgreen;
+color: #000000;
+text-align: left;]
+BEF: []
+AFT: []
+=== right_normal ===
+DEF: [background-color: lightgreen;
+text-align: right;
+color: #000000;]
+BEF: []
+AFT: []
+=== done ===
+DEF: [background-color: lightgreen;
+color: #000000;]
+BEF: []
+AFT: []
+=== alert ===
+DEF: [background-color: yellow;
+color: #000000;]
+BEF: []
+AFT: []
+=== warn ===
+DEF: [background-color:yellow;
+color: #000000;]
+BEF: []
+AFT: []
+=== right_small_normal ===
+DEF: [background-color: lightgreen;
+font-size: small;
+text-align: right;
+color: #000000;]
+BEF: []
+AFT: []
+=== right ===
+DEF: [text-align: right;]
+BEF: []
+AFT: []
+=== left ===
+DEF: [text-align: left;]
+BEF: []
+AFT: []

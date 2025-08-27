@@ -1,0 +1,487 @@
+/* === RESET === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* === ROOT & BODY === */
+html, body {
+    height: 100%;
+    font-family: Arial, sans-serif;
+    /* overflow: hidden; */
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+}
+
+/* === BANNER === */
+    :root {
+    --blue-start: rgb(15,102,161);
+    --blue-end:   rgb(2,123,189);
+    --middle-bg:  rgb(15,102,161);
+    --bannertext: rgb(207,224,236);
+    }
+
+    /* === BANNER === */
+    .banner {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 7px 20px;
+    background: linear-gradient(90deg, var(--blue-start), var(--blue-end));
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    flex-shrink: 0;
+    position: relative;
+    height: 45px;
+    }
+    
+    .banner-left {
+    display: flex;
+    align-items: center;
+    text-align: left;
+    }
+    
+    .banner-center {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-weight: bold;
+    font-size: 1.2em;
+    color: var(--bannertext);
+    background: var(--middle-bg);
+    padding: 8px 16px;
+    border-radius: 8px;
+    white-space: nowrap;
+    }
+    
+    .banner-right {
+    display: flex;
+    align-items: center;
+    gap: 2em;
+    margin-left: auto;
+    text-align: right;
+    }
+    
+
+.banner-debug-container {
+    display: grid;
+    grid-template-rows: repeat(2, auto);
+    grid-auto-flow: column;
+    gap: 0.2em 2em; /* 0.2em = row gap, 1em = column gap */
+
+    border: 1px solid white;
+    border-radius: 8px;
+    background: var(--middle-bg);
+    color: var(--bannertext);
+    font-size: small;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 99;
+    padding: 0.2em 2em;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+    }
+
+    .debug-item {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    }
+    
+    
+    /* Tools dropdown styles */
+    .tools-dropdown {
+    position: relative;
+    display: inline-block;
+    margin-left: 1em;
+    }
+
+    .tools-dropdown .tools-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 0.9em;
+    cursor: pointer;
+    }
+
+    .tools-dropdown .tools-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: rgba(2,123,189,0.95);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 4px;
+    white-space: nowrap;
+    z-index: 1000;
+    }
+
+    .tools-dropdown:hover .tools-menu {
+    display: block;
+    }
+
+    .tools-dropdown .tools-menu a {
+    display: block;
+    padding: 8px 12px;
+    color: white;
+    text-decoration: none;
+    font-size: 0.9em;
+    }
+
+    .tools-dropdown .tools-menu a:hover {
+    background: rgba(255,255,255,0.1);
+    }
+    
+    
+    .settings-btn {
+    background: linear-gradient(45deg, var(--blue-start), var(--blue-end));
+    color: white;
+    border: 1px solid #007bff;
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-size: 0.85em;
+    cursor: pointer;
+    transition: background 0.2s;
+    box-shadow: rgba(14, 30, 37, 0.32) 0px 2px 16px 0px;
+    }
+    
+    .settings-btn:hover {
+    background: linear-gradient(45deg, rgb(13,73,117), rgb(7,50,90));
+    box-shadow: rgba(0, 0, 0, 0.22) 0px 5px 5px;
+    }
+    
+    .error-toggle-btn {
+    background: linear-gradient(45deg, rgb(202,42,42), rgb(155,0,0));
+    color: white;
+    border: 1px solid #aa0000;
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-size: 0.85em;
+    cursor: pointer;
+    transition: background 0.2s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    margin-left: 10px;
+    }
+    
+    .error-toggle-btn:hover {
+    background: linear-gradient(45deg, rgb(150, 20, 20), rgb(100, 0, 0));
+    }
+    
+    .banner-right #countdown,
+    span#countdown {
+    font-weight: normal;
+    color: var(--bannertext);
+    margin-bottom: 2px;
+    font-size: 0.95em;
+    width: 100px;
+    }
+
+
+/* === TABLE CONTAINER === */
+.table-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+    width: 100%;
+    position: relative;
+}
+
+/* === HTML/BODY RESET === */
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
+
+/*
+Table style considerations:
+
+The table should expand to fill the full width of its container. 
+Columns with wider content get priority for extra width until all content in both headers and cells is fully visible, 
+after which any remaining space should be distributed evenly across columns
+(currently achieved by table-layout: auto). 
+
+Narrow columns should stop growing once their content is fully visible. 
+
+When space becomes tight, the table should first reduce font size and padding smoothly using clamp() until minimum values are reached. 
+If space still insufficient, header text should wrap to max 2 lines, then truncate with ellipsis
+Lines must not break within words. 
+
+Only as a last resort should body cell content be truncated, prioritising truncation of the widest columns first. 
+
+There should be no hard breakpoints; all adjustments should occur smoothly as available space changes. 
+Row heights should remain proportional to the viewport using the --row-count variable (set in php)
+Column count is currently not referenced, but available as --col-count variable (set in php).
+
+The table should not impose a fixed maximum column width, columns can grow when space allows. 
+Font size should increase smoothly when there is excess space. 
+The CSS should ensure min-width: 0 on th and td so headers cannot force excessive column widths.
+
+*/
+
+
+/* === TABLE === */
+table {
+    width: 100%;
+    height: 100%;
+    border-collapse: collapse;
+    table-layout: auto; /* Let browser prioritise wide columns */
+}
+
+/* === HEADER & BODY ROW HEIGHTS === */
+thead tr {
+    height: 20px;
+}
+
+tbody tr {
+    height: calc((90vh - 200px) / var(--row-count));
+}
+
+/* === CELLS === */
+th, td {
+    /* Font size shrinks/grows smoothly with space */
+    font-size: clamp(0.7em, 1.5vh, 1.2em);
+
+    /* Padding shrinks to zero when tight */
+    padding-block: clamp(0px, 0.2vh, 6px);
+    padding-inline: clamp(0px, 0.4vw, 10px);
+
+    border: 1px solid #000;
+    text-align: center;
+    vertical-align: middle;
+    line-height: 1.1;
+
+    /* Allow expansion when space is free */
+    min-width: 0; /* Prevents header min-content lock */
+    max-width: none; 
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* === HEADER CELLS === */
+th, td {
+    /* Font size shrinks/grows smoothly with space */
+    font-size: clamp(0.7em, 1.5vh, 1.2em);
+
+    /* Padding shrinks to zero when tight */
+    padding-block: clamp(0px, 0.2vh, 6px);
+    padding-inline: clamp(0px, 0.4vw, 10px);
+
+    border: 1px solid #000;
+    text-align: center;
+    vertical-align: middle;
+    line-height: 1.1;
+
+    /* Allow expansion when space is free */
+    min-width: 0; /* Prevents header min-content lock */
+    max-width: none; 
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* === HEADER CELLS === */
+th {
+    background-color: #f0f0f0;
+    font-weight: bold;
+    min-width: 0; /* allows shrinking below header natural length */
+    white-space: normal; /* let wrapping happen */
+}
+
+/* Header text wrapper for clamping */
+th .header-text {
+    max-width: 100%; /* ensures it can't overflow cell */
+    /* display: -webkit-box;
+    -webkit-line-clamp: 2;       
+    -webkit-box-orient: vertical; */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: normal;
+}
+
+/* === BODY CELLS === */
+td {
+    white-space: nowrap; /* Keep body cells single-line */
+}
+
+.table-tight {
+    /* border: 3px solid pink; */
+}
+
+
+/* === LOADING OVERLAYS === */
+
+#loadingOverlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2em;
+    z-index: 9999;
+}
+
+.overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    z-index: 999;
+    display: none;
+    backdrop-filter: blur(2px);
+}
+
+/* === MODALS === */
+
+.dashboard-selector {
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    border: 2px solid #007bff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    z-index: 1000;
+    min-width: 300px;
+    display: none;
+}
+
+.dashboard-selector h3 {
+    margin-top: 0;
+    color: #333;
+}
+
+.dashboard-selector select {
+    width: 100%;
+    padding: 8px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.dashboard-selector button {
+    margin: 5px;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background-color: #545b62;
+}
+
+
+
+
+/* === LEGACY STYLES FOR MONOLITHIC DASHBOARDS === */
+
+/* UNUSED: no clickinfo-popup class in rendered HTML */
+.clickinfo-popup {
+    position: fixed;
+    background: #333;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    z-index: 1001;
+    max-width: 300px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+/* UNUSED: no clickinfo-close class in rendered HTML */
+.clickinfo-close {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    font-size: 12px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+/* UNUSED: no clickinfo-content class in rendered HTML */
+.clickinfo-content {
+    line-height: 1.3;
+}
+
+/* UNUSED: no th.multiline or td.multiline elements in rendered HTML */
+/* Multi-line support */
+th.multiline,
+td.multiline {
+    white-space: normal;
+    /* word-wrap: break-word; */
+    word-break: break-word;
+    line-height: 1.2;
+}
+
+
+/* UNUSED: no td.date class in rendered HTML */
+td.date {
+    white-space: nowrap;
+    min-width: 100px;
+}
+
+/* UNUSED: no center-content class on td or th in rendered HTML */
+td.center-content,
+th.center-content {
+    text-align: center;
+}
+
+/* UNUSED: no anon-hidden class on td in rendered HTML */
+td.anon-hidden {
+    background-color: #d3d3d3;
+    color: #666;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* UNUSED: no anon-revealed class on td in rendered HTML */
+td.anon-revealed {
+    background-color: #fff3cd;
+    color: #856404;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+/* UNUSED: no data-spark attributes in rendered HTML */
+td[data-spark="true"] {
+    position: relative;
+    padding-right: 80px;
+    min-height: 40px;
+}
+
+/* UNUSED: no data-stale class in rendered HTML */
+.data-stale {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+

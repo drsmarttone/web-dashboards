@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSV Template Framework Manager</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .nav-tab {
+            flex: 1;
+            padding: 1rem 2rem;
+            background: #f8f9fa;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border-right: 1px solid #dee2e6;
+        }
+
+        .nav-tab:last-child {
+            border-right: none;
+        }
+
+        .nav-tab.active {
+            background: #007bff;
+            color: white;
+        }
+
+        .nav-tab:hover:not(.active) {
+            background: #e9ecef;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .card-header {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .card-header h3 {
+            color: #495057;
+            font-size: 1.3rem;
+        }
+
+        .card-body {
+            padding: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #495057;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 3px rgba(0,123,255,0.1);
+        }
+
+        .form-control.large {
+            min-height: 200px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: #007bff;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #1e7e34;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #545b62;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .table th,
+        .table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .status-active {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-inactive {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .segment-list {
+            max-height: 400px;
+            overflow-y: auto;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .segment-item {
+            padding: 1rem;
+            border-bottom: 1px solid #e9ecef;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .segment-item:hover {
+            background: #f8f9fa;
+        }
+
+        .segment-item.selected {
+            background: #e3f2fd;
+            border-left: 4px solid #007bff;
+        }
+
+        .column-designer {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .column-list {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            min-height: 400px;
+        }
+
+        .column-item {
+            padding: 1rem;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .column-item:last-child {
+            border-bottom: none;
+        }
+
+        .column-controls {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .drag-handle {
+            cursor: move;
+            color: #6c757d;
+            margin-right: 0.5rem;
+        }
+
+        .preview-section {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .preview-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .preview-table th {
+            background: #007bff;
+            color: white;
+            padding: 1rem;
+            text-align: left;
+        }
+
+        .preview-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            width: 90%;
+        }
+
+        .cohort-preview {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .cohort-preview table {
+            width: 100%;
+            font-size: 0.9rem;
+        }
+
+        .cohort-preview th {
+            background: #007bff;
+            color: white;
+            padding: 0.5rem;
+        }
+
+        .cohort-preview td {
+            padding: 0.5rem;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .sql-editor {
+            position: relative;
+        }
+
+        .sql-format-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #17a2b8;
+            color: white;
+            border: none;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #007bff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .flex {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .text-muted {
+            color: #6c757d;
+        }
+
+        .text-success {
+            color: #28a745;
+        }
+
+        .text-danger {
+            color: #dc3545;
+        }
+
+        .mb-0 { margin-bottom: 0; }
+        .mb-1 { margin-bottom: 0.5rem; }
+        .mb-2 { margin-bottom: 1rem; }
+        .mb-3 { margin-bottom: 1.5rem; }
+
+        .mt-2 { margin-top: 1rem; }
+        .mt-3 { margin-top: 1.5rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 CSV Template Framework Manager</h1>
+            <p>Create and manage CSV templates with dynamic cohorts and SQL segment columns</p>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="switchTab('manager')">📋 Template Manager</button>
+            <button class="nav-tab" onclick="switchTab('designer')">🎨 Template Designer</button>
+            <button class="nav-tab" onclick="switchTab('generate')">⚡ Generate CSV</button>
+        </div>
+
+        <!-- Template Manager Tab -->
+        <div id="manager-tab" class="tab-content active">
+            <div class="card">
+                <div class="card-header">
+                    <div class="flex-between">
+                        <h3>CSV Templates</h3>
+                        <button class="btn btn-primary" onclick="showCreateTemplate()">➕ New Template</button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div id="templates-list">
+                        <!-- Templates will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Template Designer Tab -->
+        <div id="designer-tab" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Template Designer</h3>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info">
+                        <strong>💡 Designer Instructions:</strong>
+                        <ol>
+                            <li>Define your cohort SQL to determine which records to include</li>
+                            <li>Add columns by selecting SQL segments from your library</li>
+                            <li>Configure column titles and ordering</li>
+                            <li>Test and preview your CSV output</li>
+                        </ol>
+                    </div>
+
+                    <form id="template-form">
+                        <input type="hidden" id="template-id" name="template_id">
+                        
+                        <div class="form-group">
+                            <label for="template-title">Template Title *</label>
+                            <input type="text" id="template-title" name="title" class="form-control" required 
+                                   placeholder="e.g., Patient Lab Results Export">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="group-sql">Cohort SQL Query *</label>
+                            <div class="sql-editor">
+                                <textarea id="group-sql" name="group_sql" class="form-control large" required 
+                                          placeholder="SELECT encntr_id, person_id, patient_name FROM encounters WHERE ward_cd = [ward_cd] AND discharge_dt_tm IS NULL"></textarea>
+                                <button type="button" class="sql-format-btn" onclick="formatSQL('group-sql')">🎨 Format</button>
+                            </div>
+                            <small class="text-muted">Define the cohort (group) of records to include in your CSV. Use [ward_cd] as placeholder.</small>
+                        </div>
+
+                        <div class="flex">
+                            <button type="button" class="btn btn-secondary" onclick="testCohort()">🧪 Test Cohort</button>
+                            <button type="button" class="btn btn-primary" onclick="saveTemplate()">💾 Save Template</button>
+                        </div>
+
+                        <div id="cohort-preview" class="cohort-preview" style="display: none;">
+                            <!-- Cohort preview will appear here -->
+                        </div>
+                    </form>
+
+                    <div class="column-designer" id="column-designer" style="display: none;">
+                        <div>
+                            <h4>Available SQL Segments</h4>
+                            <div class="segment-list" id="segments-list">
+                                <!-- SQL segments will be loaded here -->
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4>CSV Columns</h4>
+                            <div class="column-list" id="columns-list">
+                                <div class="column-item text-muted">
+                                    <span>No columns added yet. Select segments from the left panel.</span>
+                                </div>
+                            </div>
+                            <div class="mt-2">
+                                <button type="button" class="btn btn-success btn-small" onclick="previewCSV()">👁️ Preview CSV</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Generate CSV Tab -->
+        <div id="generate-tab" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Generate CSV Files</h3>
+                </div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label for="select-template">Select Template</label>
+                        <select id="select-template" class="form-control">
+                            <option value="">Choose a template...</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ward-code">Ward Code</label>
+                        <input type="text" id="ward-code" name="ward_code" class="form-control" 
+                               placeholder="e.g., 20417393" value="20417393">
+                        <small class="text-muted">The ward code to filter data for this CSV generation.</small>
+                    </div>
+
+                    <div class="flex">
+                        <button type="button" class="btn btn-primary" onclick="generateCSV()">⚡ Generate CSV</button>
+                        <button type="button" class="btn btn-secondary" onclick="previewGeneration()">👁️ Preview Data</button>
+                    </div>
+
+                    <div id="generation-results" class="mt-3" style="display: none;">
+                        <!-- Generation results will appear here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="create-template-modal" class="modal">
+        <div class="modal-content">
+            <h3>Create New CSV Template</h3>
+            <form id="create-template-form">
+                <div class="form-group">
+                    <label for="new-template-title">Template Title *</label>
+                    <input type="text" id="new-template-title" name="title" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="new-group-sql">Initial Cohort SQL *</label>
+                    <textarea id="new-group-sql" name="group_sql" class="form-control large" required 
+                              placeholder="SELECT encntr_id, person_id FROM encounters WHERE active = 1"></textarea>
+                </div>
+                <div class="flex">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('create-template-modal')">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="createTemplate()">Create Template</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="preview-modal" class="modal">
+        <div class="modal-content">
+            <div class="flex-between mb-2">
+                <h3>CSV Preview</h3>
+                <button type="button" class="btn btn-secondary btn-small" onclick="closeModal('preview-modal')">✕ Close</button>
+            </div>
+            <div id="preview-content">
+                <!-- Preview content will appear here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global state
+        let currentTemplate = null;
+        let availableSegments = [];
+        let templateColumns = [];
+
+        // Mock data for demonstration
+        const mockTemplates = [
+            {
+                id: 1,
+                title: "Patient Lab Results Export",
+                active: 1,
+                when_created: "2025-01-15 10:30:00",
+                created_by: "Dr. Smith",
+                last_run_duration: 2340,
+                group_sql: "SELECT encntr_id, person_id, patient_name FROM encounters WHERE ward_cd = [ward_cd] AND discharge_dt_tm IS NULL"
+            },
+            {
+                id: 2,
+                title: "Medication Administration Report",
+                active: 1,
+                when_created: "2025-01-14 14:20:00",
+                created_by: "Nurse Johnson",
+                last_run_duration: 1890,
+                group_sql: "SELECT encntr_id, person_id FROM med_admin WHERE admin_dt_tm >= SYSDATE - 7"
+            }
+        ];
+
+        const mockSegments = [
+            {
+                id: 1,
+                title: "Latest Troponin",
+                status: 2,
+                segment_value_expr: "(SELECT result_value FROM lab_results WHERE lab_cd IN [troponin] AND encntr_id = a.encntr_id ORDER BY result_dt_tm DESC LIMIT 1)",
+                segment_dt_expr: "(SELECT MAX(result_dt_tm) FROM lab_results WHERE lab_cd IN [troponin] AND encntr_id = a.encntr_id)",
+                execution_msec: 145
+            },
+            {
+                id: 2,
+                title: "Current Medications",
+                status: 2,
+                segment_value_expr: "(SELECT LISTAGG(medication_name, '; ') FROM current_meds WHERE encntr_id = a.encntr_id)",
+                segment_dt_expr: "NULL",
+                execution_msec: 89
+            },
+            {
+                id: 3,
+                title: "Latest Blood Pressure",
+                status: 1,
+                segment_value_expr: "(SELECT result_value FROM vitals WHERE vital_type = 'BP' AND encntr_id = a.encntr_id ORDER BY vital_dt_tm DESC LIMIT 1)",
+                segment_dt_expr: "(SELECT MAX(vital_dt_tm) FROM vitals WHERE vital_type = 'BP' AND encntr_id = a.encntr_id)",
+                execution_msec: 67
+            }
+        ];
+
+        const mockCohortData = [
+            { encntr_id: 12345, person_id: 67890, patient_name: "Smith, John" },
+            { encntr_id: 12346, person_id: 67891, patient_name: "Johnson, Mary" },
+            { encntr_id: 12347, person_id: 67892, patient_name: "Brown, David" }
+        ];
+
+        // Tab switching
+        function switchTab(tabName) {
+            // Update tab buttons
+            document.querySelectorAll('.nav-tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelector(`.nav-tab[onclick="switchTab('${tabName}')"]`).classList.add('active');
+
+            // Update tab content
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+
+            // Load tab-specific data
+            if (tabName === 'manager') {
+                loadTemplates();
+            } else if (tabName === 'designer') {
+                loadSegments();
+            } else if (tabName === 'generate') {
+                loadTemplateOptions();
+            }
+        }
+
+        // Template management
+        function loadTemplates() {
+            const templatesList = document.getElementById('templates-list');
+            
+            if (mockTemplates.length === 0) {
+                templatesList.innerHTML = '<div class="alert alert-info">No CSV templates found. Create your first template to get started.</div>';
+                return;
+            }
+
+            const tableHTML = `
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Template Title</th>
+                            <th>Status</th>
+                            <th>Created</th>
+                            <th>Last Run</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${mockTemplates.map(template => `
+                            <tr>
+                                <td><strong>${template.title}</strong></td>
+                                <td>
+                                    <span class="status-badge ${template.active ? 'status-active' : 'status-inactive'}">
+                                        ${template.active ? 'Active' : 'Inactive'}
+                                    </span>
+                                </td>
+                                <td>
+                                    ${new Date(template.when_created).toLocaleDateString()}<br>
+                                    <small class="text-muted">by ${template.created_by || 'Unknown'}</small>
+                                </td>
+                                <td>
+                                    ${template.last_run_duration ? `${(template.last_run_duration / 1000).toFixed(1)}s` : 'Never'}
+                                </td>
+                                <td>
+                                    <div class="flex">
+                                        <button class="btn btn-primary btn-small" onclick="editTemplate(${template.id})">✏️ Edit</button>
+                                        <button class="btn btn-success btn-small" onclick="generateFromTemplate(${template.id})">⚡ Generate</button>
+                                        <button class="btn btn-danger btn-small" onclick="deleteTemplate(${template.id})">🗑️ Delete</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+            
+            templatesList.innerHTML = tableHTML;
+        }
+
+        function showCreateTemplate() {
+            document.getElementById('create-template-modal').classList.add('active');
+        }
+
+        function createTemplate() {
+            const title = document.getElementById('new-template-title').value;
+            const groupSql = document.getElementById('new-group-sql').value;
+
+            if (!title || !groupSql) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+
+            // In real implementation, this would make an API call
+            const newTemplate = {
+                id: mockTemplates.length + 1,
+                title: title,
+                active: 1,
+                when_created: new Date().toISOString(),
+                created_by: "Current User",
+                last_run_duration: null,
+                group_sql: groupSql
+            };
+
+            mockTemplates.push(newTemplate);
+            closeModal('create-template-modal');
+            loadTemplates();
+            
+            // Switch to designer tab to continue editing
+            switchTab('designer');
+            editTemplate(newTemplate.id);
+        }
+
+        function editTemplate(templateId) {
+            const template = mockTemplates.find(t => t.id === templateId);
+            if (!template) return;
+
+            currentTemplate = template;
+            
+            // Switch to designer tab
+            switchTab('designer');
+            
+            // Populate form
+            document.getElementById('template-id').value = template.id;
+            document.getElementById('template-title').value = template.title;
+            document.getElementById('group-sql').value = template.group_sql;
+            
+            // Show column designer
+            document.getElementById('column-designer').style.display = 'grid';
+            
+            // Load template columns
+            loadTemplateColumns(templateId);
+        }
+
+        function deleteTemplate(templateId) {
+            if (!confirm('Are you sure you want to delete this template?')) return;
+            
+            const index = mockTemplates.findIndex(t => t.id === templateId);
+            if (index > -1) {
+                mockTemplates.splice(index, 1);
+                loadTemplates();
+            }
+        }
+
+        // Segment management
+        function loadSegments() {
+            const segmentsList = document.getElementById('segments-list');
+            availableSegments = mockSegments;
+
+            const segmentsHTML = mockSegments.map(segment => `
+                <div class="segment-item" onclick="selectSegment(${segment.id})">
+                    <div class="flex-between">
+                        <div>
+                            <strong>${segment.title}</strong>
+                            <div class="text-muted">${getStatusText(segment.status)}</div>
+                        </div>
+                        <div class="text-muted">
+                            ${segment.execution_msec ? `${segment.execution_msec}ms` : ''}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            segmentsList.innerHTML = segmentsHTML;
+        }
+
+        function selectSegment(segmentId) {
+            const segment = availableSegments.find(s => s.id === segmentId);
+            if (!segment) return;
+
+            // Remove previous selection
+            document.querySelectorAll('.segment-item').forEach(item => item.classList.remove('selected'));
+            
+            // Add selection to clicked item
+            event.target.closest('.segment-item').classList.add('selected');
+
+            // Add to columns
+            addColumnFromSegment(segment);
+        }
+
+        function addColumnFromSegment(segment) {
+            // Check if already added
+            if (templateColumns.some(col => col.sql_segment_id === segment.id)) {
+                alert('This segment is already added to the CSV columns.');
+                return;
+            }
+
+            const newColumn = {
+                id: Date.now(), // Temporary ID
+                csv_template_id: currentTemplate?.id,
+                column_position: templateColumns.length + 1,
+                sql_segment_id: segment.id,
+                column_title: segment.title,
+                include: 1,
+                segment: segment
+            };
+
+            templateColumns.push(newColumn);
+            renderColumns();
+        }
+
+        function renderColumns() {
+            const columnsList = document.getElementById('columns-list');
+            
+            if (templateColumns.length === 0) {
+                columnsList.innerHTML = '<div class="column-item text-muted"><span>No columns added yet. Select segments from the left panel.</span></div>';
+                return;
+            }
